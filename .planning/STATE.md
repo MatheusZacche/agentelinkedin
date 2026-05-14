@@ -1,3 +1,19 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: planning
+stopped_at: Phase 1 context gathered
+last_updated: "2026-05-14T23:15:11.385Z"
+last_activity: 2026-05-14 — Plan revisado de "skill basica" para "pipeline multi-stage com critico iterativo + learning loop"
+progress:
+  total_phases: 7
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 14
+---
+
 # Project State
 
 ## Project Reference
@@ -20,6 +36,7 @@ Progress: [██░░░░░░░░] 14%
 ## Performance Metrics
 
 **Velocity:**
+
 - Total plans completed: 0
 - Average duration: —
 - Total execution time: —
@@ -41,28 +58,35 @@ Recent decisions affecting current work (2026-05-14):
 - **Bootstrap**: estrutura GSD adotada com phases derivadas do README/CLAUDE.md
 - **Upgrade arquitetural** apos feedback: agente NAO e skill basica — e pipeline
   multi-stage com critico iterativo, ancorado em DB real, com learning loop
+
 - **Squad 5+2+1** (vs 8 estagios separados): analyst → strategist → copywriter
   → editor⇄rewriter loop → presenter | art-director, archivist condicionais |
   performance-analyst assincrono
+
 - **Scores informativos em v1; gates duros em P6**: so `anti_pattern_pass`
   bloqueia em v1. Voice/hook/specificity/predicted_engagement sao SCORES
   exibidos com rationale. Calibracao com dados reais decide thresholds em P6
+
 - **Voice-match LLM-based** em v1 (LLM critic le top-K + draft); embeddings
   deferidos ate P6 mostrar valor
+
 - **Build do projeto via GSD**; **runtime do produto via OpenSquad**
 
 ### Pending Todos
 
 - Inspecionar DOM de `/recent-activity/all/` via Playwright MCP para mapear
   selectors atuais (spike Phase 1, primeiro plan)
+
 - Instalar OpenSquad (`npx opensquad init`) e desenhar squad `linkedin-weekly`
   com Architect — em paralelo a Phase 2b (depois que pipeline isolado funcionar)
+
 - Commitar bootstrap (`docs: bootstrap GSD planning`) quando usuario revisar
 
 ### Blockers/Concerns
 
 - Selectors do LinkedIn nao validados em produccao recente — primeiro plan da
   Phase 1 e "spike de inspecao DOM" antes de codar `_extract_posts`
+
 - Em Phase 1, definir formula final de `engagement_rate` (esta proposta como
   `(reactions + 5*comments + 10*shares) / max(impressions, 100)` — pesos arbitrarios;
   revisar com dados reais)
@@ -78,6 +102,6 @@ Recent decisions affecting current work (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-14
-Stopped at: GSD planning revisado para arquitetura multi-stage (PROJECT/ARCHITECTURE/REQUIREMENTS/ROADMAP atualizados). Decisao do usuario: thresholds informativos primeiro; squad 5+2+1; voice-match LLM-based; learning loop como P6 separado.
-Resume file: None — proximo passo `/gsd-discuss-phase 1` (ou seguir direto para `/gsd-plan-phase 1`)
+Last session: 2026-05-14T23:15:11.371Z
+Stopped at: Phase 1 context gathered
+Resume file: .planning/phases/01-coleta-funcional/01-CONTEXT.md
