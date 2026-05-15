@@ -1,0 +1,47 @@
+# Keywords por pilar (D-2a-03). Match insensitive a case + acentos (unidecode).
+# Derivado de linkedin-content-manager/references/perfil.md secao "Pilares de Conteudo".
+# Total dos ideal_percent: 40 + 30 + 20 + 10 = 100.
+pilares:
+  automacao:
+    ideal_percent: 40
+    keywords:
+      - python
+      - n8n
+      - airflow
+      - automacao
+      - automatizar
+      - automatizam
+      - etl
+      - script
+      - pipeline
+      - orquestracao
+  bi_dados:
+    ideal_percent: 30
+    keywords:
+      - power bi
+      - sql
+      - dashboard
+      - kpi
+      - dados
+      - analytics
+      - indicador
+      - metrica
+  carreira:
+    ideal_percent: 20
+    keywords:
+      - carreira
+      - transicao
+      - profissional
+      - aprendizado
+      - junior
+      - senior
+      - bastidor
+      - estagio
+  tendencias:
+    ideal_percent: 10
+    keywords:
+      - ia
+      - inteligencia artificial
+      - mercado
+      - ferramenta
+      - tendencia

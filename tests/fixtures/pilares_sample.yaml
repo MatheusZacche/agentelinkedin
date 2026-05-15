@@ -1,0 +1,15 @@
+# Fixture YAML para testes do analyst (D-2a-03).
+# Keywords minimas e estaveis para asserts previsiveis. NAO copiar de producao.
+pilares:
+  automacao:
+    ideal_percent: 40
+    keywords: [python, n8n, airflow, automatizam, automacao]
+  bi_dados:
+    ideal_percent: 30
+    keywords: [power bi, sql, dashboard, kpi, dados]
+  carreira:
+    ideal_percent: 20
+    keywords: [carreira, transicao, profissional, aprendizado]
+  tendencias:
+    ideal_percent: 10
+    keywords: [ia, tendencia, mercado, ferramenta]
