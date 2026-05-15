@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: "Phase 2a FECHADA. Proxima: Phase 2b (pipeline de drafts)."
-stopped_at: Phase 2b context gathered
-last_updated: "2026-05-15T18:11:42.924Z"
+stopped_at: Phase 2b planned (5 plans, 23 tasks, REVISE fixes applied)
+last_updated: "2026-05-15T20:01:27.184Z"
 last_activity: 2026-05-15 -- python -m app.analyst produziu situacao.json valido contra DB real
 progress:
   total_phases: 7
   completed_phases: 2
-  total_plans: 11
+  total_plans: 16
   completed_plans: 11
   percent: 29
 ---
@@ -103,7 +103,7 @@ Recent decisions affecting current work (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-15T18:11:42.910Z
-Stopped at: Phase 2b context gathered
-Resume file: .planning/phases/02B-pipeline-de-drafts-strategist-critic-loop/02B-CONTEXT.md
+Last session: 2026-05-15T20:01:27.165Z
+Stopped at: Phase 2b planned (5 plans, 23 tasks, REVISE fixes applied)
+Resume file: .planning/phases/02B-pipeline-de-drafts-strategist-critic-loop/02b-01-foundation-PLAN.md
 Resume prerequisites: Phase 2a tem ROADMAP.md mas plans TBD — comecar com discuss-phase ou plan-phase
