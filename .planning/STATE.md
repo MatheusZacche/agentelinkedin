@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Plan 01-02 done (schema VIEW + repo dedupe/insert_comment + 5 view tests)
-last_updated: "2026-05-15T00:00:00.000Z"
-last_activity: 2026-05-15 -- Plan 01-02 completed; Wave 0 progressing
+stopped_at: Wave 0 fechada (01-01 + 01-02 + 01-03); Wave 1 (DOM spike) gated em Playwright MCP
+last_updated: "2026-05-15T01:00:00.000Z"
+last_activity: 2026-05-15 -- Plan 01-03 completed; Wave 0 fechada
 progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 6
-  completed_plans: 2
-  percent: 5
+  completed_plans: 3
+  percent: 7
 ---
 
 # Project State
@@ -27,26 +27,26 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 ## Current Position
 
 Phase: 01 (Coleta funcional) — EXECUTING
-Plan: 2 of 6 done (01-01 test-infra, 01-02 schema/repo); 01-03 atomic helper next (Wave 0 paralelo)
+Plan: 3 of 6 done (Wave 0 fechada); Wave 1 (01-04 DOM spike) gated em Playwright MCP
 Status: Executing Phase 01
-Last activity: 2026-05-15 -- Plan 01-02 completed (VIEW + record_metric_snapshot + insert_comment + 5 view tests)
+Last activity: 2026-05-15 -- Plan 01-03 completed (atomic helper + 3 tests)
 
-Progress: [███░░░░░░░] 33% of phase
+Progress: [█████░░░░░] 50% of phase
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 2
-- Average duration: ~20 min
-- Total execution time: ~40 min
+- Total plans completed: 3
+- Average duration: ~17 min
+- Total execution time: ~50 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 0. Bootstrap | n/a | n/a | n/a |
-| 1. Coleta funcional | 2/6 | ~40m | ~20m |
+| 1. Coleta funcional | 3/6 | ~50m | ~17m |
 
 ## Accumulated Context
 
@@ -103,5 +103,5 @@ Recent decisions affecting current work (2026-05-14):
 ## Session Continuity
 
 Last session: 2026-05-15
-Stopped at: Plan 01-02 done; ready para 01-03 (Wave 0 paralelo) ou 01-04 (Wave 1 gated, precisa DOM spike)
-Resume file: .planning/phases/01-coleta-funcional/01-03-atomic-write-helper-PLAN.md
+Stopped at: Wave 0 fechada (3/6 plans done); Wave 1 (01-04 DOM spike) precisa Playwright MCP — gated em ferramenta
+Resume file: .planning/phases/01-coleta-funcional/01-04-dom-spike-PLAN.md
