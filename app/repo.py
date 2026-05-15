@@ -136,28 +136,80 @@ def list_drafts(status: str | None = None, db_path: Path = DEFAULT_DB_PATH) -> l
 
 # === Metrics ===================================================================
 
-def record_metrics(
+def record_metric_snapshot(
     post_id: str,
     *,
-    reactions: int = 0,
-    comments: int = 0,
-    shares: int = 0,
-    impressions: int | None = None,
+    reactions: int | None,
+    comments: int | None,
+    shares: int | None,
+    impressions: int | None,
+    dedupe_window_hours: int = 24,
     db_path: Path = DEFAULT_DB_PATH,
-) -> None:
-    engagement = None
-    if impressions and impressions > 0:
-        engagement = (reactions + comments + shares) / impressions
+) -> str:
+    """D-11: snapshot append-or-skip com dedupe semantico no choke-point.
+
+    Retorna 'appended' (INSERT feito) ou 'skipped' (ultimo snapshot dentro
+    de dedupe_window_hours tem (reactions, comments, shares, impressions)
+    identicos). UNICO entry-point para gravar post_metrics — record_metrics
+    antigo (sem dedupe) foi removido para forcar callers a passarem por aqui.
+    """
+    from datetime import timedelta
+
     conn = _connect(db_path)
     try:
+        row = conn.execute(
+            "SELECT reactions, comments, shares, impressions, captured_at "
+            "FROM post_metrics WHERE post_id = ? "
+            "ORDER BY captured_at DESC LIMIT 1",
+            (post_id,),
+        ).fetchone()
+        vals = (reactions, comments, shares, impressions)
+        if row is not None:
+            prev = (row["reactions"], row["comments"], row["shares"], row["impressions"])
+            ca = row["captured_at"]
+            if ca.endswith("Z"):
+                ca = ca[:-1] + "+00:00"
+            cutoff = datetime.now(timezone.utc) - timedelta(hours=dedupe_window_hours)
+            if datetime.fromisoformat(ca) >= cutoff and prev == vals:
+                return "skipped"
         conn.execute(
-            """
-            INSERT OR REPLACE INTO post_metrics
-            (post_id, captured_at, reactions, comments, shares, impressions, engagement_rate)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (post_id, _now_iso(), reactions, comments, shares, impressions, engagement),
+            "INSERT INTO post_metrics (post_id, captured_at, reactions, comments, shares, impressions) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (post_id, _now_iso(), reactions, comments, shares, impressions),
         )
         conn.commit()
+        return "appended"
+    finally:
+        conn.close()
+
+
+# === Comments ==================================================================
+
+def insert_comment(
+    comment_id: str,
+    *,
+    post_id: str,
+    author: str | None,
+    text: str,
+    posted_at: str | None,
+    reactions: int = 0,
+    is_reply: int = 0,
+    db_path: Path = DEFAULT_DB_PATH,
+) -> bool:
+    """D-12: idempotente via INSERT OR IGNORE no PK comment_id.
+
+    Returns True se inseriu, False se duplicata.
+    Loader (Wave 3) deve garantir len(text) < 6000 antes de chamar (T-06).
+    """
+    conn = _connect(db_path)
+    try:
+        cur = conn.execute(
+            "INSERT OR IGNORE INTO comments_received "
+            "(comment_id, post_id, author, text, posted_at, reactions, is_reply) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (comment_id, post_id, author, text, posted_at, reactions, is_reply),
+        )
+        conn.commit()
+        return cur.rowcount > 0
     finally:
         conn.close()
