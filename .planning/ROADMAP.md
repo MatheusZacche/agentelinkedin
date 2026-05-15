@@ -15,7 +15,7 @@ ancoragem em dados reais, e learning loop. Arquitetura completa em
 - Phase 0 ja entregue
 
 - [x] **Phase 0: Bootstrap** — estrutura, schema, sessao, smoke tests (DONE 2026-05-14)
-- [ ] **Phase 1: Coleta funcional** — scraper extrai posts/metricas/comentarios; loader idempotente popula DB
+- [x] **Phase 1: Coleta funcional** — scraper + loader pipeline funcionando E2E (DONE 2026-05-15; smoke=12 posts reais, 15 comments URN-shaped, idempotencia OK)
 - [ ] **Phase 2a: Estado situacional (analyst)** — social-analyst le DB + relogio → `situacao.json` defensavel
 - [ ] **Phase 2b: Pipeline de drafts (strategist + critic loop)** — editorial-strategist, copywriter, editor⇄rewriter loop, presenter; scores informativos com so anti_pattern_pass bloqueando
 - [ ] **Phase 3: Analise** — CLI analytics: melhores horarios/hooks/temas, opcional bench contra perfis admirados
@@ -133,7 +133,7 @@ Phases executam em ordem: 1 → 2a → 2b → 3 → 4 → 5 → 6
 | Phase | Plans | Status | Completed |
 |-------|-------|--------|-----------|
 | 0. Bootstrap | n/a | Complete | 2026-05-14 |
-| 1. Coleta funcional | 0/6 | Not started | - |
+| 1. Coleta funcional | 6/6 | Complete | 2026-05-15 |
 | 2a. Estado situacional | 0/TBD | Not started | - |
 | 2b. Pipeline de drafts | 0/TBD | Not started | - |
 | 3. Analise | 0/TBD | Not started | - |

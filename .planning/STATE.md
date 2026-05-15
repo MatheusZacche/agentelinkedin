@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: 5/6 plans done (01-04 spike OK, 7 live tests verdes); falta 01-05 (extract-posts) + Task 5 do 01-04
-last_updated: "2026-05-15T03:00:00.000Z"
-last_activity: 2026-05-15 -- Plan 01-04 parcial done (Tasks 1-4 OK; Task 5 bloqueado em 01-05)
+stopped_at: Phase 1 COMPLETA — 6/6 plans, pipeline scrape->JSON->SQLite funcionando contra LinkedIn real
+last_updated: "2026-05-15T04:00:00.000Z"
+last_activity: 2026-05-15 -- Phase 1 FECHADA (smoke = 12 posts, 15 comments, idempotency confirmada)
 progress:
   total_phases: 7
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 6
-  completed_plans: 5
-  percent: 12
+  completed_plans: 6
+  percent: 14
 ---
 
 # Project State
@@ -26,27 +26,27 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 
 ## Current Position
 
-Phase: 01 (Coleta funcional) — EXECUTING
-Plan: 5 of 6 done (01-01, 02, 03, 04 parcial, 06); 01-05 (extract-posts) next + Task 5 do 01-04 (smoke E2E)
-Status: Executing Phase 01 — sessao LinkedIn autenticada, dom-selectors validados
-Last activity: 2026-05-15 -- Plan 01-04 parcial (DOM spike OK; 7 live tests verdes; Task 5 pendente)
+Phase: 01 (Coleta funcional) — ✅ COMPLETA
+Plan: 6 of 6 done — Phase Success Criteria #1-5 todos fechados (smoke = 12 posts reais)
+Status: Phase 1 FECHADA. Proxima: Phase 2a (analyst — situacao.json)
+Last activity: 2026-05-15 -- pipeline scrape->JSON->SQLite validado end-to-end + idempotencia OK
 
-Progress: [████████░░] 83% of phase
+Progress: [██████████] 100% of Phase 1
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 5 (01-04 parcial, Task 5 pendente)
-- Average duration: ~30 min
-- Total execution time: ~170 min
+- Total plans completed: 6 (Phase 1 COMPLETA)
+- Average duration: ~48 min
+- Total execution time: ~290 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 0. Bootstrap | n/a | n/a | n/a |
-| 1. Coleta funcional | 5/6 | ~170m | ~30m |
+| 1. Coleta funcional | 6/6 ✓ | ~290m | ~48m |
 
 ## Accumulated Context
 
@@ -103,6 +103,6 @@ Recent decisions affecting current work (2026-05-14):
 ## Session Continuity
 
 Last session: 2026-05-15
-Stopped at: 5/6 done; 01-05 (extract-posts) e proximo + Task 5 do 01-04 (smoke E2E gate da Phase Success Criterion #1)
-Resume file: .planning/phases/01-coleta-funcional/01-05-extract-posts-PLAN.md
-Resume requirements: .browser_profile/ ativo (CONFIRMADO), references/dom-selectors.md aprovado (CONFIRMADO via 7 live tests)
+Stopped at: Phase 1 COMPLETA. Proxima fase: Phase 2a (analyst) — gerar `situacao.json` a partir do DB
+Resume file: Plan 2a ainda nao planejado (precisa /gsd-plan-phase para criar PLAN.md)
+Resume prerequisites: Phase 2a tem ROADMAP.md mas plans TBD — comecar com discuss-phase ou plan-phase
