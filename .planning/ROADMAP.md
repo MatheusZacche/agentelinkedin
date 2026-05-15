@@ -46,19 +46,21 @@ Plans:
 - [ ] 01-06-PLAN.md (Wave 3) — Loader app/loaders/activity.py + load_run.py CLI + 10 idempotency tests (METRICS-01, METRICS-02, SCRAPE-03 loader path)
 
 ### Phase 2a: Estado situacional (analyst)
-**Goal**: `app/analyst.py` produz `situacao.json` defensavel a partir do DB; agente nao re-pergunta o que ja esta gravado.
+**Goal**: `app/analyst/` package produz `situacao.json` defensavel a partir do DB; agente nao re-pergunta o que ja esta gravado.
 **Depends on**: Phase 1 (DB com dados reais)
 **Requirements**: RZON-01..05
 **Success Criteria**:
   1. `python -m app.analyst` emite `situacao.json` com window_status, gaps por pilar, top-K, audience_themes
   2. Se DB esta vazio ou desatualizado (>7d), RECUSA produzir output e pede scrape primeiro (erro estruturado, nao chute)
   3. Top-K posts por engagement_rate exportados para uso de few-shot
-**Plans**: TBD
+**Plans**: 5 plans em 4 waves (Wave 0: 02a-01; Wave 1 paralelo: 02a-02 + 02a-03; Wave 2: 02a-04; Wave 3: 02a-05)
 
 Plans:
-- [ ] 02a-TBD: schema do situacao.json + tests
-- [ ] 02a-TBD: implementacao do analyst com SQL reads
-- [ ] 02a-TBD: tabela de janela de postagem (parametrizavel)
+- [ ] 02a-01-test-infra-PLAN.md (Wave 0) — Test scaffolding: package markers + 8 test_*.py stubs (importorskip) + references/pilares.yaml + tests/fixtures/pilares_sample.yaml + populated_db fixture (cobre RZON-01..05 com xfail/skip)
+- [ ] 02a-02-window-themes-PLAN.md (Wave 1, paralelo) — Pure-function modules: app/analyst/window.py (WINDOW_TABLE + status_for, RZON-03 + cross-midnight Pitfall 1) + app/analyst/themes.py + app/analyst/stopwords_pt.py (D-2a-06 + Pitfall 10 LinkedIn-domain)
+- [ ] 02a-03-pillars-refusal-PLAN.md (Wave 1, paralelo) — DB-backed modules: app/analyst/pillars.py (load_pilares + classify_text tie-break Pitfall 5 + backfill_themes D-2a-02) + app/analyst/refusal.py (check_db_state two-tier, RZON-04 + Pitfall 8)
+- [ ] 02a-04-report-PLAN.md (Wave 2) — app/analyst/report.py: SituacaoReport frozen dataclass + 6 nested DTOs + build() orchestration (RZON-02 schema completo + RZON-05 top-K + Pitfall 2 zero-posts-30d guard)
+- [ ] 02a-05-cli-e2e-PLAN.md (Wave 3) — app/analyst/__main__.py CLI: argparse + path validation + check_db_state + build + atomic write + copy latest (RZON-01 E2E + D-2a-05 exit codes + Pitfall 7 seconds + manual checkpoint)
 
 ### Phase 2b: Pipeline de drafts (strategist + critic loop)
 **Goal**: Pipeline editorial-strategist → copywriter → editor⇄rewriter loop → presenter, com scores informativos e so anti_pattern_pass bloqueando.
@@ -134,7 +136,7 @@ Phases executam em ordem: 1 → 2a → 2b → 3 → 4 → 5 → 6
 |-------|-------|--------|-----------|
 | 0. Bootstrap | n/a | Complete | 2026-05-14 |
 | 1. Coleta funcional | 6/6 | Complete | 2026-05-15 |
-| 2a. Estado situacional | 0/TBD | Not started | - |
+| 2a. Estado situacional | 0/5 | Plans created | - |
 | 2b. Pipeline de drafts | 0/TBD | Not started | - |
 | 3. Analise | 0/TBD | Not started | - |
 | 4. Imagens / carrossel | 0/TBD | Not started | - |

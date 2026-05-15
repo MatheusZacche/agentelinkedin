@@ -928,32 +928,24 @@ These are the directives the planner MUST honor. Any plan that contradicts them 
 
 **If this table is empty:** All claims would be verified — here we have 7 assumptions worth surfacing for the planner / user.
 
-## Open Questions
+## Open Questions (RESOLVED)
+
+All 5 questions adjudicated by user on 2026-05-15. Recommendations accepted as-is.
 
 1. **Should analyst also UPDATE `posts.hook_pattern` (or only `theme`)?**
-   - What we know: D-2a-02 specifies backfill of `theme` only. `hook_pattern` column exists (schema.sql line 16). Spec for `top_hooks_30d` in situacao.json computes this fresh each run.
-   - What's unclear: Whether persisting `hook_pattern` is in scope (mirroring theme backfill).
-   - Recommendation: Defer to v2. Keep `hook_pattern` column NULL for now; compute on-the-fly. Less risk of stale pattern strings sticking around after we refine the extraction in P3.
+   - RESOLVED: **only `theme`** (defer hook_pattern persistence to v2). Compute `top_hooks_30d` on-the-fly each run; `hook_pattern` column fica NULL ate refactor em P3.
 
 2. **What's the expected behavior if `references/pilares.yaml` doesn't exist?**
-   - What we know: D-2a-03 says it's a new file to create this phase.
-   - What's unclear: Hard-fail with FileNotFoundError vs degrade to all-unknown classification.
-   - Recommendation: Hard-fail with clear message ("Cria `references/pilares.yaml`; ver doc"). Soft-fall would silently break classification.
+   - RESOLVED: **hard-fail** com mensagem clara. `FileNotFoundError` ou erro estruturado em stdout. Soft-fall silenciosamente quebraria classification.
 
 3. **Should `audience_themes` include comments from posts older than 30d if those posts received NEW comments in the last 30d?**
-   - What we know: Query 4 joins `comments_received` on `posts.posted_at`, not `comments.posted_at` (which is the comment's own time).
-   - What's unclear: Whether "ultimos 30d" refers to post age or comment age.
-   - Recommendation: Filter on `cr.posted_at` (comment age), not post age — `comments_received` schema has `posted_at` column (schema.sql line 39). This is more semantically aligned with "what audience is talking about NOW". Planner should confirm with user; both queries are 2-line variants.
+   - RESOLVED: **filtrar por `comments_received.posted_at`** (idade do comentario, nao do post). Semanticamente alinhado com "o que a audiencia esta falando AGORA".
 
 4. **`top_hooks_30d.avg_engagement` — what's the formula when only one post has that hook?**
-   - What we know: Schema in CONTEXT shows `{hook_pattern, count, avg_engagement}`.
-   - What's unclear: For singletons (count=1), `avg_engagement` is just `engagement_rate` of that single post. Should we even include singletons in `top_hooks_30d`?
-   - Recommendation: Include with `count >= 1` for v1 (data sparse). Filter `count >= 2` if/when corpus grows. Mark this as a v1 simplification in code comment.
+   - RESOLVED: **incluir singletons (count >= 1) em v1**. `avg_engagement` = `engagement_rate` do post unico. Marcar como simplificacao de v1 no comment. P3 calibra para `count >= 2` quando corpus crescer.
 
 5. **Should refusal-on-stale-DB also write to `data/situacao-latest.json`?**
-   - What we know: D-2a-05 says JSON in stdout + exit 5. D-2a-09 says copy to latest on success.
-   - What's unclear: Whether the refused-state JSON should also become the "latest" so downstream squad runtime (P5) sees a fresh "refused" signal.
-   - Recommendation: NO — refusal goes to stdout only, do NOT overwrite `situacao-latest.json`. Strategist (P2b) checks `status == "refused"` before consuming; better to fail loudly via missing/stale latest file than silently propagate refusal state. Confirm with user.
+   - RESOLVED: **NAO — stdout only**. NAO sobrescrever `situacao-latest.json` em refusal. Strategist (P2b) checa `status == "refused"` antes de consumir; falha alta via missing/stale latest > propagacao silenciosa de refusal.
 
 ## Sources
 

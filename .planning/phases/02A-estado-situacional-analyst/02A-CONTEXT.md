@@ -123,11 +123,12 @@ Boundary explicita:
   Ordenado por `engagement_rate` DESC. Filtra apenas posts com
   pilar != 'unknown'. SELECT da VIEW `post_engagement` direto.
 
-- **D-2a-09:** **Output em `data/runs/<YYYY-MM-DD-HHMM>/situacao.json` +
+- **D-2a-09:** **Output em `data/runs/<YYYY-MM-DD-HHMMSS>/situacao.json` +
   copia `data/situacao-latest.json`.** Cada run timestampado (auditavel,
-  igual ao scraper que ja usa `runs/<date-slug>/`). Copy (nao symlink —
-  Windows compat). Strategist em P2b le `data/situacao-latest.json` por
-  default.
+  igual ao scraper que ja usa `runs/<date-slug>/`). HHMMSS (nao HHMM) evita
+  colisao se 2 runs caem no mesmo minuto (revisao apos Pitfall 7 do RESEARCH;
+  resolvido em 2026-05-15). Copy (nao symlink — Windows compat). Strategist
+  em P2b le `data/situacao-latest.json` por default.
 
 ### Schema completo de situacao.json (consolidado)
 
@@ -242,7 +243,7 @@ Usuario delegou estes detalhes (sem pergunta explicita, decidir por padrao):
 ### Integration Points
 
 - **Analyst le**: VIEW `post_engagement` + `posts` + `comments_received` (ultimos 30d, configuravel)
-- **Analyst escreve**: `data/runs/<YYYY-MM-DD-HHMM>/situacao.json` + copia `data/situacao-latest.json` + UPDATE `posts.theme` onde NULL
+- **Analyst escreve**: `data/runs/<YYYY-MM-DD-HHMMSS>/situacao.json` + copia `data/situacao-latest.json` + UPDATE `posts.theme` onde NULL
 - **Strategist (P2b) le**: `data/situacao-latest.json` por default
 
 </code_context>
