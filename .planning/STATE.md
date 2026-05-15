@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: 4/6 plans done (01-01,02,03,06 verdes); 04+05 gated em login LinkedIn
-last_updated: "2026-05-15T02:00:00.000Z"
-last_activity: 2026-05-15 -- Plan 01-06 completed (loader + CLI + 10 tests)
+stopped_at: 5/6 plans done (01-04 spike OK, 7 live tests verdes); falta 01-05 (extract-posts) + Task 5 do 01-04
+last_updated: "2026-05-15T03:00:00.000Z"
+last_activity: 2026-05-15 -- Plan 01-04 parcial done (Tasks 1-4 OK; Task 5 bloqueado em 01-05)
 progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 6
-  completed_plans: 4
-  percent: 10
+  completed_plans: 5
+  percent: 12
 ---
 
 # Project State
@@ -27,26 +27,26 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 ## Current Position
 
 Phase: 01 (Coleta funcional) — EXECUTING
-Plan: 4 of 6 done (01-01, 02, 03, 06); 01-04 + 01-05 gated em sessao LinkedIn autenticada
-Status: Executing Phase 01 (waiting on user for DOM spike)
-Last activity: 2026-05-15 -- Plan 01-06 completed (loader + CLI + 10 tests)
+Plan: 5 of 6 done (01-01, 02, 03, 04 parcial, 06); 01-05 (extract-posts) next + Task 5 do 01-04 (smoke E2E)
+Status: Executing Phase 01 — sessao LinkedIn autenticada, dom-selectors validados
+Last activity: 2026-05-15 -- Plan 01-04 parcial (DOM spike OK; 7 live tests verdes; Task 5 pendente)
 
-Progress: [██████▌░░░] 67% of phase
+Progress: [████████░░] 83% of phase
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 4
-- Average duration: ~20 min
-- Total execution time: ~80 min
+- Total plans completed: 5 (01-04 parcial, Task 5 pendente)
+- Average duration: ~30 min
+- Total execution time: ~170 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 0. Bootstrap | n/a | n/a | n/a |
-| 1. Coleta funcional | 4/6 | ~80m | ~20m |
+| 1. Coleta funcional | 5/6 | ~170m | ~30m |
 
 ## Accumulated Context
 
@@ -103,6 +103,6 @@ Recent decisions affecting current work (2026-05-14):
 ## Session Continuity
 
 Last session: 2026-05-15
-Stopped at: 4/6 done; 01-04 (DOM spike) + 01-05 (extract) gated em sessao LinkedIn autenticada
-Resume file: .planning/phases/01-coleta-funcional/01-04-dom-spike-PLAN.md
-Resume requirements: usuario precisa rodar `python -m venv .venv && .venv/Scripts/activate && pip install -r requirements.txt && playwright install chromium && python scripts/setup_session.py` antes
+Stopped at: 5/6 done; 01-05 (extract-posts) e proximo + Task 5 do 01-04 (smoke E2E gate da Phase Success Criterion #1)
+Resume file: .planning/phases/01-coleta-funcional/01-05-extract-posts-PLAN.md
+Resume requirements: .browser_profile/ ativo (CONFIRMADO), references/dom-selectors.md aprovado (CONFIRMADO via 7 live tests)
