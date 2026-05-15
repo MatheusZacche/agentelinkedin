@@ -85,3 +85,25 @@ CREATE TABLE IF NOT EXISTS themes (
 CREATE INDEX IF NOT EXISTS idx_posts_posted_at ON posts(posted_at DESC);
 CREATE INDEX IF NOT EXISTS idx_metrics_captured ON post_metrics(captured_at DESC);
 CREATE INDEX IF NOT EXISTS idx_drafts_status ON drafts(status);
+
+-- D-09: engagement_rate calculado pela VIEW (formula calibravel em P6 editando uma linha,
+-- nao re-rodando codigo Python). Pesos arbitrarios em v1 — recalibrar quando houver dados reais.
+-- Index abaixo suporta a window function da VIEW como single-index scan.
+CREATE INDEX IF NOT EXISTS idx_post_metrics_post_captured
+    ON post_metrics(post_id, captured_at DESC);
+
+CREATE VIEW IF NOT EXISTS post_engagement AS
+WITH latest AS (
+    SELECT
+        post_id, reactions, comments, shares, impressions, captured_at,
+        ROW_NUMBER() OVER (PARTITION BY post_id ORDER BY captured_at DESC) AS rn
+    FROM post_metrics
+)
+SELECT
+    p.post_id, p.posted_at, p.text, p.media_type, p.theme, p.hook_pattern,
+    l.reactions, l.comments, l.shares, l.impressions,
+    l.captured_at AS metrics_captured_at,
+    CAST(l.reactions + 5 * l.comments + 10 * l.shares AS REAL)
+        / NULLIF(MAX(COALESCE(l.impressions, 0), 100), 0) AS engagement_rate
+FROM posts p
+JOIN latest l ON l.post_id = p.post_id AND l.rn = 1;
