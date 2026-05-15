@@ -1,0 +1,72 @@
+{
+  "scraped_at": "2026-05-14T10:00:00Z",
+  "profile": "matheuszacche",
+  "count": 3,
+  "posts": [
+    {
+      "post_id": "urn:li:activity:7012345001",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7012345001/",
+      "posted_at": "2026-05-12T14:00:00Z",
+      "text": "Reflexão rápida sobre carreira: experiência não é tempo, é repetição com feedback. Três anos fazendo a mesma coisa errado não viram senioridade.",
+      "media_type": "text",
+      "reactions": 42,
+      "comments": 7,
+      "shares": 1,
+      "impressions": null,
+      "comments_list": [
+        {
+          "comment_id": "urn:li:comment:7012345001-001",
+          "post_id": "urn:li:activity:7012345001",
+          "author": "Ana Carolina Souza",
+          "text": "Concordo demais. Tem gente com dez anos de mercado que ainda comete erro de júnior porque ninguém deu feedback honesto.",
+          "posted_at": "2026-05-12T15:10:00Z",
+          "reactions": 4,
+          "is_reply": 0
+        },
+        {
+          "comment_id": "urn:li:comment:7012345001-002",
+          "post_id": "urn:li:activity:7012345001",
+          "author": "Bruno Almeida",
+          "text": "Senioridade é coragem de assumir decisão difícil, não tempo de casa.",
+          "posted_at": "2026-05-12T16:42:00Z",
+          "reactions": 2,
+          "is_reply": 0
+        }
+      ]
+    },
+    {
+      "post_id": "urn:li:activity:7012345002",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7012345002/",
+      "posted_at": "2026-05-10T09:30:00Z",
+      "text": "Gráfico que mostra a diferença entre intenção declarada de aprender e horas reais de estudo dos últimos 90 dias. Nem comento.",
+      "media_type": "image",
+      "reactions": 130,
+      "comments": 12,
+      "shares": 3,
+      "impressions": 5000,
+      "comments_list": [
+        {
+          "comment_id": "urn:li:comment:7012345002-001",
+          "post_id": "urn:li:activity:7012345002",
+          "author": "Camila Pereira",
+          "text": "Doeu porque é verdade. Acabei de fechar Netflix.",
+          "posted_at": "2026-05-10T11:05:00Z",
+          "reactions": 9,
+          "is_reply": 0
+        }
+      ]
+    },
+    {
+      "post_id": "urn:li:activity:7012345003",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7012345003/",
+      "posted_at": "2026-05-08T18:15:00Z",
+      "text": "Vídeo de 90 segundos explicando por que análise descritiva ainda paga mais bem que metade dos projetos de IA que vejo por aí.",
+      "media_type": "video",
+      "reactions": 50,
+      "comments": 0,
+      "shares": 0,
+      "impressions": null,
+      "comments_list": []
+    }
+  ]
+}
