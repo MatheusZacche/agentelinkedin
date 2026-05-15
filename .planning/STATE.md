@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Phase 2a COMPLETA (5/5 plans, smoke real + manual checkpoint approved)
-last_updated: "2026-05-15T16:00:00.000Z"
-last_activity: 2026-05-15 -- Phase 02A FECHADA (CLI + smoke real OK + 6/6 checks)
+status: "Phase 2a FECHADA. Proxima: Phase 2b (pipeline de drafts)."
+stopped_at: Phase 2b context gathered
+last_updated: "2026-05-15T18:11:42.924Z"
+last_activity: 2026-05-15 -- python -m app.analyst produziu situacao.json valido contra DB real
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 11
   completed_plans: 11
-  percent: 100
+  percent: 29
 ---
 
 # Project State
@@ -103,7 +103,7 @@ Recent decisions affecting current work (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-15T15:02:22.832Z
-Stopped at: Phase 2a planned (5 plans, 4 waves, 1 revision pass)
-Resume file: .planning/phases/02A-estado-situacional-analyst/02a-01-test-infra-PLAN.md
+Last session: 2026-05-15T18:11:42.910Z
+Stopped at: Phase 2b context gathered
+Resume file: .planning/phases/02B-pipeline-de-drafts-strategist-critic-loop/02B-CONTEXT.md
 Resume prerequisites: Phase 2a tem ROADMAP.md mas plans TBD — comecar com discuss-phase ou plan-phase
