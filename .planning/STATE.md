@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Wave 0 fechada (01-01 + 01-02 + 01-03); Wave 1 (DOM spike) gated em Playwright MCP
-last_updated: "2026-05-15T01:00:00.000Z"
-last_activity: 2026-05-15 -- Plan 01-03 completed; Wave 0 fechada
+stopped_at: 4/6 plans done (01-01,02,03,06 verdes); 04+05 gated em login LinkedIn
+last_updated: "2026-05-15T02:00:00.000Z"
+last_activity: 2026-05-15 -- Plan 01-06 completed (loader + CLI + 10 tests)
 progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 6
-  completed_plans: 3
-  percent: 7
+  completed_plans: 4
+  percent: 10
 ---
 
 # Project State
@@ -27,26 +27,26 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 ## Current Position
 
 Phase: 01 (Coleta funcional) — EXECUTING
-Plan: 3 of 6 done (Wave 0 fechada); Wave 1 (01-04 DOM spike) gated em Playwright MCP
-Status: Executing Phase 01
-Last activity: 2026-05-15 -- Plan 01-03 completed (atomic helper + 3 tests)
+Plan: 4 of 6 done (01-01, 02, 03, 06); 01-04 + 01-05 gated em sessao LinkedIn autenticada
+Status: Executing Phase 01 (waiting on user for DOM spike)
+Last activity: 2026-05-15 -- Plan 01-06 completed (loader + CLI + 10 tests)
 
-Progress: [█████░░░░░] 50% of phase
+Progress: [██████▌░░░] 67% of phase
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 3
-- Average duration: ~17 min
-- Total execution time: ~50 min
+- Total plans completed: 4
+- Average duration: ~20 min
+- Total execution time: ~80 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 0. Bootstrap | n/a | n/a | n/a |
-| 1. Coleta funcional | 3/6 | ~50m | ~17m |
+| 1. Coleta funcional | 4/6 | ~80m | ~20m |
 
 ## Accumulated Context
 
@@ -103,5 +103,6 @@ Recent decisions affecting current work (2026-05-14):
 ## Session Continuity
 
 Last session: 2026-05-15
-Stopped at: Wave 0 fechada (3/6 plans done); Wave 1 (01-04 DOM spike) precisa Playwright MCP — gated em ferramenta
+Stopped at: 4/6 done; 01-04 (DOM spike) + 01-05 (extract) gated em sessao LinkedIn autenticada
 Resume file: .planning/phases/01-coleta-funcional/01-04-dom-spike-PLAN.md
+Resume requirements: usuario precisa rodar `python -m venv .venv && .venv/Scripts/activate && pip install -r requirements.txt && playwright install chromium && python scripts/setup_session.py` antes
