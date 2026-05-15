@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 1 planned (6 plans, 4 waves, 2 revision iters)
-last_updated: "2026-05-15T00:09:22.316Z"
-last_activity: 2026-05-15 -- Phase 01 execution started
+stopped_at: Plan 01-02 done (schema VIEW + repo dedupe/insert_comment + 5 view tests)
+last_updated: "2026-05-15T00:00:00.000Z"
+last_activity: 2026-05-15 -- Plan 01-02 completed; Wave 0 progressing
 progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 6
-  completed_plans: 0
-  percent: 0
+  completed_plans: 2
+  percent: 5
 ---
 
 # Project State
@@ -27,26 +27,26 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 ## Current Position
 
 Phase: 01 (Coleta funcional) — EXECUTING
-Plan: 1 of 6
+Plan: 2 of 6 done (01-01 test-infra, 01-02 schema/repo); 01-03 atomic helper next (Wave 0 paralelo)
 Status: Executing Phase 01
-Last activity: 2026-05-15 -- Phase 01 execution started
+Last activity: 2026-05-15 -- Plan 01-02 completed (VIEW + record_metric_snapshot + insert_comment + 5 view tests)
 
-Progress: [██░░░░░░░░] 14%
+Progress: [███░░░░░░░] 33% of phase
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 0
-- Average duration: —
-- Total execution time: —
+- Total plans completed: 2
+- Average duration: ~20 min
+- Total execution time: ~40 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 0. Bootstrap | n/a | n/a | n/a |
-| 1. Coleta funcional | 0 | — | — |
+| 1. Coleta funcional | 2/6 | ~40m | ~20m |
 
 ## Accumulated Context
 
@@ -102,6 +102,6 @@ Recent decisions affecting current work (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-15T00:04:26.607Z
-Stopped at: Phase 1 planned (6 plans, 4 waves, 2 revision iters)
-Resume file: .planning/phases/01-coleta-funcional/01-01-test-infra-PLAN.md
+Last session: 2026-05-15
+Stopped at: Plan 01-02 done; ready para 01-03 (Wave 0 paralelo) ou 01-04 (Wave 1 gated, precisa DOM spike)
+Resume file: .planning/phases/01-coleta-funcional/01-03-atomic-write-helper-PLAN.md
