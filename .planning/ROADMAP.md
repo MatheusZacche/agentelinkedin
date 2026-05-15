@@ -16,7 +16,7 @@ ancoragem em dados reais, e learning loop. Arquitetura completa em
 
 - [x] **Phase 0: Bootstrap** — estrutura, schema, sessao, smoke tests (DONE 2026-05-14)
 - [x] **Phase 1: Coleta funcional** — scraper + loader pipeline funcionando E2E (DONE 2026-05-15; smoke=12 posts reais, 15 comments URN-shaped, idempotencia OK)
-- [ ] **Phase 2a: Estado situacional (analyst)** — social-analyst le DB + relogio → `situacao.json` defensavel
+- [x] **Phase 2a: Estado situacional (analyst)** — analyst le DB + relogio → situacao.json (DONE 2026-05-15; smoke real OK, 12 posts, 10/12 classificados em pilar, 136 tests verdes)
 - [ ] **Phase 2b: Pipeline de drafts (strategist + critic loop)** — editorial-strategist, copywriter, editor⇄rewriter loop, presenter; scores informativos com so anti_pattern_pass bloqueando
 - [ ] **Phase 3: Analise** — CLI analytics: melhores horarios/hooks/temas, opcional bench contra perfis admirados
 - [ ] **Phase 4: Imagens / carrossel** — art-director + scripts fal.ai (capa) + Pillow (PDF carrossel)

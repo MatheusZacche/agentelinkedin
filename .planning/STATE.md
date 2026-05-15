@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: "Phase 1 FECHADA. Proxima: Phase 2a (analyst — situacao.json)"
-stopped_at: Phase 2a planned (5 plans, 4 waves, 1 revision pass)
-last_updated: "2026-05-15T15:02:22.844Z"
-last_activity: 2026-05-15 -- pipeline scrape->JSON->SQLite validado end-to-end + idempotencia OK
+status: executing
+stopped_at: Phase 2a COMPLETA (5/5 plans, smoke real + manual checkpoint approved)
+last_updated: "2026-05-15T16:00:00.000Z"
+last_activity: 2026-05-15 -- Phase 02A FECHADA (CLI + smoke real OK + 6/6 checks)
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 11
-  completed_plans: 6
-  percent: 55
+  completed_plans: 11
+  percent: 100
 ---
 
 # Project State
@@ -22,24 +22,24 @@ See: .planning/PROJECT.md (updated 2026-05-14)
 See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 
 **Core value:** Drafts que o Matheus reconhece como dele em 5s, que o agente defende com rationale claro, e que so chegam ao usuario apos passar critico pessimista.
-**Current focus:** Phase 01 — Coleta funcional
+**Current focus:** Phase 02b — Pipeline de drafts (strategist + critic loop)
 
 ## Current Position
 
-Phase: 01 (Coleta funcional) — ✅ COMPLETA
-Plan: 6 of 6 done — Phase Success Criteria #1-5 todos fechados (smoke = 12 posts reais)
-Status: Phase 1 FECHADA. Proxima: Phase 2a (analyst — situacao.json)
-Last activity: 2026-05-15 -- pipeline scrape->JSON->SQLite validado end-to-end + idempotencia OK
+Phase: 02A (estado-situacional-analyst) — ✅ COMPLETA
+Plan: 5 of 5 done (smoke real OK; 6 manual checks approved)
+Status: Phase 2a FECHADA. Proxima: Phase 2b (pipeline de drafts).
+Last activity: 2026-05-15 -- python -m app.analyst produziu situacao.json valido contra DB real
 
-Progress: [██████████] 100% of Phase 1
+Progress: [██████████] 100% of Phase 2a
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 6 (Phase 1 COMPLETA)
-- Average duration: ~48 min
-- Total execution time: ~290 min
+- Total plans completed: 11 (Phases 1 + 2a COMPLETAS)
+- Average duration: ~37 min
+- Total execution time: ~410 min
 
 **By Phase:**
 
@@ -47,6 +47,7 @@ Progress: [██████████] 100% of Phase 1
 |-------|-------|-------|----------|
 | 0. Bootstrap | n/a | n/a | n/a |
 | 1. Coleta funcional | 6/6 ✓ | ~290m | ~48m |
+| 2a. Analyst | 5/5 ✓ | ~120m | ~24m |
 
 ## Accumulated Context
 
