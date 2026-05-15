@@ -35,14 +35,15 @@ ancoragem em dados reais, e learning loop. Arquitetura completa em
   3. Loader e idempotente: upsert em `posts`, append snapshot em `post_metrics`
   4. Comentarios recebidos salvos por post em `comments_received`
   5. `references/dom-selectors.md` gerado a partir de spike Playwright MCP, listando selectors validados
-**Plans**: TBD
+**Plans**: 6 plans em 4 waves (Wave 0 paralelo: 01-01, 01-02, 01-03; Wave 1 gated: 01-04; Wave 2: 01-05; Wave 3: 01-06)
 
 Plans:
-- [ ] 01-TBD: spike DOM + selectors validados
-- [ ] 01-TBD: `_extract_posts` + parsing
-- [ ] 01-TBD: comentarios por post
-- [ ] 01-TBD: loader idempotente
-- [ ] 01-TBD: testes integrados
+- [ ] 01-01-PLAN.md (Wave 0) — Test infra: pyproject.toml + conftest fresh_db + activity_sample.json + loaders/__init__.py
+- [ ] 01-02-PLAN.md (Wave 0) — Schema VIEW post_engagement (D-09) + index + repo cleanup + insert_comment (D-12) + view tests (METRICS-03)
+- [ ] 01-03-PLAN.md (Wave 0) — Atomic JSON write helper (app/scrapers/atomic.py) + crash-recovery tests (SCRAPE-04)
+- [ ] 01-04-PLAN.md (Wave 1, gated) — Spike DOM via Playwright MCP → references/dom-selectors.md + live tests (SCRAPE-05)
+- [ ] 01-05-PLAN.md (Wave 2) — `_extract_posts` + comments expansion + save-as-you-go integration (SCRAPE-01, SCRAPE-02, SCRAPE-03, SCRAPE-04)
+- [ ] 01-06-PLAN.md (Wave 3) — Loader app/loaders/activity.py + load_run.py CLI + 10 idempotency tests (METRICS-01, METRICS-02, SCRAPE-03 loader path)
 
 ### Phase 2a: Estado situacional (analyst)
 **Goal**: `app/analyst.py` produz `situacao.json` defensavel a partir do DB; agente nao re-pergunta o que ja esta gravado.
@@ -132,7 +133,7 @@ Phases executam em ordem: 1 → 2a → 2b → 3 → 4 → 5 → 6
 | Phase | Plans | Status | Completed |
 |-------|-------|--------|-----------|
 | 0. Bootstrap | n/a | Complete | 2026-05-14 |
-| 1. Coleta funcional | 0/TBD | Not started | - |
+| 1. Coleta funcional | 0/6 | Not started | - |
 | 2a. Estado situacional | 0/TBD | Not started | - |
 | 2b. Pipeline de drafts | 0/TBD | Not started | - |
 | 3. Analise | 0/TBD | Not started | - |
