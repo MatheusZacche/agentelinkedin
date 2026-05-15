@@ -340,8 +340,9 @@ def render_few_shot(top_k_posts: tuple[dict, ...] | list[dict]) -> str: ...
   </action>
   <verify>
     <automated>python -m pytest tests/test_copywriter.py -x -q -k "generate or draft_report or write_draft"</automated>
+    <automated>python -m pytest tests/test_llm_client.py tests/test_manifest.py tests/test_strategist.py -x -q</automated>
   </verify>
-  <done>app/copywriter/generation.py exports DraftReport + generate_drafts; 5 LLM fixtures created; conftest.py extended with set_next_queue (additive — set_next still works); 12+ tests green; full test_copywriter.py green; existing strategist tests still green (regression check).</done>
+  <done>app/copywriter/generation.py exports DraftReport + generate_drafts; 5 LLM fixtures created; conftest.py extended with set_next_queue (additive — set_next still works); 12+ tests green; full test_copywriter.py green; **conftest regression gate: Plan A and Plan B test files still pass after the conftest extension** (catches accidental breakage of the set_next single-call branch). Addresses plan-checker HIGH #3.</done>
 </task>
 
 <task type="auto" tdd="true">

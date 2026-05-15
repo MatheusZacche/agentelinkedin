@@ -206,12 +206,43 @@ def copy_to_latest(run_dir: Path, latest_dir: Path) -> None: ...
 
     Then execute the smoke check exactly: `python -c "from anthropic import Anthropic; assert hasattr(Anthropic().messages, 'parse'), 'messages.parse missing — SDK still too old'; print('SDK OK:', __import__('anthropic').__version__)"`.
     Note: this instantiates `Anthropic()` which requires `ANTHROPIC_API_KEY` to be present in env even though no API call is made. If ANTHROPIC_API_KEY is missing, set a placeholder via `$env:ANTHROPIC_API_KEY="placeholder"` (PowerShell) for the smoke check ONLY — the smoke check makes no network call.
+
+    **API-shape smoke (addresses plan-checker HIGH #1 + #2):** Run additional introspection to confirm `messages.parse()` accepts the parameter `cached_message` will pass (`output_format=PydanticClass` per RESEARCH; some SDK versions use `response_format`). If the parameter name differs, ALL of Plan D fails at runtime even though mocked tests pass. Run:
+
+    ```python
+    python -c "
+    import inspect
+    from anthropic import Anthropic
+    sig = inspect.signature(Anthropic().messages.parse)
+    params = set(sig.parameters.keys())
+    print('messages.parse params:', sorted(params))
+    accepted = {'output_format', 'response_format'}
+    assert params & accepted, f'messages.parse has neither output_format nor response_format: {params}'
+    "
+    ```
+
+    If output names a parameter OTHER than `output_format` (e.g., `response_format`), STOP and update `app/llm/client.py:cached_message` in Task 3 to use the correct name. Do not proceed to Plan B until this is reconciled.
+
+    **Model id smoke (paid; opt-in):** Model id `claude-sonnet-4-6` is hard-coded across all 5 plans. If wrong, every stage breaks at first real API call (only surfaced at Plan E T5 manual checkpoint). If `ANTHROPIC_API_KEY` is REAL (not placeholder) AND user wants pre-flight verification, run:
+    ```python
+    python -c "
+    import os
+    if os.environ.get('ANTHROPIC_API_KEY','placeholder') == 'placeholder':
+        print('SKIP: real key not set; model id verification deferred to Plan E T5')
+    else:
+        from anthropic import Anthropic
+        r = Anthropic().messages.create(model='claude-sonnet-4-6', max_tokens=5, messages=[{'role':'user','content':'hi'}])
+        print('model OK:', r.model, 'usage:', r.usage)
+    "
+    ```
+    If model id is rejected (404), update `_MODEL` in Task 3 + all fixture `model` fields in Task 5 BEFORE proceeding.
+
     Also verify python-frontmatter: `python -c "import frontmatter; p = frontmatter.Post('body', x=1); s = frontmatter.dumps(p); p2 = frontmatter.loads(s); assert p2['x'] == 1; print('frontmatter OK:', frontmatter.__version__)"`.
   </action>
   <verify>
-    <automated>python -c "from anthropic import Anthropic; assert hasattr(Anthropic().messages, 'parse')" && python -c "import frontmatter; assert frontmatter.__version__"</automated>
+    <automated>python -c "from anthropic import Anthropic; assert hasattr(Anthropic().messages, 'parse')" && python -c "import inspect; from anthropic import Anthropic; assert {'output_format','response_format'} &amp; set(inspect.signature(Anthropic().messages.parse).parameters.keys())" && python -c "import frontmatter; assert frontmatter.__version__"</automated>
   </verify>
-  <done>requirements.txt pinned correctly; both smoke checks print "OK"; pip install completed without errors.</done>
+  <done>requirements.txt pinned correctly; both smoke checks print "OK"; `messages.parse` signature contains `output_format` OR `response_format` (note which); pip install completed without errors. If model id pre-flight ran (real key), confirmed `claude-sonnet-4-6` resolves.</done>
 </task>
 
 <task type="auto" tdd="false">

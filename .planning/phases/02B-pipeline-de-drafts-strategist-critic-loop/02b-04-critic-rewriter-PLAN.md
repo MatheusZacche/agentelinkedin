@@ -438,8 +438,9 @@ def rewrite_until_pass(original_draft: DraftReport, original_score: ScoreReport,
   </action>
   <verify>
     <automated>python -m pytest tests/test_critic.py -x -q</automated>
+    <automated>python -m pytest tests/test_llm_client.py tests/test_manifest.py tests/test_strategist.py tests/test_copywriter.py tests/test_anti_patterns.py -x -q</automated>
   </verify>
-  <done>prompts/critic.md exists; app/critic/schema.py exports the 3 Pydantic models; app/critic/critic.py exports ScoreReport + score_draft + write_score; 12 critic tests green; 3 fixtures refined; conftest.py extended with nested-namespace helper (additive); tests/test_anti_patterns.py still green (no regression).</done>
+  <done>prompts/critic.md exists; app/critic/schema.py exports the 3 Pydantic models; app/critic/critic.py exports ScoreReport + score_draft + write_score; 12 critic tests green; 3 fixtures refined; conftest.py extended with nested-namespace helper (additive); **conftest regression gate: Plans A, B, C test files still pass after the nested-namespace helper lands** (catches accidental breakage of plain-dict parsed_output path or set_next_queue). Addresses plan-checker HIGH #3.</done>
 </task>
 
 <task type="auto" tdd="true">

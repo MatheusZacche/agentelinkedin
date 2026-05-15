@@ -427,6 +427,7 @@ def render_presented_md(*, run_slug: str, strategy_meta: dict, ranked: list[Rank
     - Read manifest from tmp_path/data/runs/latest/run.json.
     - Assert manifest["status"] == "presented", all stages.status == "ok".
     - Assert presented.md exists.
+    - **LLM call count assertion (addresses plan-checker HIGH #4):** assert `len(mock_anthropic_client.messages._call_log) == 11` (1 strategist + 5 copywriter + 5 critic; rewriter zero because all drafts pass first-shot). If this assertion fails, EITHER the rewriter is making LLM calls when it shouldn't, OR critic_pass fixture has needs_revision=True. Either way, the e2e contract is broken — fail loud, not silent. If `_call_log` attribute doesn't exist on the mock yet, add it in Plan 02B-01 conftest extension as part of HIGH #4 remediation: `_FakeMessages` should append `(method, kwargs)` to `self._call_log` on every `create()` and `parse()` call.
 
     For test_defer_flow_propagates:
     - Replace situacao.json window_status with "JANELA_FECHADA" before strategist runs (mutate the copy in tmp_path).
