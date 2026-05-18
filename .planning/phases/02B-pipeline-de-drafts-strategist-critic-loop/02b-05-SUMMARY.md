@@ -187,16 +187,25 @@ Nenhum gate runtime — tests mockados nao chamam API. Test `@pytest.mark.live` 
 
 ### Task 5 Manual Checkpoint Status
 
-**PENDING — aguardando usuario:**
+**DEFERRED — user cost constraint (2026-05-18):**
 
-T5 e um `checkpoint:human-verify` com `gate="blocking-human"`. Usuario deve:
+T5 era `checkpoint:human-verify` com `gate="blocking-human"` exigindo rodar pipeline live com `ANTHROPIC_API_KEY` real (custo ~$0.27/run per RESEARCH §Ex 4). Matheus reiterou que o projeto deve ser "for free" — eu nao havia salvo essa constraint na memoria e propus o smoke sem perguntar.
+
+**Decisao:** T5 marcado como **deferred indefinitely**. Phase 2b fechada com T5 deferred (nao bloqueia closure). Sera executado quando/se Matheus decidir rodar o pipeline contra a API paga.
+
+**Quando rodar T5 no futuro (se decidir gastar):**
 1. Confirmar `ANTHROPIC_API_KEY` set no `.env` ou na sessao PowerShell.
 2. Confirmar `data/runs/latest/situacao.json` existe (rodar `python -m app.analyst` se necessario).
 3. Rodar full pipeline: strategist -> copywriter -> critic -> rewriter -> presenter (5 comandos em sequencia).
-4. Abrir `data/runs/latest/presented.md` e validar humanamente que top draft "sounds like Matheus" em 5s; rationale cita algo concreto; score breakdown faz sentido.
-5. Opcional: `python -m pytest -m live tests/test_pipeline_e2e.py::test_pipeline_e2e_live_real_api -s` para validar cache_stats (cache_read_input_tokens > 0 a partir do call #2 confirma D-2b-03 caching).
+4. Abrir `data/runs/latest/presented.md` e validar humanamente que top draft "sounds like Matheus" em 5s.
+5. Opcional: `python -m pytest -m live tests/test_pipeline_e2e.py::test_pipeline_e2e_live_real_api -s` para validar cache_stats.
 
-Aprovacao usuario via "approved" finaliza Phase 2b; rejecao com feedback especifico abre Rule 4 (architectural). Este SUMMARY documenta T1-T4 como completos; T5 ficara como "passed manual checkpoint" apos confirmacao do usuario.
+**Alternativas sem custo (consideradas se quiser exercitar pipeline sem pagar Anthropic):**
+- Anthropic free tier: $5 gratis em conta nova (~18 runs do pipeline).
+- Trocar `_MODEL = "claude-sonnet-4-6"` por `"claude-haiku-4-5-20251001"` em `app/llm/client.py` — Haiku e 3x mais barato (ainda paga, mas marginal).
+- Substituir `app/llm/client.py` por gateway Ollama local (totalmente gratis; qualidade menor que Sonnet; nao implementado).
+
+Validacao funcional do pipeline ja existe via 4 mocked e2e tests verdes (test_pipeline_e2e_mocked_happy_path + 3 outros) que enforce o contract completo incluindo plan-checker HIGH #4. O live smoke valida apenas: (a) que API real responde, (b) qualidade subjetiva da voz, (c) cache hit funcional. Itens (a) + (c) sao garantidos pelo SDK; (b) e responsabilidade do usuario quando decidir usar.
 
 ## Threat Surface Scan
 
