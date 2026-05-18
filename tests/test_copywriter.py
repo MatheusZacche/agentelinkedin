@@ -477,3 +477,286 @@ def test_write_draft_handles_pt_br_body(tmp_path: Path) -> None:
     assert "paciência" in loaded.content
     # Ensure no '-' (travessao em PT-BR) used as em-dash em locais inesperados
     # (esta verificacao e leniente — o body pode ter hifen comum normal)
+
+
+# ---------------------------------------------------------------------------
+# Task 3: __main__ CLI e2e tests (10 tests)
+# ---------------------------------------------------------------------------
+
+import shutil
+import sys
+
+import anthropic
+
+copywriter_main = pytest.importorskip("app.copywriter.__main__")
+
+
+def _seed_run_dir(
+    base_dir: Path, *, status: str = "drafting", manifest_extras: dict | None = None
+) -> Path:
+    """Cria um run_dir mock com strategy.md + run.json (status pre-strategist).
+
+    Args:
+        base_dir: tmp_path/<runs-name>; sera criado.
+        status: status no run.json (default 'drafting' = post-strategist OK).
+        manifest_extras: campos extras pra mergear no manifest (defer_reason, etc.).
+    """
+    run_dir = base_dir
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    # Copy strategy_minimal fixture
+    strategy_src = Path("tests/fixtures/strategy_minimal.md").read_text(encoding="utf-8")
+    (run_dir / "strategy.md").write_text(strategy_src, encoding="utf-8")
+
+    # Build run.json (post-strategist OK shape)
+    manifest = {
+        "slug": "2026-05-18-100000-carreira-junior-mobilli",
+        "pilar": "carreira",
+        "angulo": "Reflexao 1 mes na Mobilli como junior",
+        "framework": "BAB",
+        "formato": "text",
+        "status": status,
+        "created_at": "2026-05-18T10:00:00-03:00",
+        "updated_at": "2026-05-18T10:00:00-03:00",
+        "stages": {
+            "strategist": {"status": "ok", "completed_at": "2026-05-18T10:00:00-03:00"},
+            "copywriter": {"status": "pending"},
+            "critic": {"status": "pending"},
+            "rewriter": {"status": "pending"},
+            "presenter": {"status": "pending"},
+        },
+    }
+    if manifest_extras:
+        manifest.update(manifest_extras)
+    (run_dir / "run.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    return run_dir
+
+
+def _seed_situacao(situacao_path: Path) -> Path:
+    """Copia tests/fixtures/situacao_minimal.json pra situacao_path."""
+    situacao_path.parent.mkdir(parents=True, exist_ok=True)
+    src = Path("tests/fixtures/situacao_minimal.json").read_text(encoding="utf-8")
+    situacao_path.write_text(src, encoding="utf-8")
+    return situacao_path
+
+
+def test_main_writes_5_drafts_after_strategist_success(
+    mock_anthropic_client, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Happy path: 5 drafts criados em run_dir/drafts/v01..v05.md, exit 0."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    run_dir = _seed_run_dir(tmp_path / "runs" / "test-run")
+    situacao_path = _seed_situacao(tmp_path / "situacao-latest.json")
+
+    argv = [
+        "--run", str(run_dir),
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = copywriter_main.main(argv)
+    assert exit_code == 0, capsys.readouterr().out
+
+    for i in range(1, 6):
+        draft_path = run_dir / "drafts" / f"v0{i}.md"
+        assert draft_path.exists(), f"v0{i}.md not written"
+
+
+def test_main_updates_run_json_stages_copywriter(
+    mock_anthropic_client, tmp_path: Path
+) -> None:
+    """run.json.stages.copywriter = {status:'ok', drafts_count: 5, completed_at: ISO}."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    run_dir = _seed_run_dir(tmp_path / "runs" / "test-run")
+    situacao_path = _seed_situacao(tmp_path / "situacao-latest.json")
+
+    argv = [
+        "--run", str(run_dir),
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = copywriter_main.main(argv)
+    assert exit_code == 0
+
+    manifest = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    cp_stage = manifest["stages"]["copywriter"]
+    assert cp_stage["status"] == "ok"
+    assert cp_stage["drafts_count"] == 5
+    assert "completed_at" in cp_stage
+    # ISO 8601 string
+    assert isinstance(cp_stage["completed_at"], str)
+
+
+def test_main_copies_run_dir_to_latest_after_success(
+    mock_anthropic_client, tmp_path: Path
+) -> None:
+    """D-2b-09: latest/drafts/v01.md exists after copy_to_latest."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    run_dir = _seed_run_dir(tmp_path / "runs" / "test-run")
+    situacao_path = _seed_situacao(tmp_path / "situacao-latest.json")
+
+    argv = [
+        "--run", str(run_dir),
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = copywriter_main.main(argv)
+    assert exit_code == 0
+
+    latest_dir = tmp_path / "runs" / "latest"
+    assert latest_dir.exists()
+    assert (latest_dir / "drafts" / "v01.md").exists()
+    assert (latest_dir / "strategy.md").exists()
+    assert (latest_dir / "run.json").exists()
+
+
+def test_main_exits_5_when_run_json_status_is_deferred(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """D-2b-10: status='deferred' -> exit 5, payload mentions defer reason + date."""
+    run_dir = _seed_run_dir(
+        tmp_path / "runs" / "test-deferred",
+        status="deferred",
+        manifest_extras={
+            "defer_reason": "window_closed",
+            "next_ideal_date": "2026-05-17",
+        },
+    )
+    situacao_path = _seed_situacao(tmp_path / "situacao-latest.json")
+
+    argv = [
+        "--run", str(run_dir),
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = copywriter_main.main(argv)
+    assert exit_code == 5
+
+    out = capsys.readouterr().out
+    payload = json.loads(out)
+    assert payload["status"] == "skipped"
+    assert payload["reason"] == "strategist_deferred"
+    assert "2026-05-17" in payload["message"]
+
+
+def test_main_exits_5_when_run_dir_missing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """run dir nao existe -> exit 5, reason=run_dir_missing."""
+    missing = tmp_path / "runs" / "nonexistent"
+    situacao_path = _seed_situacao(tmp_path / "situacao-latest.json")
+
+    argv = [
+        "--run", str(missing),
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = copywriter_main.main(argv)
+    assert exit_code == 5
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["status"] == "refused"
+    assert payload["reason"] == "run_dir_missing"
+
+
+def test_main_exits_5_when_strategy_md_missing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """run dir existe sem strategy.md -> exit 5, reason=strategy_missing."""
+    # Cria run_dir manualmente sem strategy.md
+    run_dir = tmp_path / "runs" / "empty-run"
+    run_dir.mkdir(parents=True)
+    situacao_path = _seed_situacao(tmp_path / "situacao-latest.json")
+
+    argv = [
+        "--run", str(run_dir),
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = copywriter_main.main(argv)
+    assert exit_code == 5
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["status"] == "refused"
+    assert payload["reason"] == "strategy_missing"
+
+
+def test_main_exits_5_when_situacao_missing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """situacao.json ausente -> exit 5, reason=situacao_missing."""
+    run_dir = _seed_run_dir(tmp_path / "runs" / "test-run")
+    missing_situacao = tmp_path / "no-situacao.json"
+
+    argv = [
+        "--run", str(run_dir),
+        "--situacao", str(missing_situacao),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = copywriter_main.main(argv)
+    assert exit_code == 5
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["status"] == "refused"
+    assert payload["reason"] == "situacao_missing"
+
+
+def test_main_argparse_invalid_arg_returns_2(
+    tmp_path: Path,
+) -> None:
+    """argparse: --n=foo (not int) -> exit 2 via SystemExit."""
+    with pytest.raises(SystemExit) as exc_info:
+        copywriter_main.main(["--n", "foo"])
+    assert exc_info.value.code == 2
+
+
+def test_main_validates_run_path_argument(tmp_path: Path) -> None:
+    """T-2b-04: path fora de workspace/home -> ValueError."""
+    # Pick a path that is unlikely to be inside cwd or home
+    outside_path = Path("Z:/nonexistent/path") if sys.platform == "win32" else Path("/etc/whatever")
+    # If the OS resolves it to inside home/cwd (rare), the test is unreliable; skip
+    try:
+        resolved = outside_path.resolve()
+        cwd = Path.cwd().resolve()
+        home = Path.home().resolve()
+        if str(resolved).startswith(str(cwd)) or str(resolved).startswith(str(home)):
+            pytest.skip(f"Outside path resolved inside workspace/home: {resolved}")
+    except OSError:
+        pytest.skip("Cannot resolve outside path on this OS")
+
+    with pytest.raises(ValueError, match="fora do workspace/home"):
+        copywriter_main.main(["--run", str(outside_path)])
+
+
+def test_main_handles_llm_failure_returns_1(
+    mock_anthropic_client, monkeypatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """LLM APIConnectionError -> exit 1; manifest.stages.copywriter status=failed."""
+    run_dir = _seed_run_dir(tmp_path / "runs" / "test-run")
+    situacao_path = _seed_situacao(tmp_path / "situacao-latest.json")
+
+    # Monkeypatch generate_drafts in the __main__ module to raise
+    def _fail(*args, **kwargs):
+        # Anthropic APIConnectionError requires a real httpx.Request — use a stub
+        import httpx
+        request = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+        raise anthropic.APIConnectionError(request=request)
+
+    monkeypatch.setattr("app.copywriter.__main__.generate_drafts", _fail)
+
+    argv = [
+        "--run", str(run_dir),
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = copywriter_main.main(argv)
+    assert exit_code == 1
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["status"] == "failed"
+    assert payload["reason"] == "llm_connection_error"
+
+    manifest = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    assert manifest["stages"]["copywriter"]["status"] == "failed"
