@@ -1,0 +1,44 @@
+{
+  "id": "msg_test_critic_001",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "(structured output — see parsed_output)"
+    }
+  ],
+  "parsed_output": {
+    "draft_id": "v01",
+    "iteration": 0,
+    "scored_at": "2026-05-18T10:02:00-03:00",
+    "anti_pattern_breakdown": {
+      "llm_struct_pass": true,
+      "llm_struct_rationale": "Texto evita lista numerada generica; sem pergunta final vaga; sem promessa de thread."
+    },
+    "voice_match": {
+      "score": 0.78,
+      "rationale": "Tom sobrio, primeira pessoa, especifico. Frase 4 ('isso me fez refletir') soa coach corporativo — borderline mas ok."
+    },
+    "hook_strength": {
+      "score": 0.74,
+      "rationale": "Cena temporal concreta + numero (8 dashboards) na frase 2 ancora bem."
+    },
+    "specificity": {
+      "score": 0.82,
+      "rationale": "Cita Mobilli, Power BI, dashboards, refresh time concreto."
+    },
+    "predicted_engagement": {
+      "score": 0.71,
+      "rationale": "Pilar carreira + horario IDEAL + hook concreto. Esperado acima do prior."
+    },
+    "needs_revision": false,
+    "edit_notes": []
+  },
+  "usage": {
+    "input_tokens": 2100,
+    "output_tokens": 220,
+    "cache_read_input_tokens": 2000,
+    "cache_creation_input_tokens": 0
+  }
+}

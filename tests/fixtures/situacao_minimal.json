@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "now": "2026-05-18T10:00:00-03:00",
+  "weekday": "monday",
+  "weekday_pt": "segunda",
+  "window_status": "JANELA_IDEAL",
+  "window_message": "Segunda 10h — janela ideal pra carreira/BI.",
+  "days_since_last_scrape": 1,
+  "last_post": {
+    "date": "2026-04-27",
+    "pilar": "carreira",
+    "engagement_rate": 4.61
+  },
+  "days_since_last_post": 21,
+  "pillar_distribution_30d": {
+    "automacao": {
+      "count": 3,
+      "percent": 25.0,
+      "ideal_percent": 30.0,
+      "gap_percent": -5.0
+    },
+    "bi_dados": {
+      "count": 5,
+      "percent": 41.7,
+      "ideal_percent": 40.0,
+      "gap_percent": 1.7
+    },
+    "carreira": {
+      "count": 1,
+      "percent": 11.1,
+      "ideal_percent": 20.0,
+      "gap_percent": -8.9
+    },
+    "tendencias": {
+      "count": 3,
+      "percent": 22.2,
+      "ideal_percent": 10.0,
+      "gap_percent": 12.2
+    }
+  },
+  "gaps": [
+    {
+      "pilar": "carreira",
+      "gap_percent": -8.9,
+      "severity": "medium"
+    },
+    {
+      "pilar": "automacao",
+      "gap_percent": -5.0,
+      "severity": "medium"
+    }
+  ],
+  "top_hooks_30d": [
+    {
+      "hook_pattern": "Hoje faz X meses que",
+      "count": 2,
+      "avg_engagement": 3.91
+    },
+    {
+      "hook_pattern": "Entreguei N dashboards em",
+      "count": 1,
+      "avg_engagement": 4.61
+    }
+  ],
+  "audience_themes": [
+    {
+      "theme": "junior",
+      "count": 8
+    },
+    {
+      "theme": "transicao",
+      "count": 5
+    },
+    {
+      "theme": "bi",
+      "count": 4
+    }
+  ],
+  "top_k_posts": [
+    {
+      "post_urn": "urn:li:activity:7000000000000000001",
+      "text": "Hoje faz 1 mes que eu virei BI Analyst Junior na Mobilli. Entreguei 8 dashboards em Power BI...",
+      "pilar": "carreira",
+      "engagement_rate": 4.61,
+      "posted_at": "2026-04-27T09:30:00-03:00"
+    },
+    {
+      "post_urn": "urn:li:activity:7000000000000000002",
+      "text": "Refiz 3 modelos de dados que custavam 40 minutos por refresh. Agora rodam em 6.",
+      "pilar": "bi_dados",
+      "engagement_rate": 3.91,
+      "posted_at": "2026-04-13T10:15:00-03:00"
+    },
+    {
+      "post_urn": "urn:li:activity:7000000000000000003",
+      "text": "Automacao do meu fluxo de scraping com Playwright + sessao persistente.",
+      "pilar": "automacao",
+      "engagement_rate": 3.42,
+      "posted_at": "2026-04-06T08:50:00-03:00"
+    }
+  ]
+}

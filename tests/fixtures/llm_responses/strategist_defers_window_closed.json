@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_strategist_002",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\nslug: 2026-05-18-220000-carreira-deferred\ndecision: defer\npilar: carreira\nangulo: (n/a — defer)\nframework: BAB\nformato: text\nhook_type: null\npredicted_engagement_prior: 0.0\nbriefing_used: null\ncreated_at: 2026-05-18T22:00:00-03:00\n---\n\n## Decisao\nNAO postar hoje.\n\n## Por que NAO postar hoje\n- window_status = JANELA_FECHADA (situacao.json)\n- days_since_last_post = 0 (postou hoje)\n- todos os pilares estao acima do ideal nos ultimos 7d\n\n## Proxima data ideal\n2026-05-19 (segunda pela manha, JANELA_IDEAL, pilar carreira ainda em deficit)\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 820,
+    "output_tokens": 140,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1450
+  }
+}

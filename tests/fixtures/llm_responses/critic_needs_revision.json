@@ -1,0 +1,47 @@
+{
+  "id": "msg_test_critic_003",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "(structured output — see parsed_output)"
+    }
+  ],
+  "parsed_output": {
+    "draft_id": "v03",
+    "iteration": 0,
+    "scored_at": "2026-05-18T10:04:00-03:00",
+    "anti_pattern_breakdown": {
+      "llm_struct_pass": true,
+      "llm_struct_rationale": "Estrutura passa regex + struct check; nao bate hooks/vocab proibidos."
+    },
+    "voice_match": {
+      "score": 0.45,
+      "rationale": "Frase 4 ('isso me fez refletir muito sobre minha jornada') usa 2 termos saturados em sequencia e soa coach corporativo. Borderline aceitavel mas pede ajuste."
+    },
+    "hook_strength": {
+      "score": 0.68,
+      "rationale": "Hook ok, abre com cena temporal."
+    },
+    "specificity": {
+      "score": 0.72,
+      "rationale": "Cita Mobilli, mas falta nome de ferramenta concreta."
+    },
+    "predicted_engagement": {
+      "score": 0.58,
+      "rationale": "Voice match baixo deve afetar engajamento real."
+    },
+    "needs_revision": true,
+    "edit_notes": [
+      "Substituir 'isso me fez refletir muito sobre minha jornada' (2 vocab saturados) por observacao especifica.",
+      "Adicionar nome de ferramenta concreta (ex: Power BI, dbt, Looker)."
+    ]
+  },
+  "usage": {
+    "input_tokens": 2100,
+    "output_tokens": 240,
+    "cache_read_input_tokens": 2000,
+    "cache_creation_input_tokens": 0
+  }
+}

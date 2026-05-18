@@ -1,0 +1,47 @@
+{
+  "id": "msg_test_critic_002",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "(structured output — see parsed_output)"
+    }
+  ],
+  "parsed_output": {
+    "draft_id": "v02",
+    "iteration": 0,
+    "scored_at": "2026-05-18T10:03:00-03:00",
+    "anti_pattern_breakdown": {
+      "llm_struct_pass": false,
+      "llm_struct_rationale": "Hook generico ('Vou te contar 5 coisas...') + lista numerada de dicas genericas sem contexto pessoal. Bate na estrutura proibida."
+    },
+    "voice_match": {
+      "score": 0.65,
+      "rationale": "Estrutura template-y; voz nao se diferencia do generico."
+    },
+    "hook_strength": {
+      "score": 0.42,
+      "rationale": "Hook saturado, abre com numero generico sem ancorar em experiencia."
+    },
+    "specificity": {
+      "score": 0.55,
+      "rationale": "Dicas amplas; falta nomes proprios, ferramentas, numeros."
+    },
+    "predicted_engagement": {
+      "score": 0.38,
+      "rationale": "Hook generico baixa estimativa apesar do horario."
+    },
+    "needs_revision": true,
+    "edit_notes": [
+      "Reescrever hook abandonando 'X coisas que aprendi' (anti-padrao listado).",
+      "Trocar lista numerada de dicas por 1 cena especifica com ferramenta + numero."
+    ]
+  },
+  "usage": {
+    "input_tokens": 2100,
+    "output_tokens": 280,
+    "cache_read_input_tokens": 2000,
+    "cache_creation_input_tokens": 0
+  }
+}

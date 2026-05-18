@@ -1,0 +1,20 @@
+{
+  "id": "msg_test_presenter_001",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "(note: presenter is pure-Python sort in v1; this stub reserved for optional rationale call in v2)"
+    }
+  ],
+  "parsed_output": {
+    "por_que_este_e_melhor": "Hook abre com numero concreto (8 dashboards em 30d) que ancora o resto do post; voz mais proxima dos top-K (sem adjetivo gerado)."
+  },
+  "usage": {
+    "input_tokens": 1900,
+    "output_tokens": 60,
+    "cache_read_input_tokens": 1850,
+    "cache_creation_input_tokens": 0
+  }
+}

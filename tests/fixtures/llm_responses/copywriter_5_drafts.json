@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_copywriter_001",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\ndraft_id: v01\nangle: Numeros concretos do primeiro mes\nframework: BAB\nhook_type: numero_especifico\npredicted_score: 0.65\ncreated_at: 2026-05-18T10:01:00-03:00\niteration: 0\nparent_draft: null\n---\n\nFaz 1 mes que eu virei BI Analyst Junior na Mobilli.\n\nEntreguei 8 dashboards em Power BI, fiz 14 reunioes com stakeholders e refiz 3 modelos de dados que estavam custando ~40 minutos a cada refresh.\n\nO que aprendi: o tempo de uma analise nao e gasto na query — e em entender qual e a pergunta certa antes.\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1800,
+    "output_tokens": 160,
+    "cache_read_input_tokens": 1800,
+    "cache_creation_input_tokens": 0
+  }
+}
