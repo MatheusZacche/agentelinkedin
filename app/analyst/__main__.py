@@ -13,7 +13,6 @@ Uso:
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 import shutil
 import sys
@@ -22,6 +21,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from app._io import print_json
 from app.analyst.refusal import check_db_state
 from app.analyst.report import build
 from app.scrapers.atomic import write_json_atomic
@@ -33,17 +33,6 @@ TZ_BR = ZoneInfo("America/Sao_Paulo")
 
 _EXIT_OK = 0
 _EXIT_REFUSED = 5  # D-2a-05
-
-
-def _print_json(payload: dict) -> None:
-    """Imprime JSON com pt-BR via UTF-8 buffer (Windows cp1252 fallback)."""
-    text = json.dumps(payload, ensure_ascii=False, indent=2)
-    try:
-        sys.stdout.buffer.write(text.encode("utf-8") + b"\n")
-        sys.stdout.buffer.flush()
-    except AttributeError:
-        # Stdin/stdout pode estar wrapped em pytest capsys — fallback pra print
-        print(text)
 
 
 def _validate_path_argument(p: Path) -> Path:
@@ -117,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
             ),
         }
         # Stdout para squad runtime (D-2a-05). NAO escreve latest (Open Question 5).
-        _print_json(payload)
+        print_json(payload)
         return _EXIT_REFUSED
 
     # Build SituacaoReport — `now` tz-aware injetado
@@ -136,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     latest_path = output_root / "situacao-latest.json"
     shutil.copyfile(situacao_target, latest_path)
 
-    _print_json(payload)
+    print_json(payload)
     log.info(
         "Situacao emitida: %s + copia em %s (window=%s, days_since_last=%s)",
         situacao_target,
