@@ -3,7 +3,11 @@ minversion = "8.0"
 addopts = "-ra -q --strict-markers -m 'not live'"
 testpaths = ["tests"]
 markers = [
-    "live: requires authenticated LinkedIn browser session via setup_session.py (run with: pytest -m live)",
+    # `live` covers BOTH live DOM (Phase 1 — LinkedIn session via setup_session.py)
+    # AND live LLM (Phase 2b — real Anthropic API via ANTHROPIC_API_KEY).
+    # Auto-skips in both cases when the required credential is absent.
+    # To filter further: `pytest -m "live and not dom"` for LLM-only smoke.
+    "live: requires authenticated LinkedIn session (DOM) or ANTHROPIC_API_KEY (LLM); run with: pytest -m live",
 ]
 
 [tool.ruff]
