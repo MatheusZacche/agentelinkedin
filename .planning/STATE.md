@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 02B Plan 01 (foundation) complete; Plans B-E remain
-last_updated: "2026-05-18T15:00:00.000Z"
-last_activity: 2026-05-18 -- Phase 02B Plan 01 foundation complete (26 tests added, 147 green)
+stopped_at: Phase 02B Plan 02 (strategist) complete; Plans C-E remain (copywriter, critic+rewriter, presenter)
+last_updated: "2026-05-18T16:00:00.000Z"
+last_activity: 2026-05-18 -- Phase 02B Plan 02 strategist complete (30 tests added, 177 green)
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 16
-  completed_plans: 12
-  percent: 31
+  completed_plans: 13
+  percent: 35
 ---
 
 # Project State
@@ -27,19 +27,19 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 ## Current Position
 
 Phase: 02B (pipeline-de-drafts-strategist-critic-loop) — EXECUTING
-Plan: 2 of 5 (Plan 01 foundation DONE 2026-05-18)
-Status: Executing Phase 02B — foundation complete, ready for Plan B (strategist)
-Last activity: 2026-05-18 -- Phase 02B Plan 01 foundation complete
+Plan: 3 of 5 (Plans 01 + 02 DONE 2026-05-18 — foundation + strategist)
+Status: Executing Phase 02B — strategist complete, ready for Plan C (copywriter)
+Last activity: 2026-05-18 -- Phase 02B Plan 02 strategist complete
 
-Progress: [██░░░░░░░░] 20% of Phase 2b (1/5 plans)
+Progress: [████░░░░░░] 40% of Phase 2b (2/5 plans)
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 12 (Phases 1 + 2a + P2b Plan 01)
+- Total plans completed: 13 (Phases 1 + 2a + P2b Plans 01-02)
 - Average duration: ~36 min
-- Total execution time: ~438 min
+- Total execution time: ~473 min
 
 **By Phase:**
 
@@ -48,13 +48,26 @@ Progress: [██░░░░░░░░] 20% of Phase 2b (1/5 plans)
 | 0. Bootstrap | n/a | n/a | n/a |
 | 1. Coleta funcional | 6/6 ✓ | ~290m | ~48m |
 | 2a. Analyst | 5/5 ✓ | ~120m | ~24m |
-| 2b. Pipeline drafts | 1/5 in progress | ~28m | ~28m |
+| 2b. Pipeline drafts | 2/5 in progress | ~63m | ~31m |
 
 ## Accumulated Context
 
 ### Decisions
 
 Decisions are logged in PROJECT.md Key Decisions table.
+
+Recent decisions from 02B Plan 02 (2026-05-18):
+
+- **Pre-LLM hard gate (decision.should_defer)** prioridade sobre LLM em 4 codes
+  (stale_scrape > window_closed > posted_today > pillars_saturated). LLM nao
+  pode override esses gates (T-2b-12). `_next_ideal_window_date` scaneia ate
+  14 dias forward chamando `app.analyst.window.status_for`.
+- **`mock_anthropic_client` fixture agora seta `ANTHROPIC_API_KEY=test-key`**
+  (Rule 3 deviation): CLI flows que chamam `get_anthropic_client()`
+  internamente precisam da env var antes do monkeypatch agir. Aplicado em
+  `tests/conftest.py` per-test via monkeypatch.setenv (sem leak).
+- **`_validate_path_argument` copy verbatim de `app/analyst/__main__.py`** per
+  PATTERNS S4 — desacopla stages, evita import circular entre P2a e P2b.
 
 Recent decisions from 02B Plan 01 (2026-05-18):
 
@@ -119,7 +132,7 @@ Earlier decisions (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-18T15:00:00.000Z
-Stopped at: Phase 2b Plan 01 (foundation) complete — 7 task commits + SUMMARY
-Resume file: .planning/phases/02B-pipeline-de-drafts-strategist-critic-loop/02b-02-PLAN.md (TBD — strategist)
-Resume prerequisites: None (foundation lands all infra; Plan B can start clean)
+Last session: 2026-05-18T16:00:00.000Z
+Stopped at: Phase 2b Plan 02 (strategist) complete — 3 task commits + SUMMARY (177 tests green)
+Resume file: .planning/phases/02B-pipeline-de-drafts-strategist-critic-loop/02b-03-PLAN.md (TBD — copywriter)
+Resume prerequisites: None (strategist lands data/runs/<slug>/strategy.md + run.json; Plan C reads from latest)

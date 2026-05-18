@@ -34,10 +34,10 @@ Cada requirement mapeia para um phase no `.planning/ROADMAP.md`.
 
 ### Strategist (P2b)
 
-- [ ] **STRAT-01**: `app/strategist.py` lê `situacao.json` + briefing opcional + `references/perfil.md` → emite `strategy.md`
-- [ ] **STRAT-02**: Strategist pode retornar `decision: defer` com proxima data ideal — se janela fechou, postou ontem, ou usuario ja postou hoje
-- [ ] **STRAT-03**: Strategist defende a escolha em 2-3 frases citando dados concretos (gap, deficit por pilar, audience theme)
-- [ ] **STRAT-04**: Strategist emite `predicted_engagement` a priori baseado em media historica do pilar+horario+framework
+- [x] **STRAT-01**: `app/strategist.py` lê `situacao.json` + briefing opcional + `references/perfil.md` → emite `strategy.md` (DONE 02B-02, 2026-05-18)
+- [x] **STRAT-02**: Strategist pode retornar `decision: defer` com proxima data ideal — se janela fechou, postou ontem, ou usuario ja postou hoje (DONE 02B-02, 2026-05-18 — pre-LLM gate em decision.should_defer + LLM-decided defer path)
+- [x] **STRAT-03**: Strategist defende a escolha em 2-3 frases citando dados concretos (gap, deficit por pilar, audience theme) (DONE 02B-02, 2026-05-18)
+- [x] **STRAT-04**: Strategist emite `predicted_engagement` a priori baseado em media historica do pilar+horario+framework (DONE 02B-02, 2026-05-18 — predicted_engagement_prior float [0,1] em frontmatter)
 
 ### Draft (P2b) — copywriter
 
@@ -125,7 +125,7 @@ Deferred to future release.
 | SCRAPE-01..05 | P1 | Pending |
 | METRICS-01..03 | P1 | Pending |
 | RZON-01..05 | P2a | Pending |
-| STRAT-01..04 | P2b | Pending |
+| STRAT-01..04 | P2b | Complete (02B-02) |
 | DRAFT-01..04 | P2b | Pending |
 | CRIT-01..05 | P2b | Pending |
 | REFI-01..03 | P2b | Pending |
