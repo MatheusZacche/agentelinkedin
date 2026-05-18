@@ -19,6 +19,7 @@ import pytest
 # importorskip pra que a coleta nao falhe enquanto modulos sao escritos task a task
 slug_mod = pytest.importorskip("app.strategist.slug")
 decision_mod = pytest.importorskip("app.strategist.decision")
+strategy_mod = pytest.importorskip("app.strategist.strategy")
 
 
 TZ_BR = ZoneInfo("America/Sao_Paulo")
@@ -183,3 +184,187 @@ def test_should_defer_stale_scrape() -> None:
     result = decision_mod.should_defer(situacao, now=now)
     assert result is not None
     assert result.code == "stale_scrape"
+
+
+# ---------------------------------------------------------------------------
+# Task 2 — strategy.build_strategy tests (mocked LLM)
+# ---------------------------------------------------------------------------
+
+_SITUACAO_FIXTURE_PATH = Path("tests/fixtures/situacao_minimal.json")
+_BRIEF_FIXTURE_PATH = Path("tests/fixtures/post_brief_minimal.md")
+
+
+def _load_situacao_fixture() -> dict:
+    return json.loads(_SITUACAO_FIXTURE_PATH.read_text(encoding="utf-8"))
+
+
+def test_build_strategy_returns_strategy_report_when_llm_proposes(mock_anthropic_client):
+    """STRAT-01: situacao + no brief + mocked LLM -> StrategyReport(decision='post', ...)."""
+    situacao = _load_situacao_fixture()
+    mock_anthropic_client.messages.set_next("strategist_proposes_carreira")
+    now = datetime(2026, 5, 18, 10, 0, 0, tzinfo=TZ_BR)
+
+    report = strategy_mod.build_strategy(
+        situacao,
+        brief_text=None,
+        now=now,
+        llm_client=mock_anthropic_client,
+    )
+
+    assert isinstance(report, strategy_mod.StrategyReport)
+    assert report.decision == "post"
+    assert report.pilar == "carreira"
+    assert report.framework == "BAB"
+    assert 0.0 < report.predicted_engagement_prior <= 1.0
+    assert report.briefing_used is None
+    assert report.slug.startswith("2026-05-18-100000-carreira-")
+
+
+def test_build_strategy_records_briefing_used_when_brief_passed(mock_anthropic_client):
+    """Brief path is recorded in StrategyReport.briefing_used (D-2b-11)."""
+    situacao = _load_situacao_fixture()
+    brief_text = _BRIEF_FIXTURE_PATH.read_text(encoding="utf-8")
+    mock_anthropic_client.messages.set_next("strategist_proposes_with_brief")
+    now = datetime(2026, 5, 18, 10, 0, 0, tzinfo=TZ_BR)
+
+    report = strategy_mod.build_strategy(
+        situacao,
+        brief_text=brief_text,
+        brief_path=str(_BRIEF_FIXTURE_PATH),
+        now=now,
+        llm_client=mock_anthropic_client,
+    )
+
+    assert report.briefing_used == str(_BRIEF_FIXTURE_PATH)
+
+
+def test_build_strategy_returns_defer_when_pre_llm_gate_triggers(mock_anthropic_client):
+    """STRAT-02: pre-gate (window_closed) -> defer WITHOUT calling LLM."""
+    situacao = _load_situacao_fixture()
+    situacao["window_status"] = "JANELA_FECHADA"
+    now = datetime(2026, 5, 18, 15, 0, 0, tzinfo=TZ_BR)
+
+    report = strategy_mod.build_strategy(
+        situacao,
+        brief_text=None,
+        now=now,
+        llm_client=mock_anthropic_client,
+    )
+
+    assert report.decision == "defer"
+    assert report.defer_reason is not None
+    assert report.next_ideal_date is not None
+    assert report.slug.endswith("-deferred")
+    # T-2b-12: LLM nao foi chamado
+    assert len(mock_anthropic_client.messages._call_log) == 0
+
+
+def test_build_strategy_returns_defer_when_llm_proposes_defer(mock_anthropic_client):
+    """Pre-gate passa (IDEAL) MAS LLM retorna decision: defer."""
+    situacao = _load_situacao_fixture()
+    # JANELA_IDEAL + gaps non-empty -> pre-gate passa
+    mock_anthropic_client.messages.set_next("strategist_defers_window_closed")
+    now = datetime(2026, 5, 18, 9, 0, 0, tzinfo=TZ_BR)
+
+    report = strategy_mod.build_strategy(
+        situacao,
+        brief_text=None,
+        now=now,
+        llm_client=mock_anthropic_client,
+    )
+
+    assert report.decision == "defer"
+    # LLM foi chamado uma vez
+    assert len(mock_anthropic_client.messages._call_log) == 1
+    assert report.slug.endswith("-deferred")
+
+
+def test_strategy_md_cites_gap_or_theme(mock_anthropic_client):
+    """STRAT-03: rationale_md cites concrete data (gap | theme | deficit | carreira)."""
+    import re
+
+    situacao = _load_situacao_fixture()
+    mock_anthropic_client.messages.set_next("strategist_proposes_carreira")
+    now = datetime(2026, 5, 18, 10, 0, 0, tzinfo=TZ_BR)
+
+    report = strategy_mod.build_strategy(
+        situacao,
+        brief_text=None,
+        now=now,
+        llm_client=mock_anthropic_client,
+    )
+
+    assert re.search(
+        r"(gap|theme|tema|deficit|carreira|junior)",
+        report.rationale_md,
+        re.IGNORECASE,
+    )
+
+
+def test_strategy_md_has_predicted_engagement(mock_anthropic_client):
+    """STRAT-04: predicted_engagement_prior is float in [0, 1]; matches fixture 0.62."""
+    situacao = _load_situacao_fixture()
+    mock_anthropic_client.messages.set_next("strategist_proposes_carreira")
+    now = datetime(2026, 5, 18, 10, 0, 0, tzinfo=TZ_BR)
+
+    report = strategy_mod.build_strategy(
+        situacao,
+        brief_text=None,
+        now=now,
+        llm_client=mock_anthropic_client,
+    )
+
+    assert isinstance(report.predicted_engagement_prior, float)
+    assert 0.0 <= report.predicted_engagement_prior <= 1.0
+    # Fixture value
+    assert report.predicted_engagement_prior == pytest.approx(0.62, abs=1e-6)
+
+
+def test_build_strategy_passes_correct_cache_blocks_to_llm(mock_anthropic_client):
+    """3 system blocks com cache_control, na ordem: prompt -> top_k few-shot -> anti_patterns."""
+    situacao = _load_situacao_fixture()
+    mock_anthropic_client.messages.set_next("strategist_proposes_carreira")
+    now = datetime(2026, 5, 18, 10, 0, 0, tzinfo=TZ_BR)
+
+    strategy_mod.build_strategy(
+        situacao,
+        brief_text=None,
+        now=now,
+        llm_client=mock_anthropic_client,
+    )
+
+    call = mock_anthropic_client.messages._call_log[-1]
+    system_blocks = call["kwargs"]["system"]
+    assert len(system_blocks) == 3
+    # Block 1: system prompt (strategist.md)
+    assert "Strategist" in system_blocks[0]["text"]
+    # Block 2: few-shot (top-K posts)
+    assert "few-shot" in system_blocks[1]["text"] or "Top-K" in system_blocks[1]["text"]
+    # Block 3: anti_patterns.md
+    assert "Anti-padroes" in system_blocks[2]["text"] or "Hooks proibidos" in system_blocks[2]["text"]
+    for block in system_blocks:
+        assert block["cache_control"] == {"type": "ephemeral"}
+
+
+def test_build_strategy_uses_charter_in_system_prompt(mock_anthropic_client):
+    """prompts/strategist.md (system block 1) contem os 5 charter traits."""
+    import re
+
+    situacao = _load_situacao_fixture()
+    mock_anthropic_client.messages.set_next("strategist_proposes_carreira")
+    now = datetime(2026, 5, 18, 10, 0, 0, tzinfo=TZ_BR)
+
+    strategy_mod.build_strategy(
+        situacao,
+        brief_text=None,
+        now=now,
+        llm_client=mock_anthropic_client,
+    )
+
+    call = mock_anthropic_client.messages._call_log[-1]
+    system_prompt_text = call["kwargs"]["system"][0]["text"]
+    # Charter traits (case-insensitive presence check)
+    for keyword in ("honesto", "recusar", "raciocinio", "pessimista", "sobrio"):
+        assert re.search(keyword, system_prompt_text, re.IGNORECASE), (
+            f"charter keyword '{keyword}' missing from strategist.md"
+        )

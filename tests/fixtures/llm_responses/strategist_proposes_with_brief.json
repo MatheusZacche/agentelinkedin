@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_strategist_003",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\nslug: 2026-05-18-100000-carreira-30-dias-mobilli\ndecision: post\npilar: carreira\nangulo: 30 dias na Mobilli como BI Analyst Junior\nframework: BAB\nformato: text\nhook_type: numero_especifico\npredicted_engagement_prior: 0.68\nbriefing_used: tests/fixtures/post_brief_minimal.md\ncreated_at: 2026-05-18T10:00:00-03:00\n---\n\n## Decisao\nPostar hoje, pilar carreira, angulo \"30 dias Mobilli\", framework BAB ancorado no briefing.\n\n## Por que agora\nO briefing pede reflexao sobre 30 dias na Mobilli. Carreira esta com gap de -8.9% (situacao.gaps[0]) — combina com a janela aberta. Audience_theme \"junior\" tem count=8 em 30d. Window JANELA_IDEAL ate 10h.\n\n## Por que este angulo\nBriefing cita 8 dashboards entregues + 3 modelos otimizados (40min -> 6min). Numeros concretos > generalizacao. Ancora em cena pessoal do top-K post recente do pilar carreira.\n\n## Predicao\npredicted_engagement_prior: 0.68 (pilar carreira + horario IDEAL + BAB framework + numero especifico no hook).\n\n## Riscos\n- Hook deve variar do top post recente que ja usou marco temporal de 1 mes.\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1100,
+    "output_tokens": 320,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1500
+  }
+}
