@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_copywriter_v04",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\ndraft_id: v04\nangle: Tres aprendizados especificos\nframework: BAB\nhook_type: lista_curta_especifica\npredicted_score: 0.66\ncreated_at: 2026-05-18T10:02:30-03:00\niteration: 0\nparent_draft: null\n---\n\nTres coisas concretas que entendi nesse primeiro mes como BI Junior na Mobilli:\n\n1. Refresh lento (40 min) quase nunca e culpa do dado bruto. Era modelo mal desenhado: uma fato gigante puxando colunas de dimensoes via merge. Separei: caiu pra 6 min.\n\n2. Stakeholder quase nunca quer o KPI que pediu. Pediu \"vendas por regiao\". Queria \"qual regiao caiu na ultima semana e por que\". A diferenca esta no verbo.\n\n3. Um print do erro vale mais do que uma descricao do erro. Quando travei numa medida DAX, mandar o codigo + screenshot resolveu em minutos o que um audio de 5 minutos nao resolveu.\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1800,
+    "output_tokens": 240,
+    "cache_read_input_tokens": 1800,
+    "cache_creation_input_tokens": 0
+  }
+}

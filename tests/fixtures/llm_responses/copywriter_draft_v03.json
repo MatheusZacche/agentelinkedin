@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_copywriter_v03",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\ndraft_id: v03\nangle: Comparacao antes vs depois\nframework: BAB\nhook_type: contraste_temporal\npredicted_score: 0.72\ncreated_at: 2026-05-18T10:02:00-03:00\niteration: 0\nparent_draft: null\n---\n\n1 mes atras eu nao sabia o que era um data mart.\n\nHoje desenhei 3, com fato e dimensao separadas, relacionamento em estrela, particao por mes. Nao virei especialista (longe disso), mas a distancia entre desconforto e fluencia nesse primeiro mes foi maior do que em qualquer mes da minha vida profissional anterior.\n\nA diferenca: nao foi curso. Foi entrega real, errando ao vivo, com gente que faz isso ha 10 anos olhando e corrigindo na hora.\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1800,
+    "output_tokens": 195,
+    "cache_read_input_tokens": 1800,
+    "cache_creation_input_tokens": 0
+  }
+}

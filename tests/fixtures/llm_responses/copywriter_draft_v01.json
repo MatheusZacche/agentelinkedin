@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_copywriter_v01",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\ndraft_id: v01\nangle: Numeros concretos do primeiro mes\nframework: BAB\nhook_type: numero_especifico\npredicted_score: 0.78\ncreated_at: 2026-05-18T10:01:00-03:00\niteration: 0\nparent_draft: null\n---\n\n8 dashboards entregues nas primeiras 4 semanas como BI Analyst Junior na Mobilli.\n\n14 reunioes com stakeholders pra entender qual era a pergunta real por tras de cada pedido. 3 modelos refeitos que custavam 40 minutos por refresh: agora rodam em 6.\n\nO que mais aprendi: o tempo de uma analise nao mora na query. Mora em entender qual e a pergunta certa antes de abrir o Power BI.\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1800,
+    "output_tokens": 180,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1800
+  }
+}

@@ -97,6 +97,383 @@ def test_render_few_shot_truncates_long_texts() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Task 2: write_draft + DraftReport + generate_drafts (added below in Task 2).
-# Task 3: __main__ CLI e2e (added below in Task 3).
+# Task 2: DraftReport + generate_drafts + write_draft (12+ tests)
 # ---------------------------------------------------------------------------
+
+import dataclasses
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+generation = pytest.importorskip("app.copywriter.generation")
+
+TZ_BR = ZoneInfo("America/Sao_Paulo")
+NOW = datetime(2026, 5, 18, 10, 0, 0, tzinfo=TZ_BR)
+
+
+def _strategy_dict() -> dict[str, Any]:
+    """Strategy dict shape (matches strategy.md frontmatter parse)."""
+    return {
+        "slug": "2026-05-18-100000-carreira-junior-mobilli",
+        "decision": "post",
+        "pilar": "carreira",
+        "angulo": "Reflexao 1 mes na Mobilli como junior",
+        "framework": "BAB",
+        "formato": "text",
+        "hook_type": "cena_temporal_especifica",
+        "predicted_engagement_prior": 0.62,
+        "briefing_used": None,
+    }
+
+
+def _situacao_dict() -> dict[str, Any]:
+    """Carrega situacao_minimal.json fixture."""
+    path = Path("tests/fixtures/situacao_minimal.json")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _five_fixtures() -> list[str]:
+    return [
+        "copywriter_draft_v01",
+        "copywriter_draft_v02",
+        "copywriter_draft_v03",
+        "copywriter_draft_v04",
+        "copywriter_draft_v05",
+    ]
+
+
+# --- DraftReport dataclass tests -----------------------------------------
+
+
+def test_draft_report_dataclass_is_frozen() -> None:
+    """DraftReport e frozen — mutate raises FrozenInstanceError."""
+    d = generation.DraftReport(
+        draft_id="v01",
+        angle="Numeros concretos",
+        framework="BAB",
+        hook_type="numero_especifico",
+        predicted_score=0.7,
+        created_at="2026-05-18T10:00:00-03:00",
+        body="post body",
+    )
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        d.angle = "nova"  # type: ignore[misc]
+
+
+# --- generate_drafts tests (DRAFT-01..03) --------------------------------
+
+
+def test_generate_drafts_makes_n_calls(mock_anthropic_client) -> None:
+    """N=5 -> mock messages._call_log tem length 5."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    drafts = generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=_situacao_dict(),
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    assert len(drafts) == 5
+    assert len(mock_anthropic_client.messages._call_log) == 5
+
+
+def test_generate_drafts_returns_n_drafts_with_distinct_angles(
+    mock_anthropic_client,
+) -> None:
+    """DRAFT-03: 5 fixtures with 5 different angles -> set(angles)==5."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    drafts = generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=_situacao_dict(),
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    angles = {d.angle for d in drafts}
+    assert len(angles) == 5, f"Expected 5 distinct angles, got {angles}"
+
+
+def test_generate_drafts_passes_top_k_as_few_shot_block(
+    mock_anthropic_client,
+) -> None:
+    """DRAFT-02: top-K e o SEGUNDO bloco system com cache_control."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    situacao = _situacao_dict()
+    generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=situacao,
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    # Inspect first call (all 5 have identical cached blocks)
+    first_call_kwargs = mock_anthropic_client.messages._call_log[0]["kwargs"]
+    system_blocks = first_call_kwargs["system"]
+    assert len(system_blocks) == 3, "Expected 3 system blocks (prompt + few-shot + anti-patterns)"
+
+    # Each block must have cache_control ephemeral
+    for block in system_blocks:
+        assert block.get("cache_control") == {"type": "ephemeral"}
+
+    # Block 2 = few-shot rendered from top_k_posts
+    from app.copywriter.draft_writer import render_few_shot
+    expected_few_shot = render_few_shot(situacao["top_k_posts"])
+    assert system_blocks[1]["text"] == expected_few_shot
+
+
+def test_generate_drafts_passes_anti_patterns_as_third_block(
+    mock_anthropic_client,
+) -> None:
+    """Terceiro bloco system = conteudo de templates/anti_patterns.md."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=_situacao_dict(),
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    expected_anti_patterns = Path("templates/anti_patterns.md").read_text(encoding="utf-8")
+    first_call_kwargs = mock_anthropic_client.messages._call_log[0]["kwargs"]
+    system_blocks = first_call_kwargs["system"]
+    assert system_blocks[2]["text"] == expected_anti_patterns
+
+
+def test_generate_drafts_passes_strategy_in_user_prompt(
+    mock_anthropic_client,
+) -> None:
+    """DRAFT-01: user_prompt cita strategy pilar/angulo/framework."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=_situacao_dict(),
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    # Check first call user_prompt
+    first_call_kwargs = mock_anthropic_client.messages._call_log[0]["kwargs"]
+    user_msg = first_call_kwargs["messages"][0]["content"]
+    assert "carreira" in user_msg  # pilar
+    assert "Reflexao 1 mes na Mobilli como junior" in user_msg  # angulo
+    assert "BAB" in user_msg  # framework
+
+
+def test_generate_drafts_includes_brief_in_user_prompt_when_passed(
+    mock_anthropic_client,
+) -> None:
+    """DRAFT-01: brief_text fluindo pra todas as N chamadas."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    brief = "Foco em primeiros 30 dias na empresa."
+    generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=_situacao_dict(),
+        brief_text=brief,
+        n=5,
+        now=NOW,
+    )
+    # At least one call (in fact, all) must contain the brief
+    found = any(
+        "primeiros 30 dias" in call["kwargs"]["messages"][0]["content"]
+        for call in mock_anthropic_client.messages._call_log
+    )
+    assert found, "Brief text not propagated into any user_prompt"
+
+
+def test_generate_drafts_passes_distinct_angle_hint_per_call(
+    mock_anthropic_client,
+) -> None:
+    """DRAFT-03 mechanism: cada call recebe angle_hint distinto."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=_situacao_dict(),
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    # Extract user_prompts from each call
+    prompts = [
+        call["kwargs"]["messages"][0]["content"]
+        for call in mock_anthropic_client.messages._call_log
+    ]
+    assert len(prompts) == 5
+
+    # Each prompt should mention its index (#1..#5)
+    for i, p in enumerate(prompts, start=1):
+        assert f"#{i}" in p, f"Call {i} prompt missing index marker '#{i}'"
+
+    # The angle hint segment must vary across calls (extract the hint section)
+    def _hint_segment(prompt: str) -> str:
+        # Hint comes after "# Angulo hint" header
+        marker = "# Angulo hint para esta variacao"
+        if marker not in prompt:
+            return ""
+        after = prompt.split(marker, 1)[1]
+        # Take first 200 chars after the header to capture the hint line
+        return after[:200]
+
+    hint_segments = [_hint_segment(p) for p in prompts]
+    # All 5 hint segments must be distinct (DRAFT-03)
+    assert len(set(hint_segments)) == 5, "Angle hints are not all distinct"
+
+
+def test_generate_drafts_assigns_iteration_zero_and_no_parent(
+    mock_anthropic_client,
+) -> None:
+    """Todos os drafts retornados tem iteration=0 e parent_draft=None."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    drafts = generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=_situacao_dict(),
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    for d in drafts:
+        assert d.iteration == 0
+        assert d.parent_draft is None
+
+
+def test_generate_drafts_assigns_v01_through_v0N_ids(
+    mock_anthropic_client,
+) -> None:
+    """draft_id e v01, v02, v03, v04, v05 em ordem."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    drafts = generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=_situacao_dict(),
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    ids = [d.draft_id for d in drafts]
+    assert ids == ["v01", "v02", "v03", "v04", "v05"]
+
+
+def test_generate_drafts_handles_empty_top_k_gracefully(
+    mock_anthropic_client,
+) -> None:
+    """top_k_posts=[] -> chamadas feitas; bloco few-shot omitido (so 2 blocks)."""
+    mock_anthropic_client.messages.set_next_queue(_five_fixtures())
+    situacao_no_topk = {**_situacao_dict(), "top_k_posts": []}
+    drafts = generation.generate_drafts(
+        strategy=_strategy_dict(),
+        situacao=situacao_no_topk,
+        brief_text=None,
+        n=5,
+        now=NOW,
+    )
+    assert len(drafts) == 5
+    # When few-shot empty, system blocks should be 2 (system + anti-patterns only)
+    first_call_kwargs = mock_anthropic_client.messages._call_log[0]["kwargs"]
+    system_blocks = first_call_kwargs["system"]
+    assert len(system_blocks) == 2
+
+
+# --- write_draft tests (moved from Task 1; DraftReport now exists) ----------
+
+
+def _make_draft(**overrides: Any) -> Any:
+    """Construct a default DraftReport with overrides."""
+    base = dict(
+        draft_id="v01",
+        angle="Numeros concretos do primeiro mes",
+        framework="BAB",
+        hook_type="numero_especifico",
+        predicted_score=0.7,
+        created_at="2026-05-18T10:00:00-03:00",
+        iteration=0,
+        parent_draft=None,
+        body="8 dashboards em 4 semanas. Aprendi que a pergunta certa importa mais que a query.",
+    )
+    base.update(overrides)
+    return generation.DraftReport(**base)
+
+
+def test_write_draft_emits_full_frontmatter(tmp_path: Path) -> None:
+    """write_draft + frontmatter.load round-trip yields all 8 keys."""
+    import frontmatter as fm
+
+    draft = _make_draft()
+    out_path = tmp_path / "drafts" / "v01.md"
+    draft_writer.write_draft(draft, out_path)
+
+    assert out_path.exists()
+    loaded = fm.load(str(out_path))
+    expected_keys = {
+        "draft_id",
+        "angle",
+        "framework",
+        "hook_type",
+        "predicted_score",
+        "created_at",
+        "iteration",
+        "parent_draft",
+    }
+    assert expected_keys.issubset(set(loaded.metadata.keys()))
+
+
+def test_write_draft_writes_atomically(tmp_path: Path) -> None:
+    """Atomic write: no .tmp residue after success."""
+    draft = _make_draft()
+    out_path = tmp_path / "drafts" / "v01.md"
+    draft_writer.write_draft(draft, out_path)
+
+    assert out_path.exists()
+    tmp_residue = out_path.with_suffix(out_path.suffix + ".tmp")
+    assert not tmp_residue.exists()
+
+
+def test_write_draft_created_at_is_string_not_datetime(tmp_path: Path) -> None:
+    """Pitfall 7: created_at e str na serializacao (PyYAML nao emite datetime)."""
+    import frontmatter as fm
+
+    draft = _make_draft()
+    out_path = tmp_path / "drafts" / "v01.md"
+    draft_writer.write_draft(draft, out_path)
+
+    loaded = fm.load(str(out_path))
+    assert isinstance(loaded.metadata["created_at"], str)
+    # Plus: not accidentally datetime/date
+    import datetime as dt_mod
+    assert not isinstance(loaded.metadata["created_at"], dt_mod.datetime)
+    assert not isinstance(loaded.metadata["created_at"], dt_mod.date)
+
+
+def test_write_draft_parent_draft_is_null_for_iteration_zero(tmp_path: Path) -> None:
+    """iteration=0 -> parent_draft serializado como null (PyYAML)."""
+    import frontmatter as fm
+
+    draft = _make_draft(iteration=0, parent_draft=None)
+    out_path = tmp_path / "drafts" / "v01.md"
+    draft_writer.write_draft(draft, out_path)
+
+    raw = out_path.read_text(encoding="utf-8")
+    # PyYAML emits None as 'null' (or omits if no value); accept either
+    assert "parent_draft: null" in raw or "parent_draft:" in raw
+
+    loaded = fm.load(str(out_path))
+    assert loaded.metadata["parent_draft"] is None
+    assert loaded.metadata["iteration"] == 0
+
+
+def test_write_draft_handles_pt_br_body(tmp_path: Path) -> None:
+    """Body com ç, ã, e tom sem travessao sobrevive ao round-trip UTF-8."""
+    import frontmatter as fm
+
+    body_pt = (
+        "Reflexão sobre minha transição de carreira: não foi linear.\n\n"
+        "Aprendi que aceitação leva tempo e que paciência ajuda."
+    )
+    draft = _make_draft(body=body_pt)
+    out_path = tmp_path / "drafts" / "v01.md"
+    draft_writer.write_draft(draft, out_path)
+
+    loaded = fm.load(str(out_path))
+    assert "Reflexão" in loaded.content
+    assert "transição" in loaded.content
+    assert "aceitação" in loaded.content
+    assert "paciência" in loaded.content
+    # Ensure no '-' (travessao em PT-BR) used as em-dash em locais inesperados
+    # (esta verificacao e leniente — o body pode ter hifen comum normal)

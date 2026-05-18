@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_copywriter_v05",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\ndraft_id: v05\nangle: Pergunta especifica para o time\nframework: BAB\nhook_type: pergunta_concreta\npredicted_score: 0.62\ncreated_at: 2026-05-18T10:03:00-03:00\niteration: 0\nparent_draft: null\n---\n\nNa semana 3 do meu primeiro mes como BI Junior na Mobilli, parei numa medida DAX que retornava o valor certo no detalhe mas explodia o total na visualizacao.\n\nLevei 4 horas pra descobrir que o problema era contexto de filtro (a medida nao agregava sobre a tabela fato, agregava sobre a dimensao). Achei que era bug do Power BI; era furo meu de modelo.\n\nFica a pergunta sincera pra quem ja passou por isso: qual foi a metrica que voce so entendeu depois de errar feio, e o que voce diria pra um voce mesmo de 6 meses atras?\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1800,
+    "output_tokens": 225,
+    "cache_read_input_tokens": 1800,
+    "cache_creation_input_tokens": 0
+  }
+}

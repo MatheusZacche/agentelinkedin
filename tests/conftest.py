@@ -78,23 +78,47 @@ class _FakeMessages:
 
     Logs each call to ._call_log so tests can assert on cache_control placement,
     model id, etc.
+
+    Two pre-load modes (set per test, mutually exclusive in practice):
+      - `set_next(name)`: single-shot, returns the same fixture on every call
+        until set_next is called again. Backwards-compatible (used by Plan 02B-02
+        strategist tests).
+      - `set_next_queue([names])`: FIFO queue, returns each fixture once, in
+        order. After queue exhausts, falls back to `_pending` (single-shot
+        behavior). Used by Plan 02B-03 copywriter tests (5 distinct LLM calls).
     """
 
     def __init__(self) -> None:
         self._call_log: list[dict[str, Any]] = []
         self._pending: str = "strategist_proposes_carreira"
+        self._pending_queue: list[str] = []
 
     def set_next(self, fixture_name: str) -> None:
         """Pre-load the fixture to return on the next create/parse call."""
         self._pending = fixture_name
 
+    def set_next_queue(self, names: list[str]) -> None:
+        """Pre-load a FIFO queue of fixture names — one per call, in order.
+
+        Use for tests that exercise multiple LLM calls in a single test (e.g.,
+        copywriter N=5 generation). When the queue empties, calls fall back to
+        whatever was last set via `set_next` (or the default).
+        """
+        self._pending_queue = list(names)
+
+    def _next_fixture_name(self) -> str:
+        """Pop from queue if non-empty, else fall back to single-shot pending."""
+        if self._pending_queue:
+            return self._pending_queue.pop(0)
+        return self._pending
+
     def create(self, **kwargs: Any) -> _FakeMessage:
         self._call_log.append({"method": "create", "kwargs": kwargs})
-        return _build_fake_response(_load_fixture(self._pending))
+        return _build_fake_response(_load_fixture(self._next_fixture_name()))
 
     def parse(self, **kwargs: Any) -> _FakeMessage:
         self._call_log.append({"method": "parse", "kwargs": kwargs})
-        return _build_fake_response(_load_fixture(self._pending))
+        return _build_fake_response(_load_fixture(self._next_fixture_name()))
 
 
 class FakeAnthropic:

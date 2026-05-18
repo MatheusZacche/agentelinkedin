@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_copywriter_v02",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\ndraft_id: v02\nangle: Reflexao sobre mudanca de ferramenta\nframework: BAB\nhook_type: cena_pessoal\npredicted_score: 0.68\ncreated_at: 2026-05-18T10:01:30-03:00\niteration: 0\nparent_draft: null\n---\n\nAte fevereiro eu mexia em planilha. Hoje em Power BI: o salto nao foi tecnico, foi de mentalidade.\n\nNa planilha, eu pensava em celula. No Power BI, em modelo: tabela fato, dimensoes, relacionamento. Nas primeiras duas semanas eu tentava montar tudo numa unica tabela larga (heranca de planilha) e os relatorios travavam.\n\nQuando aceitei que dado mora em tabelas separadas e que o trabalho e desenhar como elas se conversam, tudo abriu. O obvio leva tempo pra entrar.\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1800,
+    "output_tokens": 200,
+    "cache_read_input_tokens": 1800,
+    "cache_creation_input_tokens": 0
+  }
+}
