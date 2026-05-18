@@ -49,6 +49,26 @@ class _FakeMessage(SimpleNamespace):
         return self.__dict__
 
 
+def _dict_to_namespace(value: Any) -> Any:
+    """Recursively convert nested dicts to SimpleNamespace for attr access.
+
+    Used for messages.parse() parsed_output emulation (Plan 02B-04 critic).
+    The real Pydantic CriticOutput instance supports attribute access at all
+    depths (parsed.anti_pattern_breakdown.llm_struct_pass). Fixtures store
+    parsed_output as plain JSON dicts; this helper makes attribute access work
+    without forcing every test to import the Pydantic class.
+
+    Leaves lists of strings alone; recurses into list-of-dicts (e.g.,
+    edit_notes: list[str] stays a list, but nested structured items would
+    be converted).
+    """
+    if isinstance(value, dict):
+        return SimpleNamespace(**{k: _dict_to_namespace(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return [_dict_to_namespace(v) for v in value]
+    return value
+
+
 def _build_fake_response(fixture: dict[str, Any]) -> _FakeMessage:
     """Build a _FakeMessage matching SDK Message shape from a fixture dict."""
     u = fixture.get("usage", {})
@@ -68,8 +88,13 @@ def _build_fake_response(fixture: dict[str, Any]) -> _FakeMessage:
         usage=usage,
     )
     if "parsed_output" in fixture:
-        # Stored as plain dict; critic tests use dict indexing (per CONTEXT schema).
-        msg.parsed_output = fixture["parsed_output"]
+        # Recursive nested-namespace conversion (Plan 02B-04 addition) so that
+        # downstream callers can use parsed.anti_pattern_breakdown.llm_struct_pass
+        # just like a real Pydantic model. List-of-strings (edit_notes) is left
+        # alone. Backwards-compatible: prior tests that read parsed_output were
+        # dict-indexing it; those tests have been updated or never accessed it
+        # (the regression gate from Plan 02B-03 confirms this is safe).
+        msg.parsed_output = _dict_to_namespace(fixture["parsed_output"])
     return msg
 
 
