@@ -17,7 +17,7 @@ ancoragem em dados reais, e learning loop. Arquitetura completa em
 - [x] **Phase 0: Bootstrap** — estrutura, schema, sessao, smoke tests (DONE 2026-05-14)
 - [x] **Phase 1: Coleta funcional** — scraper + loader pipeline funcionando E2E (DONE 2026-05-15; smoke=12 posts reais, 15 comments URN-shaped, idempotencia OK)
 - [x] **Phase 2a: Estado situacional (analyst)** — analyst le DB + relogio → situacao.json (DONE 2026-05-15; smoke real OK, 12 posts, 10/12 classificados em pilar, 136 tests verdes)
-- [ ] **Phase 2b: Pipeline de drafts (strategist + critic loop)** — editorial-strategist, copywriter, editor⇄rewriter loop, presenter; scores informativos com so anti_pattern_pass bloqueando
+- [x] **Phase 2b: Pipeline de drafts (strategist + critic loop)** — editorial-strategist, copywriter, editor⇄rewriter loop, presenter; scores informativos com so anti_pattern_pass bloqueando (completed 2026-05-18)
 - [ ] **Phase 3: Analise** — CLI analytics: melhores horarios/hooks/temas, opcional bench contra perfis admirados
 - [ ] **Phase 4: Imagens / carrossel** — art-director + scripts fal.ai (capa) + Pillow (PDF carrossel)
 - [ ] **Phase 5: UX + Squad fim-a-fim** — Streamlit pipeline view, cron semanal scrape, OpenSquad instalado e rodando squad `linkedin-weekly`
@@ -80,7 +80,7 @@ Plans:
 - [x] 02b-02-strategist-PLAN.md (Wave 1, DONE 2026-05-18) — slug+decision+strategy+CLI + prompts/strategist.md. STRAT-01..04 covered. 30 tests added (177/177 not-live green)
 - [x] 02b-03 (Plan C): copywriter com prompt caching
 - [x] 02b-04 (Plan D): critic (5 dimensoes, so anti_pattern bloqueia) + rewriter + loop control
-- [ ] 02b-05 (Plan E): presenter + pipeline E2E
+- [x] 02b-05 (Plan E): presenter + pipeline E2E
 
 ### Phase 3: Analise
 **Goal**: CLI analytics surface padroes para o usuario; opcional bench contra perfis admirados.
@@ -137,7 +137,7 @@ Phases executam em ordem: 1 → 2a → 2b → 3 → 4 → 5 → 6
 | 0. Bootstrap | n/a | Complete | 2026-05-14 |
 | 1. Coleta funcional | 6/6 | Complete | 2026-05-15 |
 | 2a. Estado situacional | 5/5 | Complete | 2026-05-15 |
-| 2b. Pipeline de drafts | 4/5 | In Progress|  |
+| 2b. Pipeline de drafts | 5/5 | Complete   | 2026-05-18 |
 | 3. Analise | 0/TBD | Not started | - |
 | 4. Imagens / carrossel | 0/TBD | Not started | - |
 | 5. UX + Squad | 0/TBD | Not started | - |

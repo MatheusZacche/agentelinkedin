@@ -62,8 +62,8 @@ Cada requirement mapeia para um phase no `.planning/ROADMAP.md`.
 
 ### Presenter (P2b)
 
-- [ ] **PRES-01**: `app/presenter.py` ranqueia drafts que passaram por `predicted_engagement` (desempate: voice_match)
-- [ ] **PRES-02**: Output em PT-BR: ate 3 drafts top com texto completo + score breakdown + 1 frase de "por que este e melhor"
+- [x] **PRES-01**: `app/presenter.py` ranqueia drafts que passaram por `predicted_engagement` (desempate: voice_match)
+- [x] **PRES-02**: Output em PT-BR: ate 3 drafts top com texto completo + score breakdown + 1 frase de "por que este e melhor"
 
 ### Analytics (P3)
 

@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
+status: verifying
 stopped_at: Phase 2b Plan 04 (critic + rewriter) complete — 5 task commits + SUMMARY (270 tests green; T5 finalizado em continuacao de sessao)
-last_updated: "2026-05-18T14:55:47.670Z"
+last_updated: "2026-05-18T15:15:16.597Z"
 last_activity: 2026-05-18
 progress:
   total_phases: 7
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 16
-  completed_plans: 15
-  percent: 29
+  completed_plans: 16
+  percent: 43
 ---
 
 # Project State
@@ -28,10 +28,10 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 
 Phase: 02B (pipeline-de-drafts-strategist-critic-loop) — EXECUTING
 Plan: 5 of 5 (Plans 01 + 02 DONE 2026-05-18 — foundation + strategist)
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-05-18
 
-Progress: [█████████░] 94%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Progress: [█████████░] 94%
 | 2b. Pipeline drafts | 2/5 in progress | ~63m | ~31m |
 | Phase 02B P03 | 38 | 3 tasks | 12 files |
 | Phase 02B P04 | 95 | 5 tasks | 19 files |
+| Phase 02B P05 | 60 | 4 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -116,6 +117,9 @@ Earlier decisions (2026-05-14):
 - [Phase ?]: Pitfall 3 invariant testado em 2 niveis: loop test_loop_does_not_create_v01_r4 + boundary test_rewrite_draft_caps_iteration_at_3 ValueError em iter>=3 — belt+suspenders garante nenhum v0N-r4.md em production
 - [Phase ?]: _should_continue conjunction (REFI-03) formulada como NOT (anti_pattern_pass AND not needs_revision): loop honra needs_revision=true mesmo se anti_pattern_pass=true (defesa contra LLM ambiguidade em scores informativos)
 - [Phase ?]: _dict_to_namespace recursive helper em conftest emula parsed_output attribute access (parsed.anti_pattern_breakdown.llm_struct_pass) — code path unico em prod (model_dump or attr access), dois shims em tests
+- [Phase ?]: Plan 02B-05: Em-dash apenas em section headers estruturais; body/rationale/breakdown usam ':' e parens
+- [Phase ?]: Plan 02B-05: Plan-checker HIGH #4 enforced - len(_call_log) == 11 no e2e mocked (1 strategist + 5 copywriter + 5 critic; rewriter zero)
+- [Phase ?]: Plan 02B-05: presenter pure-Python em v1 (zero anthropic imports); prompts/presenter.md RESERVED para v2+ rationale LLM call
 
 ### Pending Todos
 
@@ -147,7 +151,7 @@ Earlier decisions (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-18T14:55:47.662Z
+Last session: 2026-05-18T15:15:02.763Z
 Stopped at: Phase 2b Plan 04 (critic + rewriter) complete — 5 task commits + SUMMARY (270 tests green; T5 finalizado em continuacao de sessao)
 Resume file: None
 Resume prerequisites: None (strategist lands data/runs/<slug>/strategy.md + run.json; Plan C reads from latest)
