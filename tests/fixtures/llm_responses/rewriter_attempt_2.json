@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_rewriter_002",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\ndraft_id: v01-r2\nangle: Numeros do primeiro mes (segunda tentativa)\nframework: BAB\nhook_type: numero_especifico\npredicted_score: 0.66\ncreated_at: 2026-05-18T10:06:00-03:00\niteration: 2\nparent_draft: v01-r1\n---\n\nFaz 1 mes na Mobilli como BI Junior.\n\nEntreguei 8 dashboards e o refresh caiu para 6 minutos, mas ainda nao senti que entendi o produto direito.\n\nNa terceira reuniao com produto, finalmente entendi qual era a metrica que importava: nao era o numero de eventos, era o tempo entre dois eventos especificos.\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2080,
+    "output_tokens": 195,
+    "cache_read_input_tokens": 1980,
+    "cache_creation_input_tokens": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_rewriter_003",
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "---\ndraft_id: v01-r3\nangle: Numeros do primeiro mes (terceira tentativa)\nframework: BAB\nhook_type: numero_especifico\npredicted_score: 0.6\ncreated_at: 2026-05-18T10:07:00-03:00\niteration: 3\nparent_draft: v01-r2\n---\n\nUm mes na Mobilli, BI Junior.\n\nDashboards entregues: 8. Refresh time: 6 minutos (era 40). Stakeholders ouvidos em 14 reunioes.\n\nO aprendizado que mais me marcou: a metrica que importava nao era a soma dos eventos, era o tempo entre dois eventos especificos.\n"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2070,
+    "output_tokens": 175,
+    "cache_read_input_tokens": 1970,
+    "cache_creation_input_tokens": 0
+  }
+}
