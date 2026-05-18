@@ -48,17 +48,17 @@ Cada requirement mapeia para um phase no `.planning/ROADMAP.md`.
 
 ### Critic (P2b) — editor
 
-- [ ] **CRIT-01**: `app/critic.py` pontua cada draft em 5 dimensoes [0..1]: voice_match, hook_strength, specificity, anti_pattern_pass, predicted_engagement
-- [ ] **CRIT-02**: `voice_match` = LLM critic que recebe top-K posts + draft e emite score 0..1 com rationale ("soa como Matheus porque X; mas frase 3 tem cara de coach corporativo"). **Sem dep de embedding model em v1.**
-- [ ] **CRIT-03**: `hook_strength` = LLM critic julga primeiras 2 linhas: tem cena/numero/nome especifico? Casa hook proibido em `templates/anti_patterns.md`? Emite 0..1 + rationale
-- [ ] **CRIT-04**: **Em v1, apenas `anti_pattern_pass` (regex match) e BLOQUEANTE.** voice_match/hook_strength/specificity/predicted_engagement sao SCORES INFORMATIVOS exibidos ao usuario, sem rejeitar. Calibracao para gates duros acontece em P6.
-- [ ] **CRIT-05**: Output: `scores/v0N.json` com breakdown por dimensao + lista de `edit_notes` (acoes especificas a corrigir, se editor sinalizou `needs_revision: true`)
+- [x] **CRIT-01**: `app/critic.py` pontua cada draft em 5 dimensoes [0..1]: voice_match, hook_strength, specificity, anti_pattern_pass, predicted_engagement
+- [x] **CRIT-02**: `voice_match` = LLM critic que recebe top-K posts + draft e emite score 0..1 com rationale ("soa como Matheus porque X; mas frase 3 tem cara de coach corporativo"). **Sem dep de embedding model em v1.**
+- [x] **CRIT-03**: `hook_strength` = LLM critic julga primeiras 2 linhas: tem cena/numero/nome especifico? Casa hook proibido em `templates/anti_patterns.md`? Emite 0..1 + rationale
+- [x] **CRIT-04**: **Em v1, apenas `anti_pattern_pass` (regex match) e BLOQUEANTE.** voice_match/hook_strength/specificity/predicted_engagement sao SCORES INFORMATIVOS exibidos ao usuario, sem rejeitar. Calibracao para gates duros acontece em P6.
+- [x] **CRIT-05**: Output: `scores/v0N.json` com breakdown por dimensao + lista de `edit_notes` (acoes especificas a corrigir, se editor sinalizou `needs_revision: true`)
 
 ### Refine (P2b) — rewriter loop
 
-- [ ] **REFI-01**: `app/rewriter.py` lê draft rejeitado + scores + edit_notes; faz rewrite focado nas dimensoes flagadas
-- [ ] **REFI-02**: Max 3 iteracoes por draft. Apos 3 sem passar `anti_pattern_pass`, marca `status: rejected_final`
-- [ ] **REFI-03**: Loop editor⇄rewriter termina quando `anti_pattern_pass == True` E editor nao sinalizou `needs_revision`; cada iteracao salva como `v0N-rM.md`
+- [x] **REFI-01**: `app/rewriter.py` lê draft rejeitado + scores + edit_notes; faz rewrite focado nas dimensoes flagadas
+- [x] **REFI-02**: Max 3 iteracoes por draft. Apos 3 sem passar `anti_pattern_pass`, marca `status: rejected_final`
+- [x] **REFI-03**: Loop editor⇄rewriter termina quando `anti_pattern_pass == True` E editor nao sinalizou `needs_revision`; cada iteracao salva como `v0N-rM.md`
 
 ### Presenter (P2b)
 

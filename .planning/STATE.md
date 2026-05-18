@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 2b Plan 02 (strategist) complete — 3 task commits + SUMMARY (177 tests green)
-last_updated: "2026-05-18T14:26:14.914Z"
+stopped_at: Phase 2b Plan 04 (critic + rewriter) complete — 5 task commits + SUMMARY (270 tests green; T5 finalizado em continuacao de sessao)
+last_updated: "2026-05-18T14:55:47.670Z"
 last_activity: 2026-05-18
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 16
-  completed_plans: 14
+  completed_plans: 15
   percent: 29
 ---
 
@@ -27,11 +27,11 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 ## Current Position
 
 Phase: 02B (pipeline-de-drafts-strategist-critic-loop) — EXECUTING
-Plan: 4 of 5 (Plans 01 + 02 DONE 2026-05-18 — foundation + strategist)
+Plan: 5 of 5 (Plans 01 + 02 DONE 2026-05-18 — foundation + strategist)
 Status: Ready to execute
 Last activity: 2026-05-18
 
-Progress: [█████████░] 88%
+Progress: [█████████░] 94%
 
 ## Performance Metrics
 
@@ -50,6 +50,7 @@ Progress: [█████████░] 88%
 | 2a. Analyst | 5/5 ✓ | ~120m | ~24m |
 | 2b. Pipeline drafts | 2/5 in progress | ~63m | ~31m |
 | Phase 02B P03 | 38 | 3 tasks | 12 files |
+| Phase 02B P04 | 95 | 5 tasks | 19 files |
 
 ## Accumulated Context
 
@@ -112,6 +113,9 @@ Earlier decisions (2026-05-14):
 - [Phase ?]: _FakeMessages.set_next_queue additive (FIFO) preservando set_next single-shot — Plan 02B-02 strategist verde sem mudanca (regression gate explicito)
 - [Phase ?]: render_few_shot retorna string vazia em input vazio; generate_drafts converte para None omitindo o bloco do system (2 blocks em vez de 3 quando top-K ausente)
 - [Phase ?]: write_draft converte defensive created_at=str(...) (Pitfall 7: PyYAML emite datetime como timestamp ISO se tipo escapar pelos casts; defesa belt+suspenders)
+- [Phase ?]: Pitfall 3 invariant testado em 2 niveis: loop test_loop_does_not_create_v01_r4 + boundary test_rewrite_draft_caps_iteration_at_3 ValueError em iter>=3 — belt+suspenders garante nenhum v0N-r4.md em production
+- [Phase ?]: _should_continue conjunction (REFI-03) formulada como NOT (anti_pattern_pass AND not needs_revision): loop honra needs_revision=true mesmo se anti_pattern_pass=true (defesa contra LLM ambiguidade em scores informativos)
+- [Phase ?]: _dict_to_namespace recursive helper em conftest emula parsed_output attribute access (parsed.anti_pattern_breakdown.llm_struct_pass) — code path unico em prod (model_dump or attr access), dois shims em tests
 
 ### Pending Todos
 
@@ -143,7 +147,7 @@ Earlier decisions (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-18T14:26:00.046Z
-Stopped at: Phase 2b Plan 02 (strategist) complete — 3 task commits + SUMMARY (177 tests green)
+Last session: 2026-05-18T14:55:47.662Z
+Stopped at: Phase 2b Plan 04 (critic + rewriter) complete — 5 task commits + SUMMARY (270 tests green; T5 finalizado em continuacao de sessao)
 Resume file: None
 Resume prerequisites: None (strategist lands data/runs/<slug>/strategy.md + run.json; Plan C reads from latest)
