@@ -103,7 +103,36 @@ def copy_to_latest(run_dir: Path, latest_dir: Path) -> None:
 
     Substitui completamente o conteudo de latest_dir (rmtree + copytree).
     Caller NAO deve chamar isto quando run e defer (D-2b-10).
+
+    Retry: OneDrive/antivirus sync as vezes mantem file handles transitorios
+    em arquivos recem-criados. Tentamos rmtree ate 3x com backoff curto.
+
+    Soft-fail: se rmtree falhar com PermissionError mesmo apos retries (sync
+    persistente do OneDrive/Dropbox), loga warning e SAI silenciosamente —
+    os artefatos do run ja estao em <run_dir>/, apenas o atalho `latest/`
+    fica desatualizado. Pipeline continua funcional via path absoluto.
     """
+    import logging
+    import time
+
     if latest_dir.exists():
-        shutil.rmtree(latest_dir)
+        last_err: Exception | None = None
+        for attempt in range(3):
+            try:
+                shutil.rmtree(latest_dir)
+                last_err = None
+                break
+            except PermissionError as e:
+                last_err = e
+                if attempt < 2:
+                    time.sleep(0.5 * (attempt + 1))
+        if last_err is not None:
+            logging.getLogger("manifest").warning(
+                "copy_to_latest: PermissionError persistente em %s (provavel "
+                "OneDrive/antivirus sync). Latest/ nao atualizado; artefatos "
+                "do run permanecem em <run_dir>/. Detalhe: %s",
+                latest_dir,
+                last_err,
+            )
+            return
     shutil.copytree(run_dir, latest_dir)

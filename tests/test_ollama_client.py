@@ -11,7 +11,39 @@ import json
 import pytest
 from pydantic import BaseModel
 
-from app.llm.ollama_client import _build_system_text, cached_message_ollama
+from app.llm.ollama_client import (
+    _build_system_text,
+    _maybe_unwrap_code_fence,
+    cached_message_ollama,
+)
+
+
+# ---------------------------------------------------------------------------
+# _maybe_unwrap_code_fence — pure helper for small-model output normalization
+# ---------------------------------------------------------------------------
+
+
+def test_unwrap_code_fence_strips_yaml_block() -> None:
+    text = "```yaml\n---\nslug: abc\n---\nbody\n```"
+    assert _maybe_unwrap_code_fence(text) == "---\nslug: abc\n---\nbody"
+
+
+def test_unwrap_code_fence_strips_no_lang_tag() -> None:
+    text = "```\nplain content\n```"
+    assert _maybe_unwrap_code_fence(text) == "plain content"
+
+
+def test_unwrap_code_fence_passes_through_when_no_fence() -> None:
+    text = "---\nslug: abc\n---\nbody"
+    assert _maybe_unwrap_code_fence(text) == text
+
+
+def test_unwrap_code_fence_discards_content_after_close_fence() -> None:
+    """If model writes second alternative after closing fence, we keep only first block."""
+    text = "```yaml\n---\nslug: a\n---\n```\n\nOr alternatively:\n```yaml\n---\nslug: b\n---\n```"
+    out = _maybe_unwrap_code_fence(text)
+    assert "slug: a" in out
+    assert "slug: b" not in out
 
 
 # ---------------------------------------------------------------------------

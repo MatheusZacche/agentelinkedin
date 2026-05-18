@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Any
 
 import ollama
@@ -52,6 +53,35 @@ def get_ollama_client() -> ollama.Client:
     if host:
         return ollama.Client(host=host, timeout=_TIMEOUT_S)
     return ollama.Client(timeout=_TIMEOUT_S)
+
+
+_CODE_FENCE_RE = re.compile(
+    r"^\s*```(?:[a-zA-Z0-9_+-]+)?\s*\n(.*?)\n```\s*",
+    re.DOTALL,
+)
+
+
+def _maybe_unwrap_code_fence(text: str) -> str:
+    """Strip outer ```lang\\n...\\n``` wrapper se modelo envelopou output todo.
+
+    Modelos pequenos (qwen2.5:7b, llama3.1:8b, etc.) frequentemente respondem
+    a prompts pedindo markdown wrapping a resposta em code fence (``` yaml,
+    ``` markdown). Strategist/copywriter precisam de frontmatter cru, nao
+    envelopado, pra `frontmatter.loads()` parsear.
+
+    Heuristica:
+      - Se text comeca com ```lang\\n (ou ``` sozinho) E tem ``` fechando
+        depois, extrai o conteudo do PRIMEIRO bloco. Texto apos o close-fence
+        e descartado (modelos as vezes adicionam "ou alternativamente..." depois).
+      - Caso contrario, retorna texto original.
+
+    Anthropic SDK nao precisa desse strip — Claude segue o prompt fielmente.
+    Por isso o helper vive aqui no ollama_client.
+    """
+    match = _CODE_FENCE_RE.match(text)
+    if match:
+        return match.group(1)
+    return text
 
 
 def _build_system_text(
@@ -142,10 +172,14 @@ def cached_message_ollama(
 
     if schema is not None:
         # Pode levantar JSONDecodeError ou ValidationError — propaga pro caller.
-        payload = json.loads(content)
+        # Tambem unwrap code fence caso modelo ignore `format='json'` e wrap em ```.
+        payload = json.loads(_maybe_unwrap_code_fence(content))
         result: Any = schema.model_validate(payload)
     else:
-        result = content
+        # Text branch: modelos pequenos as vezes envelopam markdown em
+        # ```yaml/```md fences. Strip se presente pra strategist/copywriter
+        # parserem frontmatter sem erros.
+        result = _maybe_unwrap_code_fence(content)
 
     usage: dict[str, int] = {
         "cache_read_input_tokens": 0,
