@@ -20,7 +20,7 @@ ancoragem em dados reais, e learning loop. Arquitetura completa em
 - [x] **Phase 2b: Pipeline de drafts (strategist + critic loop)** — editorial-strategist, copywriter, editor⇄rewriter loop, presenter; scores informativos com so anti_pattern_pass bloqueando (completed 2026-05-18)
 - [x] **Phase 3: Analise** — CLI analytics: melhores horarios/hooks/temas (DONE 2026-05-18; 363 tests verdes; bench externo deferred)
 - [x] **Phase 4 (partial): Imagens / carrossel** — art-director + Pillow PDF carrossel (DONE 2026-05-18; fal.ai capa deferred — user cost constraint)
-- [ ] **Phase 5: UX + Squad fim-a-fim** — Streamlit pipeline view, cron semanal scrape, OpenSquad instalado e rodando squad `linkedin-weekly`
+- [x] **Phase 5 (partial): UX + Squad fim-a-fim** — Streamlit dashboard + audit no-auto-publish (DONE 2026-05-18; cron + OpenSquad deferred — overhead nao justificado)
 - [ ] **Phase 6: Learning loop** — performance-analyst assincrono, calibracao dos scores informativos para gates duros
 
 ## Phase Details
