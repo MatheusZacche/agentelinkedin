@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: "Phase 2a FECHADA. Proxima: Phase 2b (pipeline de drafts)."
-stopped_at: Phase 2b planned (5 plans, 23 tasks, REVISE fixes applied)
-last_updated: "2026-05-15T20:01:27.184Z"
-last_activity: 2026-05-15 -- python -m app.analyst produziu situacao.json valido contra DB real
+status: executing
+stopped_at: Phase 02B Plan 01 (foundation) complete; Plans B-E remain
+last_updated: "2026-05-18T15:00:00.000Z"
+last_activity: 2026-05-18 -- Phase 02B Plan 01 foundation complete (26 tests added, 147 green)
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 16
-  completed_plans: 11
-  percent: 29
+  completed_plans: 12
+  percent: 31
 ---
 
 # Project State
@@ -22,24 +22,24 @@ See: .planning/PROJECT.md (updated 2026-05-14)
 See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 
 **Core value:** Drafts que o Matheus reconhece como dele em 5s, que o agente defende com rationale claro, e que so chegam ao usuario apos passar critico pessimista.
-**Current focus:** Phase 02b — Pipeline de drafts (strategist + critic loop)
+**Current focus:** Phase 02B — pipeline-de-drafts-strategist-critic-loop
 
 ## Current Position
 
-Phase: 02A (estado-situacional-analyst) — ✅ COMPLETA
-Plan: 5 of 5 done (smoke real OK; 6 manual checks approved)
-Status: Phase 2a FECHADA. Proxima: Phase 2b (pipeline de drafts).
-Last activity: 2026-05-15 -- python -m app.analyst produziu situacao.json valido contra DB real
+Phase: 02B (pipeline-de-drafts-strategist-critic-loop) — EXECUTING
+Plan: 2 of 5 (Plan 01 foundation DONE 2026-05-18)
+Status: Executing Phase 02B — foundation complete, ready for Plan B (strategist)
+Last activity: 2026-05-18 -- Phase 02B Plan 01 foundation complete
 
-Progress: [██████████] 100% of Phase 2a
+Progress: [██░░░░░░░░] 20% of Phase 2b (1/5 plans)
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 11 (Phases 1 + 2a COMPLETAS)
-- Average duration: ~37 min
-- Total execution time: ~410 min
+- Total plans completed: 12 (Phases 1 + 2a + P2b Plan 01)
+- Average duration: ~36 min
+- Total execution time: ~438 min
 
 **By Phase:**
 
@@ -48,13 +48,29 @@ Progress: [██████████] 100% of Phase 2a
 | 0. Bootstrap | n/a | n/a | n/a |
 | 1. Coleta funcional | 6/6 ✓ | ~290m | ~48m |
 | 2a. Analyst | 5/5 ✓ | ~120m | ~24m |
+| 2b. Pipeline drafts | 1/5 in progress | ~28m | ~28m |
 
 ## Accumulated Context
 
 ### Decisions
 
 Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work (2026-05-14):
+
+Recent decisions from 02B Plan 01 (2026-05-18):
+
+- **anthropic 0.102.0** (installed within >=0.95,<1.0 pin); messages.parse() uses
+  `output_format` param (NOT response_format) — locked in for all 5 P2b stages
+- **3 cache_control blocks fixed order**: system_md (always) → few_shot_md (optional)
+  → anti_patterns_md (optional). user_prompt goes in `messages`, never cached.
+- **mock_anthropic_client fixture pattern**: monkeypatch both `anthropic.Anthropic` AND
+  `app.llm.client.Anthropic`. `FakeAnthropic` + `_FakeMessages.set_next(name)` API.
+  Per-test fixture pre-loading via JSON stubs in tests/fixtures/llm_responses/.
+- **app/runs/manifest.py reuses write_json_atomic** (zero os.replace duplication;
+  RESEARCH guardrail respected)
+- **.gitignore narrowed**: `runs/` → `data/runs/` + `/runs/` so app/runs/ source
+  package is tracked
+
+Earlier decisions (2026-05-14):
 
 - **Bootstrap**: estrutura GSD adotada com phases derivadas do README/CLAUDE.md
 - **Upgrade arquitetural** apos feedback: agente NAO e skill basica — e pipeline
@@ -103,7 +119,7 @@ Recent decisions affecting current work (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-15T20:01:27.165Z
-Stopped at: Phase 2b planned (5 plans, 23 tasks, REVISE fixes applied)
-Resume file: .planning/phases/02B-pipeline-de-drafts-strategist-critic-loop/02b-01-foundation-PLAN.md
-Resume prerequisites: Phase 2a tem ROADMAP.md mas plans TBD — comecar com discuss-phase ou plan-phase
+Last session: 2026-05-18T15:00:00.000Z
+Stopped at: Phase 2b Plan 01 (foundation) complete — 7 task commits + SUMMARY
+Resume file: .planning/phases/02B-pipeline-de-drafts-strategist-critic-loop/02b-02-PLAN.md (TBD — strategist)
+Resume prerequisites: None (foundation lands all infra; Plan B can start clean)

@@ -73,14 +73,14 @@ Plans:
   4. `python -m app.rewriter` refaz draft com edit_notes; loop ate passar OU 3 iteracoes
   5. `python -m app.presenter` exibe top 3 drafts que passaram com score breakdown
   6. End-to-end test com briefing real produz drafts validos (anti_pattern_pass) em <60s
-**Plans**: TBD
+**Plans**: 5 plans em waves (Wave 0: 02b-01 foundation; Wave 1-3: stages B-E)
 
 Plans:
-- [ ] 02b-TBD: strategist + tests
-- [ ] 02b-TBD: copywriter com prompt caching
-- [ ] 02b-TBD: critic (5 dimensoes, so anti_pattern bloqueia)
-- [ ] 02b-TBD: rewriter + loop control
-- [ ] 02b-TBD: presenter
+- [x] 02b-01-foundation-PLAN.md (Wave 0, DONE 2026-05-18) — Anthropic SDK gateway + run.json manifest + mock_anthropic_client + 8 LLM fixtures + 7 stage stubs. 26 tests added (147/147 not-live green)
+- [ ] 02b-02 (Plan B): strategist + tests
+- [ ] 02b-03 (Plan C): copywriter com prompt caching
+- [ ] 02b-04 (Plan D): critic (5 dimensoes, so anti_pattern bloqueia) + rewriter + loop control
+- [ ] 02b-05 (Plan E): presenter + pipeline E2E
 
 ### Phase 3: Analise
 **Goal**: CLI analytics surface padroes para o usuario; opcional bench contra perfis admirados.
