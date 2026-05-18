@@ -35,7 +35,9 @@ linkedin-content-manager/dados/_post_cache.json
 data/
 
 # === Raw scrapes / runs / drafts em progresso ===
-runs/
+# (only data/runs, not the source pkg app/runs/)
+data/runs/
+/runs/
 output/
 drafts/_wip/
 assets/generated/
