@@ -9,7 +9,11 @@ mas reusa pattern de Playwright + sessao persistente.
 - Python 3.13+
 - Playwright (sync API) com persistent context pra scraping autenticado
 - SQLite local (`data/linkedin.sqlite3`)
-- Claude API (Anthropic SDK) pra geracao de drafts
+- LLM dual-backend (escolha via `LLM_BACKEND` no `.env`):
+  - **Ollama local** (`LLM_BACKEND=ollama`, default no `.env.example`) — gratis,
+    qwen2.5:7b roda em 5GB RAM, latencia ~3-4min/pipeline completo
+  - **Anthropic Sonnet 4.6** (`LLM_BACKEND=anthropic`) — pago (~$0.27/pipeline),
+    qualidade superior, prompt cache 5min
 - Opcional: fal.ai pra imagens/capas; Streamlit pra UI
 
 ## Diretorios
@@ -29,8 +33,16 @@ mas reusa pattern de Playwright + sessao persistente.
 1. `python scripts/setup_session.py` — logar no LinkedIn (1x)
 2. `python scripts/init_db.py` — criar DB local
 3. `python scripts/scrape_my_activity.py --profile-slug <voce>` — puxar posts
-4. (futuro) `/linkedin-content-manager` no Claude Code — gerar drafts a partir
-   do historico + briefing
+4. `python -m app.analyst` — gera `data/situacao-latest.json`
+5. Pipeline de drafts (sequencial, ~3-4min em Ollama / ~30s em Anthropic):
+   ```powershell
+   python -m app.strategist --situacao data/situacao-latest.json
+   python -m app.copywriter --run data/runs/<slug>
+   python -m app.critic --run data/runs/<slug> --situacao data/situacao-latest.json
+   python -m app.rewriter --run data/runs/<slug> --situacao data/situacao-latest.json
+   python -m app.presenter --run data/runs/<slug>
+   ```
+6. Abre `data/runs/<slug>/presented.md` pro top-3 drafts ranqueados.
 
 ## Regras de estilo dos posts
 
@@ -43,5 +55,17 @@ Ver `templates/anti_patterns.md`. Resumo:
 ## Secrets
 
 - `.env` na raiz (gitignored). Template em `.env.example`.
-- Chave Claude API: `ANTHROPIC_API_KEY`
+- `LLM_BACKEND=ollama` (default no template) — sem chave, gratis.
+- `LLM_BACKEND=anthropic` — exige `ANTHROPIC_API_KEY`. Custa.
 - Nunca commitar cookies do `.browser_profile/`
+
+## Setup Ollama (uma vez)
+
+```powershell
+winget install Ollama.Ollama
+# (service auto-starta no Windows; verifica em http://localhost:11434)
+ollama pull qwen2.5:7b  # 4.4GB, PT-BR + JSON mode robusto
+pip install -r requirements.txt  # inclui `ollama` SDK
+```
+
+Mudar modelo: edita `OLLAMA_MODEL` no `.env` (ex: `llama3.1:8b`, `gemma2:9b`).
