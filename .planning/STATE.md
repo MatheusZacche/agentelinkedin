@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 02B Plan 02 (strategist) complete; Plans C-E remain (copywriter, critic+rewriter, presenter)
-last_updated: "2026-05-18T16:00:00.000Z"
-last_activity: 2026-05-18 -- Phase 02B Plan 02 strategist complete (30 tests added, 177 green)
+stopped_at: Phase 2b Plan 02 (strategist) complete — 3 task commits + SUMMARY (177 tests green)
+last_updated: "2026-05-18T14:26:14.914Z"
+last_activity: 2026-05-18
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 16
-  completed_plans: 13
-  percent: 35
+  completed_plans: 14
+  percent: 29
 ---
 
 # Project State
@@ -27,11 +27,11 @@ See: .planning/ARCHITECTURE.md (pipeline multi-stage)
 ## Current Position
 
 Phase: 02B (pipeline-de-drafts-strategist-critic-loop) — EXECUTING
-Plan: 3 of 5 (Plans 01 + 02 DONE 2026-05-18 — foundation + strategist)
-Status: Executing Phase 02B — strategist complete, ready for Plan C (copywriter)
-Last activity: 2026-05-18 -- Phase 02B Plan 02 strategist complete
+Plan: 4 of 5 (Plans 01 + 02 DONE 2026-05-18 — foundation + strategist)
+Status: Ready to execute
+Last activity: 2026-05-18
 
-Progress: [████░░░░░░] 40% of Phase 2b (2/5 plans)
+Progress: [█████████░] 88%
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Progress: [████░░░░░░] 40% of Phase 2b (2/5 plans)
 | 1. Coleta funcional | 6/6 ✓ | ~290m | ~48m |
 | 2a. Analyst | 5/5 ✓ | ~120m | ~24m |
 | 2b. Pipeline drafts | 2/5 in progress | ~63m | ~31m |
+| Phase 02B P03 | 38 | 3 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -62,10 +63,12 @@ Recent decisions from 02B Plan 02 (2026-05-18):
   (stale_scrape > window_closed > posted_today > pillars_saturated). LLM nao
   pode override esses gates (T-2b-12). `_next_ideal_window_date` scaneia ate
   14 dias forward chamando `app.analyst.window.status_for`.
+
 - **`mock_anthropic_client` fixture agora seta `ANTHROPIC_API_KEY=test-key`**
   (Rule 3 deviation): CLI flows que chamam `get_anthropic_client()`
   internamente precisam da env var antes do monkeypatch agir. Aplicado em
   `tests/conftest.py` per-test via monkeypatch.setenv (sem leak).
+
 - **`_validate_path_argument` copy verbatim de `app/analyst/__main__.py`** per
   PATTERNS S4 — desacopla stages, evita import circular entre P2a e P2b.
 
@@ -73,13 +76,17 @@ Recent decisions from 02B Plan 01 (2026-05-18):
 
 - **anthropic 0.102.0** (installed within >=0.95,<1.0 pin); messages.parse() uses
   `output_format` param (NOT response_format) — locked in for all 5 P2b stages
+
 - **3 cache_control blocks fixed order**: system_md (always) → few_shot_md (optional)
   → anti_patterns_md (optional). user_prompt goes in `messages`, never cached.
+
 - **mock_anthropic_client fixture pattern**: monkeypatch both `anthropic.Anthropic` AND
   `app.llm.client.Anthropic`. `FakeAnthropic` + `_FakeMessages.set_next(name)` API.
   Per-test fixture pre-loading via JSON stubs in tests/fixtures/llm_responses/.
+
 - **app/runs/manifest.py reuses write_json_atomic** (zero os.replace duplication;
   RESEARCH guardrail respected)
+
 - **.gitignore narrowed**: `runs/` → `data/runs/` + `/runs/` so app/runs/ source
   package is tracked
 
@@ -101,6 +108,10 @@ Earlier decisions (2026-05-14):
   deferidos ate P6 mostrar valor
 
 - **Build do projeto via GSD**; **runtime do produto via OpenSquad**
+- [Phase ?]: Per-call angle_hint via _DEFAULT_ANGLE_HINTS tuple (DRAFT-03): 5 hints distintos forcando 5 angulos unicos por chamada LLM
+- [Phase ?]: _FakeMessages.set_next_queue additive (FIFO) preservando set_next single-shot — Plan 02B-02 strategist verde sem mudanca (regression gate explicito)
+- [Phase ?]: render_few_shot retorna string vazia em input vazio; generate_drafts converte para None omitindo o bloco do system (2 blocks em vez de 3 quando top-K ausente)
+- [Phase ?]: write_draft converte defensive created_at=str(...) (Pitfall 7: PyYAML emite datetime como timestamp ISO se tipo escapar pelos casts; defesa belt+suspenders)
 
 ### Pending Todos
 
@@ -132,7 +143,7 @@ Earlier decisions (2026-05-14):
 
 ## Session Continuity
 
-Last session: 2026-05-18T16:00:00.000Z
+Last session: 2026-05-18T14:26:00.046Z
 Stopped at: Phase 2b Plan 02 (strategist) complete — 3 task commits + SUMMARY (177 tests green)
-Resume file: .planning/phases/02B-pipeline-de-drafts-strategist-critic-loop/02b-03-PLAN.md (TBD — copywriter)
+Resume file: None
 Resume prerequisites: None (strategist lands data/runs/<slug>/strategy.md + run.json; Plan C reads from latest)

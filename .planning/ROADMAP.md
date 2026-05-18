@@ -78,7 +78,7 @@ Plans:
 Plans:
 - [x] 02b-01-foundation-PLAN.md (Wave 0, DONE 2026-05-18) — Anthropic SDK gateway + run.json manifest + mock_anthropic_client + 8 LLM fixtures + 7 stage stubs. 26 tests added (147/147 not-live green)
 - [x] 02b-02-strategist-PLAN.md (Wave 1, DONE 2026-05-18) — slug+decision+strategy+CLI + prompts/strategist.md. STRAT-01..04 covered. 30 tests added (177/177 not-live green)
-- [ ] 02b-03 (Plan C): copywriter com prompt caching
+- [x] 02b-03 (Plan C): copywriter com prompt caching
 - [ ] 02b-04 (Plan D): critic (5 dimensoes, so anti_pattern bloqueia) + rewriter + loop control
 - [ ] 02b-05 (Plan E): presenter + pipeline E2E
 
@@ -137,7 +137,7 @@ Phases executam em ordem: 1 → 2a → 2b → 3 → 4 → 5 → 6
 | 0. Bootstrap | n/a | Complete | 2026-05-14 |
 | 1. Coleta funcional | 6/6 | Complete | 2026-05-15 |
 | 2a. Estado situacional | 5/5 | Complete | 2026-05-15 |
-| 2b. Pipeline de drafts | 2/5 | In progress | - |
+| 2b. Pipeline de drafts | 3/5 | In Progress|  |
 | 3. Analise | 0/TBD | Not started | - |
 | 4. Imagens / carrossel | 0/TBD | Not started | - |
 | 5. UX + Squad | 0/TBD | Not started | - |

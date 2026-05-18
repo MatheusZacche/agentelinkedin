@@ -41,10 +41,10 @@ Cada requirement mapeia para um phase no `.planning/ROADMAP.md`.
 
 ### Draft (P2b) — copywriter
 
-- [ ] **DRAFT-01**: `app/copywriter.py` lê `strategy.md` + top-K few-shot + briefing
-- [ ] **DRAFT-02**: Top-K posts injetados como few-shot via Anthropic prompt caching (`cache_control` no message block)
-- [ ] **DRAFT-03**: Gera N=5 variacoes COM ANGULOS DISTINTOS (nao 5 quase-iguais); cada draft tem frontmatter `{angle, framework, hook_type, predicted_score}`
-- [ ] **DRAFT-04**: Drafts salvos em `data/runs/<date-slug>/drafts/v0N.md`
+- [x] **DRAFT-01**: `app/copywriter.py` lê `strategy.md` + top-K few-shot + briefing
+- [x] **DRAFT-02**: Top-K posts injetados como few-shot via Anthropic prompt caching (`cache_control` no message block)
+- [x] **DRAFT-03**: Gera N=5 variacoes COM ANGULOS DISTINTOS (nao 5 quase-iguais); cada draft tem frontmatter `{angle, framework, hook_type, predicted_score}`
+- [x] **DRAFT-04**: Drafts salvos em `data/runs/<date-slug>/drafts/v0N.md`
 
 ### Critic (P2b) — editor
 
