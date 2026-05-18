@@ -43,6 +43,19 @@ mas reusa pattern de Playwright + sessao persistente.
    python -m app.presenter --run data/runs/<slug>
    ```
 6. Abre `data/runs/<slug>/presented.md` pro top-3 drafts ranqueados.
+7. (Opcional) Dashboard visual:
+   ```powershell
+   streamlit run app/ui.py
+   # Abre http://localhost:8501 com 3 tabs: Estado | Analytics | Drafts
+   ```
+8. (Opcional) Carrossel PDF a partir de um draft:
+   ```powershell
+   python -m app.visuals carousel --draft data/runs/<slug>/drafts/v01.md --output carousel.pdf
+   ```
+9. Analytics CLI (free, puro SQL):
+   ```powershell
+   python -m app.analytics weekly  # melhores horarios + hooks + temas
+   ```
 
 ## Regras de estilo dos posts
 

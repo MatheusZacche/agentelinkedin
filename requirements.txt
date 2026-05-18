@@ -18,6 +18,9 @@ python-frontmatter>=1.1.0  # YAML frontmatter parsing in .md files (D-2b-08, RES
 pillow>=10.4
 # fal-client>=0.5  # se for usar fal.ai pra capas
 
+# UI (Phase 5)
+streamlit>=1.50  # dashboard local; rodar via `streamlit run app/ui.py`
+
 # Dev / testes
 pytest>=8.0
 pytest-asyncio>=0.24
