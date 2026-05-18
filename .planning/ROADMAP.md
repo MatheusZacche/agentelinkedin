@@ -19,7 +19,7 @@ ancoragem em dados reais, e learning loop. Arquitetura completa em
 - [x] **Phase 2a: Estado situacional (analyst)** — analyst le DB + relogio → situacao.json (DONE 2026-05-15; smoke real OK, 12 posts, 10/12 classificados em pilar, 136 tests verdes)
 - [x] **Phase 2b: Pipeline de drafts (strategist + critic loop)** — editorial-strategist, copywriter, editor⇄rewriter loop, presenter; scores informativos com so anti_pattern_pass bloqueando (completed 2026-05-18)
 - [x] **Phase 3: Analise** — CLI analytics: melhores horarios/hooks/temas (DONE 2026-05-18; 363 tests verdes; bench externo deferred)
-- [ ] **Phase 4: Imagens / carrossel** — art-director + scripts fal.ai (capa) + Pillow (PDF carrossel)
+- [x] **Phase 4 (partial): Imagens / carrossel** — art-director + Pillow PDF carrossel (DONE 2026-05-18; fal.ai capa deferred — user cost constraint)
 - [ ] **Phase 5: UX + Squad fim-a-fim** — Streamlit pipeline view, cron semanal scrape, OpenSquad instalado e rodando squad `linkedin-weekly`
 - [ ] **Phase 6: Learning loop** — performance-analyst assincrono, calibracao dos scores informativos para gates duros
 
