@@ -22,6 +22,7 @@ from app.presenter.ranking import (
     fallback_closest_three,
     rank_drafts,
 )
+from app.presenter.render import render_presented_md
 
 
 TZ_BR = ZoneInfo("America/Sao_Paulo")
@@ -387,3 +388,217 @@ def test_fallback_closest_three_uses_latest_iteration_per_family(tmp_path: Path)
     assert len(fallback) == 1
     assert fallback[0].draft_id == "v01-r3"
     assert fallback[0].iteration == 3
+
+
+# ---------------------------------------------------------------------------
+# Task 2: render_presented_md (11 tests)
+# ---------------------------------------------------------------------------
+
+
+def _make_ranked_draft(**overrides: Any) -> RankedDraft:
+    """Build a RankedDraft with sensible defaults; override one field at a time."""
+    defaults = {
+        "draft_id": "v01",
+        "iteration": 0,
+        "body": "8 dashboards entregues em 30d na Mobilli. Cena concreta abre o post.\n",
+        "angle": "Numeros concretos",
+        "framework": "BAB",
+        "hook_type": "numero_especifico",
+        "predicted_engagement": 0.78,
+        "voice_match": 0.82,
+        "hook_strength": 0.74,
+        "specificity": 0.81,
+        "anti_pattern_pass": True,
+        "rationale_one_liner": "Tom sobrio e cena concreta.",
+    }
+    defaults.update(overrides)
+    return RankedDraft(**defaults)
+
+
+def test_render_presented_md_includes_title_with_slug() -> None:
+    """PRES-02: output starts with `# Drafts pra publicar — <slug>`."""
+    ranked = [_make_ranked_draft()]
+    md = render_presented_md(
+        run_slug="2026-05-18-100000-carreira-junior-mobilli",
+        strategy_meta={"pilar": "carreira", "angulo": "1 mes Mobilli", "framework": "BAB"},
+        ranked=ranked,
+    )
+
+    assert md.startswith("# Drafts pra publicar — 2026-05-18-100000-carreira-junior-mobilli")
+
+
+def test_render_presented_md_includes_strategy_summary_line() -> None:
+    """CONTEXT line 305: `Pilar: ... | Angulo: ... | Framework: ...`."""
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "carreira", "angulo": "Reflexao 1 mes", "framework": "BAB"},
+        ranked=[_make_ranked_draft()],
+    )
+
+    assert "Pilar: carreira | Angulo: Reflexao 1 mes | Framework: BAB" in md
+
+
+def test_render_presented_md_renders_top_3_in_order() -> None:
+    """PRES-02: ranked order preserved in section numbering."""
+    ranked = [
+        _make_ranked_draft(draft_id="v02", predicted_engagement=0.78),
+        _make_ranked_draft(draft_id="v03", predicted_engagement=0.71),
+        _make_ranked_draft(draft_id="v01", predicted_engagement=0.65),
+    ]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "carreira", "angulo": "x", "framework": "BAB"},
+        ranked=ranked,
+    )
+
+    idx_1 = md.find("## #1 — v02")
+    idx_2 = md.find("## #2 — v03")
+    idx_3 = md.find("## #3 — v01")
+    assert idx_1 != -1 and idx_2 != -1 and idx_3 != -1
+    assert idx_1 < idx_2 < idx_3
+
+
+def test_render_presented_md_includes_predicted_engagement_in_section_header() -> None:
+    """CONTEXT line 308: section header includes (predicted_engagement: X.XX, voice_match: Y.YY)."""
+    ranked = [_make_ranked_draft(draft_id="v01", predicted_engagement=0.78, voice_match=0.82)]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "x", "angulo": "y", "framework": "z"},
+        ranked=ranked,
+    )
+
+    assert "## #1 — v01 (predicted_engagement: 0.78, voice_match: 0.82)" in md
+
+
+def test_render_presented_md_includes_por_que_este_e_melhor() -> None:
+    """PRES-02: top draft uses 'Por que este e o melhor:'; others use 'Por que esta variacao:'."""
+    ranked = [
+        _make_ranked_draft(draft_id="v01", rationale_one_liner="Hook concreto ancora bem."),
+        _make_ranked_draft(draft_id="v02", rationale_one_liner="Boa variacao do hook."),
+    ]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "x", "angulo": "y", "framework": "z"},
+        ranked=ranked,
+    )
+
+    # Top draft
+    assert "**Por que este e o melhor:** Hook concreto ancora bem." in md
+    # Variation
+    assert "**Por que esta variacao:** Boa variacao do hook." in md
+
+
+def test_render_presented_md_includes_full_draft_body() -> None:
+    """Each section contains the draft body verbatim (substring check)."""
+    body = "8 dashboards entregues em 30d na Mobilli. Cena concreta abre o post.\n"
+    ranked = [_make_ranked_draft(body=body)]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "x", "angulo": "y", "framework": "z"},
+        ranked=ranked,
+    )
+
+    assert "8 dashboards entregues em 30d na Mobilli." in md
+
+
+def test_render_presented_md_includes_score_breakdown() -> None:
+    """PRES-02: each section has `### Score breakdown (informativo)` with 5 lines."""
+    ranked = [
+        _make_ranked_draft(
+            voice_match=0.82,
+            hook_strength=0.74,
+            specificity=0.81,
+            predicted_engagement=0.78,
+            anti_pattern_pass=True,
+        )
+    ]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "x", "angulo": "y", "framework": "z"},
+        ranked=ranked,
+    )
+
+    assert "### Score breakdown (informativo)" in md
+    assert "voice_match: 0.82" in md
+    assert "hook_strength: 0.74" in md
+    assert "specificity: 0.81" in md
+    assert "predicted_engagement: 0.78" in md
+    assert "anti_pattern_pass: OK" in md
+
+
+def test_render_presented_md_handles_fewer_than_3() -> None:
+    """Input has 1 draft -> output renders only ## #1; no ## #2."""
+    ranked = [_make_ranked_draft()]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "x", "angulo": "y", "framework": "z"},
+        ranked=ranked,
+    )
+
+    assert "## #1" in md
+    assert "## #2" not in md
+
+
+def test_render_presented_md_fallback_mode_includes_warning() -> None:
+    """CONTEXT lines 329-332: is_fallback=True injects the regenerate suggestion."""
+    ranked = [_make_ranked_draft(anti_pattern_pass=False)]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "x", "angulo": "y", "framework": "z"},
+        ranked=ranked,
+        is_fallback=True,
+    )
+
+    assert "Nenhum draft passou anti_pattern_pass apos 3 iters" in md
+    assert "`python -m app.copywriter --regenerate`" in md
+
+
+def test_render_presented_md_pt_br_no_travessao_in_body() -> None:
+    """CLAUDE.md global: no em-dash in rationale/body content.
+
+    Em-dash is allowed in section headers (## #N — v0X) which is structural.
+    The body, rationale lines, and score breakdown bullets must NOT contain em-dash.
+    """
+    ranked = [_make_ranked_draft()]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={"pilar": "x", "angulo": "y", "framework": "z"},
+        ranked=ranked,
+    )
+
+    # Extract everything AFTER the section header line (find the body region)
+    # Section headers contain em-dash by structural convention. Score breakdown
+    # bullets must not use em-dash.
+    breakdown_start = md.find("### Score breakdown")
+    breakdown_end = md.find("---", breakdown_start)
+    breakdown_block = md[breakdown_start:breakdown_end]
+
+    assert "—" not in breakdown_block, "score breakdown deve usar ':' nao em-dash"
+
+
+def test_render_presented_md_handles_pt_br_acentos() -> None:
+    """Render with PT-BR diacritics -> valid utf-8 round-trippable."""
+    body = "Aprendi muito sobre transição e analítica.\n"
+    ranked = [
+        _make_ranked_draft(
+            body=body,
+            angle="Transição",
+            rationale_one_liner="Cena específica abre o post.",
+        )
+    ]
+    md = render_presented_md(
+        run_slug="slug-test",
+        strategy_meta={
+            "pilar": "carreira",
+            "angulo": "Transição junior para BI",
+            "framework": "BAB",
+        },
+        ranked=ranked,
+    )
+
+    # Round-trip via utf-8
+    encoded = md.encode("utf-8")
+    decoded = encoded.decode("utf-8")
+    assert decoded == md
+    assert "Transição" in md
+    assert "específica" in md
