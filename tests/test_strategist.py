@@ -20,6 +20,7 @@ import pytest
 slug_mod = pytest.importorskip("app.strategist.slug")
 decision_mod = pytest.importorskip("app.strategist.decision")
 strategy_mod = pytest.importorskip("app.strategist.strategy")
+strategist_main = pytest.importorskip("app.strategist.__main__")
 
 
 TZ_BR = ZoneInfo("America/Sao_Paulo")
@@ -368,3 +369,197 @@ def test_build_strategy_uses_charter_in_system_prompt(mock_anthropic_client):
         assert re.search(keyword, system_prompt_text, re.IGNORECASE), (
             f"charter keyword '{keyword}' missing from strategist.md"
         )
+
+
+# ---------------------------------------------------------------------------
+# Task 3 — CLI __main__ e2e tests
+# ---------------------------------------------------------------------------
+
+
+def _write_situacao(tmp_path: Path, situacao_data: dict | None = None) -> Path:
+    """Write a situacao.json to tmp_path; default = situacao_minimal.json."""
+    if situacao_data is None:
+        situacao_data = _load_situacao_fixture()
+    target = tmp_path / "situacao.json"
+    target.write_text(json.dumps(situacao_data), encoding="utf-8")
+    return target
+
+
+def test_main_emits_strategy_md_to_run_dir(mock_anthropic_client, tmp_path, capsys):
+    """STRAT-01 e2e: full CLI invocation produces strategy.md + run.json + latest copy."""
+    situacao_path = _write_situacao(tmp_path)
+    mock_anthropic_client.messages.set_next("strategist_proposes_carreira")
+
+    argv = [
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = strategist_main.main(argv)
+    assert exit_code == 0
+
+    # Encontrar o run dir criado
+    runs_dir = tmp_path / "runs"
+    run_dirs = [d for d in runs_dir.iterdir() if d.is_dir() and d.name != "latest"]
+    assert len(run_dirs) == 1
+    run_dir = run_dirs[0]
+
+    assert (run_dir / "strategy.md").exists()
+    assert (run_dir / "run.json").exists()
+    # D-2b-09: copia pra latest em runs nao-deferidas
+    assert (runs_dir / "latest").exists()
+    assert (runs_dir / "latest" / "strategy.md").exists()
+
+
+def test_main_with_brief_records_path(mock_anthropic_client, tmp_path):
+    """--brief path is recorded in strategy.md frontmatter briefing_used."""
+    situacao_path = _write_situacao(tmp_path)
+    mock_anthropic_client.messages.set_next("strategist_proposes_with_brief")
+
+    # Copia o brief pra tmp_path pra estar dentro do scope de path validation
+    brief_target = tmp_path / "brief.md"
+    brief_target.write_text(_BRIEF_FIXTURE_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+
+    argv = [
+        "--situacao", str(situacao_path),
+        "--brief", str(brief_target),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = strategist_main.main(argv)
+    assert exit_code == 0
+
+    runs_dir = tmp_path / "runs"
+    run_dirs = [d for d in runs_dir.iterdir() if d.is_dir() and d.name != "latest"]
+    assert len(run_dirs) == 1
+    strategy_md = (run_dirs[0] / "strategy.md").read_text(encoding="utf-8")
+    import frontmatter as fm
+    post = fm.loads(strategy_md)
+    assert post.metadata.get("briefing_used") == str(brief_target)
+
+
+def test_main_defer_run_lands_in_deferred_dir(mock_anthropic_client, tmp_path):
+    """D-2b-10: defer run -> <slug>-deferred/; latest NOT updated."""
+    situacao_data = _load_situacao_fixture()
+    situacao_data["window_status"] = "JANELA_FECHADA"
+    situacao_path = _write_situacao(tmp_path, situacao_data)
+
+    argv = [
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = strategist_main.main(argv)
+    assert exit_code == 0  # defer e exito de raciocinio
+
+    runs_dir = tmp_path / "runs"
+    run_dirs = [d for d in runs_dir.iterdir() if d.is_dir() and d.name != "latest"]
+    assert len(run_dirs) == 1
+    assert run_dirs[0].name.endswith("-deferred")
+    # D-2b-10: latest NOT created on defer
+    assert not (runs_dir / "latest").exists()
+
+
+def test_main_returns_exit_5_when_situacao_missing(tmp_path, capsys):
+    """Missing situacao.json -> exit 5 + refused JSON in stdout."""
+    nonexistent = tmp_path / "no-such-file.json"
+    argv = [
+        "--situacao", str(nonexistent),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = strategist_main.main(argv)
+    assert exit_code == 5
+
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+    assert payload["status"] == "refused"
+    assert payload["reason"] == "situacao_missing"
+
+
+def test_main_returns_exit_5_when_situacao_status_not_ok(tmp_path, capsys):
+    """situacao.status != 'ok' -> exit 5 (defense-in-depth)."""
+    bad_situacao = {"status": "refused", "reason": "db_empty"}
+    situacao_path = _write_situacao(tmp_path, bad_situacao)
+
+    argv = [
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = strategist_main.main(argv)
+    assert exit_code == 5
+
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+    assert payload["status"] == "refused"
+    assert payload["reason"] == "situacao_not_ok"
+
+
+def test_main_argparse_invalid_arg_returns_2(tmp_path):
+    """Unknown flag -> SystemExit(2) (argparse default)."""
+    with pytest.raises(SystemExit) as excinfo:
+        strategist_main.main(["--no-such-flag"])
+    assert excinfo.value.code == 2
+
+
+def test_main_validates_paths_against_workspace_or_home(tmp_path):
+    """--brief outside workspace AND home -> ValueError (T-2b-04)."""
+    situacao_path = _write_situacao(tmp_path)
+    # Path outside workspace + home: Windows system file. Pode nao existir,
+    # mas a validacao acontece antes do exists() check.
+    outside_path = Path("C:/Windows/System32/drivers/etc/hosts")
+    # Skip se rodando em ambiente onde path do home/cwd cobre System32 (improvavel).
+    home = Path.home().resolve()
+    cwd = Path.cwd().resolve()
+    if str(outside_path.resolve()).startswith(str(home)) or str(outside_path.resolve()).startswith(str(cwd)):
+        pytest.skip("test environment has cwd/home that includes System32; skipping path-traversal test")
+
+    argv = [
+        "--situacao", str(situacao_path),
+        "--brief", str(outside_path),
+        "--output-root", str(tmp_path),
+    ]
+    with pytest.raises(ValueError, match="fora do workspace"):
+        strategist_main.main(argv)
+
+
+def test_main_writes_run_json_with_5_stage_skeleton(mock_anthropic_client, tmp_path):
+    """run.json after success has all 5 stages (strategist=ok, others=pending)."""
+    situacao_path = _write_situacao(tmp_path)
+    mock_anthropic_client.messages.set_next("strategist_proposes_carreira")
+
+    argv = [
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = strategist_main.main(argv)
+    assert exit_code == 0
+
+    runs_dir = tmp_path / "runs"
+    run_dirs = [d for d in runs_dir.iterdir() if d.is_dir() and d.name != "latest"]
+    run_json = json.loads((run_dirs[0] / "run.json").read_text(encoding="utf-8"))
+
+    assert set(run_json["stages"].keys()) == {
+        "strategist",
+        "copywriter",
+        "critic",
+        "rewriter",
+        "presenter",
+    }
+    assert run_json["stages"]["strategist"]["status"] == "ok"
+    for stage in ("copywriter", "critic", "rewriter", "presenter"):
+        assert run_json["stages"][stage]["status"] == "pending"
+
+
+def test_main_prints_json_with_strategy_summary(mock_anthropic_client, tmp_path, capsys):
+    """stdout has valid JSON with slug, decision, pilar, run_dir keys."""
+    situacao_path = _write_situacao(tmp_path)
+    mock_anthropic_client.messages.set_next("strategist_proposes_carreira")
+
+    argv = [
+        "--situacao", str(situacao_path),
+        "--output-root", str(tmp_path),
+    ]
+    exit_code = strategist_main.main(argv)
+    assert exit_code == 0
+
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+    for key in ("slug", "decision", "pilar", "run_dir"):
+        assert key in payload, f"missing key '{key}' in stdout payload"

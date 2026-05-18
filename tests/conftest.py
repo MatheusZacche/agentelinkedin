@@ -112,8 +112,13 @@ def mock_anthropic_client(monkeypatch: pytest.MonkeyPatch) -> FakeAnthropic:
     Tests can pre-load fixtures via `fake.messages.set_next('fixture_name')` BEFORE
     each call to `cached_message`. After the call, inspect `fake.messages._call_log`
     to assert on cache_control placement, model id, etc.
+
+    Also sets ANTHROPIC_API_KEY=test-key so that CLI flows which call
+    `get_anthropic_client()` internally (instead of receiving an injected client)
+    do not raise KeyError during mocked tests.
     """
     fake = FakeAnthropic()
     monkeypatch.setattr("anthropic.Anthropic", lambda **kw: fake)
     monkeypatch.setattr("app.llm.client.Anthropic", lambda **kw: fake)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-used-mocked")
     return fake
