@@ -21,7 +21,13 @@ import os
 from typing import Any
 
 from anthropic import Anthropic
+from dotenv import load_dotenv
 from pydantic import BaseModel
+
+# Carrega .env automaticamente no import. Idempotente, no-op se arquivo nao existe.
+# Necessario pra que `os.environ.get("LLM_BACKEND")` veja o backend escolhido em
+# `.env` sem o usuario precisar exportar via shell toda sessao.
+load_dotenv()
 
 _TIMEOUT_S: float = 60.0
 _MODEL: str = "claude-sonnet-4-6"  # D-2b-01
@@ -55,7 +61,14 @@ def cached_message(
     max_tokens: int = 4096,
     client: Anthropic | None = None,
 ) -> tuple[Any, dict[str, int]]:
-    """Chamada unica pra Anthropic com prompt caching nos 3 blocos canonicos.
+    """Chamada unica com prompt caching nos 3 blocos canonicos.
+
+    Backend dispatch via env var `LLM_BACKEND`:
+      - `anthropic` (default): chama Anthropic Sonnet 4.6 com prompt cache real
+        (D-2b-01..03). Custo: ~$0.27/run pipeline completo.
+      - `ollama`: delega pra `app.llm.ollama_client.cached_message_ollama` —
+        backend local gratis (qwen2.5:7b default). Sem prompt cache nativo;
+        latencia maior (5-30s/call). Same interface, same return shape.
 
     Args:
         stage: nome do estagio (auditavel; nao afeta API call).
@@ -67,16 +80,39 @@ def cached_message(
                 Caso contrario, chama `messages.create` e retorna response.content[0].text.
         max_tokens: limite de tokens na resposta.
         client: instancia Anthropic injetada (testes). Se None, cria via get_anthropic_client().
+                IGNORADO quando LLM_BACKEND=ollama (Ollama tem seu proprio client).
 
     Returns:
         Tupla (resultado, usage_dict):
             - resultado: str (modo text) OU parsed_output (modo schema)
             - usage_dict: {cache_read_input_tokens, cache_creation_input_tokens,
                           input_tokens, output_tokens}
+            Quando backend=ollama, cache_read/creation sao sempre 0.
 
     Excecoes do SDK (APIConnectionError, RateLimitError, APIStatusError) propagam —
     callers (estagios) tratam per RESEARCH §Code Examples Ex 3.
     """
+    backend = os.environ.get("LLM_BACKEND", "anthropic").lower()
+    if backend == "ollama":
+        # Import lazy: ollama_client importa o SDK 'ollama'; nao queremos forcar
+        # dep instalado quando user so usa anthropic.
+        from app.llm.ollama_client import cached_message_ollama
+
+        return cached_message_ollama(
+            stage=stage,
+            system_md=system_md,
+            few_shot_md=few_shot_md,
+            anti_patterns_md=anti_patterns_md,
+            user_prompt=user_prompt,
+            schema=schema,
+            max_tokens=max_tokens,
+            client=None,  # ollama_client tem seu proprio default
+        )
+    if backend != "anthropic":
+        raise ValueError(
+            f"LLM_BACKEND='{backend}' invalido. Use 'anthropic' (default) ou 'ollama'."
+        )
+
     cli = client if client is not None else get_anthropic_client()
 
     # Constroi system_blocks na ordem D-2b-03; cada um com cache_control ephemeral.

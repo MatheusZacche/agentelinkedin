@@ -165,9 +165,116 @@ def mock_anthropic_client(monkeypatch: pytest.MonkeyPatch) -> FakeAnthropic:
     Also sets ANTHROPIC_API_KEY=test-key so that CLI flows which call
     `get_anthropic_client()` internally (instead of receiving an injected client)
     do not raise KeyError during mocked tests.
+
+    Also forces LLM_BACKEND=anthropic in case the shell/env has it set to ollama;
+    backend dispatch in cached_message() should hit the Anthropic branch.
     """
     fake = FakeAnthropic()
     monkeypatch.setattr("anthropic.Anthropic", lambda **kw: fake)
     monkeypatch.setattr("app.llm.client.Anthropic", lambda **kw: fake)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-used-mocked")
+    monkeypatch.setenv("LLM_BACKEND", "anthropic")
+    return fake
+
+
+# ---------------------------------------------------------------------------
+# Ollama mocking infra (post-P2b, free-backend integration) — used by
+# tests/test_ollama_client.py and any stage test that opts into ollama backend.
+#
+# Mirrors the Anthropic fake pattern but targets ollama.Client.chat() shape.
+# ---------------------------------------------------------------------------
+
+
+class _FakeOllamaChatResponse(dict):
+    """Mimics ollama.chat response — dict with message.content + usage counters."""
+
+
+def _build_fake_ollama_response(fixture: dict[str, Any]) -> _FakeOllamaChatResponse:
+    """Build an Ollama-shaped response from the SAME fixture format used for Anthropic.
+
+    Reuses tests/fixtures/llm_responses/*.json — content[0].text becomes message.content;
+    parsed_output (when present) is JSON-serialized into message.content (matches
+    Ollama format='json' behavior which returns JSON text in message.content).
+
+    Token mapping:
+      - input_tokens -> prompt_eval_count
+      - output_tokens -> eval_count
+      - cache_read/creation: not represented (Ollama has no prompt cache)
+    """
+    u = fixture.get("usage", {})
+
+    # Choose content source: if fixture has parsed_output (schema path), serialize
+    # it as JSON. Otherwise use content[0].text (free-text path).
+    if "parsed_output" in fixture:
+        content_text = json.dumps(fixture["parsed_output"], ensure_ascii=False)
+    else:
+        blocks = fixture.get("content", [])
+        content_text = blocks[0]["text"] if blocks else ""
+
+    return _FakeOllamaChatResponse(
+        model=fixture.get("model", "qwen2.5:7b"),
+        message={"role": "assistant", "content": content_text},
+        done=True,
+        done_reason="stop",
+        prompt_eval_count=u.get("input_tokens", 0),
+        eval_count=u.get("output_tokens", 0),
+    )
+
+
+class _FakeOllamaChat:
+    """Replaces ollama.Client().chat — pre-loadable via set_next(fixture_name).
+
+    Same surface area as _FakeMessages: set_next, set_next_queue, _call_log.
+    Reuses tests/fixtures/llm_responses/*.json so fixtures are backend-agnostic.
+    """
+
+    def __init__(self) -> None:
+        self._call_log: list[dict[str, Any]] = []
+        self._pending: str = "strategist_proposes_carreira"
+        self._pending_queue: list[str] = []
+
+    def set_next(self, fixture_name: str) -> None:
+        self._pending = fixture_name
+
+    def set_next_queue(self, names: list[str]) -> None:
+        self._pending_queue = list(names)
+
+    def _next_fixture_name(self) -> str:
+        if self._pending_queue:
+            return self._pending_queue.pop(0)
+        return self._pending
+
+    def __call__(self, **kwargs: Any) -> _FakeOllamaChatResponse:
+        """Ollama Client.chat is called as a method; this makes the fake callable."""
+        self._call_log.append({"method": "chat", "kwargs": kwargs})
+        return _build_fake_ollama_response(_load_fixture(self._next_fixture_name()))
+
+
+class FakeOllamaClient:
+    """Replaces ollama.Client — ignores constructor kwargs (host, timeout)."""
+
+    def __init__(self, **kwargs: Any) -> None:
+        self._init_kwargs = kwargs
+        self.chat = _FakeOllamaChat()
+
+
+@pytest.fixture
+def mock_ollama_client(monkeypatch: pytest.MonkeyPatch) -> FakeOllamaClient:
+    """Replace ollama.Client with FakeOllamaClient and force LLM_BACKEND=ollama.
+
+    Tests pre-load fixtures via `fake.chat.set_next('fixture_name')` BEFORE
+    each call. Inspect `fake.chat._call_log` to assert on system text composition,
+    model id, format=json flag, etc.
+
+    Fixtures live in tests/fixtures/llm_responses/ and are SHARED with the
+    Anthropic mock — parsed_output is JSON-serialized into message.content
+    when present (matches Ollama format='json' behavior).
+    """
+    fake = FakeOllamaClient()
+    # ollama.Client is imported lazily inside app/llm/ollama_client.py, but
+    # the module itself imports `import ollama` at top. Patching `ollama.Client`
+    # (the attribute, not the class) means any subsequent `ollama.Client(...)`
+    # call returns our fake.
+    monkeypatch.setattr("app.llm.ollama_client.ollama.Client", lambda **kw: fake)
+    monkeypatch.setenv("LLM_BACKEND", "ollama")
     return fake
