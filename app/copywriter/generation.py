@@ -22,12 +22,16 @@ Charter (PROJECT.md):
 from __future__ import annotations
 
 import functools
+import logging
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import frontmatter
+import yaml
+
+log = logging.getLogger("copywriter")
 
 from app.copywriter.draft_writer import render_few_shot
 from app.llm.client import cached_message
@@ -144,9 +148,22 @@ def _parse_draft_response(
         valores divergentes; trust caller).
       - Campos numericos castados defensivamente.
       - iteration default 0, parent_draft default None (DRAFT-04 schema).
+      - Frontmatter YAML invalido (modelos pequenos as vezes emitem `:` em
+        valores sem aspas): fallback usa o texto todo como body + defaults
+        nos meta fields. Pipeline continua em vez de crashar (D-2b-05).
     """
-    post = frontmatter.loads(text)
-    meta = dict(post.metadata)
+    try:
+        post = frontmatter.loads(text)
+        meta = dict(post.metadata)
+        body = post.content
+    except (yaml.YAMLError, yaml.scanner.ScannerError) as exc:
+        log.warning(
+            "frontmatter YAML invalido em %s (%s) — usando body integral + meta default",
+            draft_id,
+            exc.__class__.__name__,
+        )
+        meta = {}
+        body = text
 
     angle = str(meta.get("angle", "(sem angulo)"))
     framework = str(meta.get("framework", framework_fallback))
@@ -170,7 +187,7 @@ def _parse_draft_response(
         created_at=now.isoformat(),  # Pitfall 7: ISO string, not datetime
         iteration=iteration,
         parent_draft=parent_draft,
-        body=post.content,
+        body=body,
     )
 
 

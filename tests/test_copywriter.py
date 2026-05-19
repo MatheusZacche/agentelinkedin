@@ -145,6 +145,32 @@ def _five_fixtures() -> list[str]:
 # --- DraftReport dataclass tests -----------------------------------------
 
 
+def test_parse_draft_response_falls_back_when_yaml_invalid(caplog) -> None:
+    """Modelos pequenos (Ollama) as vezes emitem `:` em valores sem aspas;
+    frontmatter quebra com ScannerError. Fallback: body = texto inteiro,
+    meta defaults. Pipeline continua em vez de crashar (D-2b-05)."""
+    bad_response = (
+        "---\n"
+        "angle: usando IA: o futuro\n"  # `:` extra quebra YAML
+        "framework: PAS\n"
+        "---\n"
+        "Corpo do draft aqui."
+    )
+    import logging
+    with caplog.at_level(logging.WARNING):
+        report = generation._parse_draft_response(
+            text=bad_response,
+            draft_id="v03",
+            now=NOW,
+            framework_fallback="BAB",
+        )
+    assert report.draft_id == "v03"
+    assert report.angle == "(sem angulo)"  # default
+    assert report.framework == "BAB"  # fallback
+    assert "Corpo do draft aqui" in report.body
+    assert any("YAML invalido" in rec.message for rec in caplog.records)
+
+
 def test_draft_report_dataclass_is_frozen() -> None:
     """DraftReport e frozen — mutate raises FrozenInstanceError."""
     d = generation.DraftReport(
