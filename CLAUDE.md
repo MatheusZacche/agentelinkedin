@@ -54,8 +54,30 @@ mas reusa pattern de Playwright + sessao persistente.
    ```
 9. Analytics CLI (free, puro SQL):
    ```powershell
-   python -m app.analytics weekly  # melhores horarios + hooks + temas
+   python -m app.analytics weekly       # melhores horarios + hooks + temas
+   python -m app.analytics calibration  # MAE predicted vs real (precisa P6 archivist+performance_analyst rodando)
    ```
+10. Learning loop (Phase 6): apos publicar um draft, registra no DB pra fechar o ciclo:
+    ```powershell
+    # Marca o draft escolhido como aprovado (le predicted_engagement do score)
+    python -m app.archivist approve --run data/runs/<slug> --draft v02
+
+    # Apos publicar no LinkedIn, cola a URL pra correlacionar com metricas reais
+    python -m app.archivist publish --draft-id 7 --url https://linkedin.com/posts/...
+
+    # Depois de >=7d publicado + scrape novo do feed, computa delta predicted vs real
+    python -m app.performance_analyst run
+
+    # MAE acumulado entre runs (drift do LLM)
+    python -m app.analytics calibration
+    ```
+    Se draft passou no critico mas bombou na real, performance_analyst grava
+    `data/anti_pattern_proposals/<ts>.md` pra voce decidir se vira anti-pattern
+    em `templates/anti_patterns.md` (passo manual — LEARN-04 exige aprovacao humana).
+
+> **Migracoes:** ao puxar Phase 6, rode `python scripts/init_db.py` no DB existente
+> — adiciona colunas `predicted_engagement`/`predicted_at`/`published_url` em `drafts`
+> e a tabela `model_calibration` (idempotente; safe pra re-rodar).
 
 ## Regras de estilo dos posts
 

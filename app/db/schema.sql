@@ -45,15 +45,20 @@ CREATE TABLE IF NOT EXISTS comments_received (
 
 -- Drafts gerados pelo agente. Workflow: gerado -> aprovado -> publicado.
 CREATE TABLE IF NOT EXISTS drafts (
-    draft_id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    created_at       TEXT NOT NULL,
-    status           TEXT NOT NULL DEFAULT 'generated', -- generated|approved|published|discarded
-    theme            TEXT,
-    hook_pattern     TEXT,
-    text             TEXT NOT NULL,
-    notes            TEXT,
+    draft_id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at            TEXT NOT NULL,
+    status                TEXT NOT NULL DEFAULT 'generated', -- generated|approved|published|discarded
+    theme                 TEXT,
+    hook_pattern          TEXT,
+    text                  TEXT NOT NULL,
+    notes                 TEXT,
     -- quando publicado, linka pro post real
-    published_post_id TEXT,
+    published_post_id     TEXT,
+    -- P6 LEARN-01: snapshot do predicted_engagement no momento do approve.
+    predicted_engagement  REAL,
+    predicted_at          TEXT,
+    -- P6 LEARN-02: URL publica fornecida pelo usuario apos publicar no LinkedIn.
+    published_url         TEXT,
     FOREIGN KEY (published_post_id) REFERENCES posts(post_id) ON DELETE SET NULL
 );
 
@@ -91,6 +96,24 @@ CREATE INDEX IF NOT EXISTS idx_drafts_status ON drafts(status);
 -- Index abaixo suporta a window function da VIEW como single-index scan.
 CREATE INDEX IF NOT EXISTS idx_post_metrics_post_captured
     ON post_metrics(post_id, captured_at DESC);
+
+-- P6 LEARN-02: calibration loop. Cada linha = um draft publicado com metrica real
+-- coletada >=7d apos approve. Permite computar MAE entre predicted e actual.
+CREATE TABLE IF NOT EXISTS model_calibration (
+    calibration_id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    draft_id              INTEGER NOT NULL,
+    predicted_engagement  REAL NOT NULL,
+    actual_engagement     REAL NOT NULL,
+    delta                 REAL NOT NULL,           -- actual - predicted
+    abs_error             REAL NOT NULL,           -- abs(delta) (cached pra MAE)
+    captured_at           TEXT NOT NULL,           -- quando perf_analyst gravou
+    post_id               TEXT,                    -- snapshot do link no momento
+    FOREIGN KEY (draft_id) REFERENCES drafts(draft_id) ON DELETE CASCADE,
+    FOREIGN KEY (post_id) REFERENCES posts(post_id) ON DELETE SET NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_calibration_captured ON model_calibration(captured_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_calibration_draft ON model_calibration(draft_id);
 
 CREATE VIEW IF NOT EXISTS post_engagement AS
 WITH latest AS (

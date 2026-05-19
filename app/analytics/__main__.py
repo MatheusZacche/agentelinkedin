@@ -16,6 +16,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from app._io import print_json
+from app.analytics.calibration import build as build_calibration
 from app.analytics.report import build
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -82,6 +83,47 @@ def _cmd_weekly(args: argparse.Namespace) -> int:
     return _EXIT_OK
 
 
+def _cmd_calibration(args: argparse.Namespace) -> int:
+    """LEARN-05: MAE entre predicted e actual engagement."""
+    db_path = _validate_path_argument(args.db)
+
+    if not db_path.exists():
+        print_json(
+            {
+                "status": "refused",
+                "reason": "db_missing",
+                "path": str(db_path),
+                "suggestion": "rode `python scripts/init_db.py`",
+            }
+        )
+        return _EXIT_REFUSED
+
+    report = build_calibration(db_path)
+    if report.total_rows == 0:
+        print_json(
+            {
+                "status": "refused",
+                "reason": "no_calibration_rows",
+                "path": str(db_path),
+                "suggestion": (
+                    "rode `python -m app.archivist approve` em drafts publicados + "
+                    "`python -m app.performance_analyst run` apos 7d"
+                ),
+            }
+        )
+        return _EXIT_REFUSED
+
+    payload = report.to_dict()
+    payload["status"] = "ok"
+    print_json(payload)
+    log.info(
+        "Calibration: %d rows, %d janelas reportadas",
+        report.total_rows,
+        len(report.windows),
+    )
+    return _EXIT_OK
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m app.analytics",
@@ -105,6 +147,18 @@ def main(argv: list[str] | None = None) -> int:
         help="quantos itens por dimensao (default: 10)",
     )
     weekly.set_defaults(func=_cmd_weekly)
+
+    calib = sub.add_parser(
+        "calibration",
+        help="LEARN-05: MAE entre predicted vs actual engagement",
+    )
+    calib.add_argument(
+        "--db",
+        type=Path,
+        default=Path("data/linkedin.sqlite3"),
+        help="caminho do DB (default: data/linkedin.sqlite3)",
+    )
+    calib.set_defaults(func=_cmd_calibration)
 
     args = parser.parse_args(argv)
     return args.func(args)
