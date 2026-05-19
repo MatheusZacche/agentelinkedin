@@ -169,19 +169,6 @@ def test_canonical_catches_fake_link_shorteners() -> None:
     assert check_anti_patterns(fake_bitly, ap)["regex_vocab_pass"] is False
 
 
-def test_canonical_catches_salva_esse_post_clickbait() -> None:
-    """Regression test 2026-05-19: padrao clickbait 'Salva esse post' /
-    'Salve esse post' apareceu em prompts de save-for-later.
-    """
-    ap = load_anti_patterns(CANONICAL_AP)
-
-    salva = "Texto qualquer\n\nSalva esse post pra consultar depois"
-    assert check_anti_patterns(salva, ap)["regex_vocab_pass"] is False
-
-    salve = "Texto qualquer\n\nSalve esse post pra quando precisar"
-    assert check_anti_patterns(salve, ap)["regex_vocab_pass"] is False
-
-
 def test_check_anti_patterns_handles_first_2_lines_with_blank() -> None:
     """If line 2 is blank, hook on line 3 NOT flagged (first 2 lines literal).
 

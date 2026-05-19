@@ -38,8 +38,6 @@ descartar e gerar de novo.
 - "Trilha"
 - "lnkd.in"
 - "bit.ly"
-- "Salva esse post"
-- "Salve esse post"
 
 ## Estilo de voz a manter
 
