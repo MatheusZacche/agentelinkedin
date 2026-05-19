@@ -93,11 +93,11 @@ Cada requirement mapeia para um phase no `.planning/ROADMAP.md`.
 
 ### Learning Loop (P6) — performance-analyst
 
-- [ ] **LEARN-01**: `archivist` grava `predicted_engagement` no DB quando draft e approved
-- [ ] **LEARN-02**: `performance-analyst` roda 7d apos approval: pede URL ao usuario ou usa scrape, pull `post_metrics`, compara predicted vs real, grava em `model_calibration`
-- [ ] **LEARN-03**: Top-K few-shot recalculado periodicamente (posts antigos perdem peso, novos top entram)
-- [ ] **LEARN-04**: Se draft passou critico mas post bombou, performance-analyst sugere adicao ao `templates/anti_patterns.md` (com aprovacao humana antes de gravar)
-- [ ] **LEARN-05**: `python -m app.analytics calibration` mostra MAE entre predicted_engagement e real ao longo do tempo
+- [x] **LEARN-01**: `archivist` grava `predicted_engagement` no DB quando draft e approved (DONE 2026-05-19; `app/archivist/`)
+- [x] **LEARN-02**: `performance-analyst` roda 7d apos approval: pede URL ao usuario ou usa scrape, pull `post_metrics`, compara predicted vs real, grava em `model_calibration` (DONE 2026-05-19; `app/performance_analyst/`)
+- [x] **LEARN-03**: Top-K few-shot recalculado periodicamente (posts antigos perdem peso, novos top entram) — coberto pelo fluxo existente `analyst -> situacao-latest.json -> copywriter`; cada rodada do analyst recalcula top-K do DB atual
+- [x] **LEARN-04**: Se draft passou critico mas post bombou, performance-analyst sugere adicao ao `templates/anti_patterns.md` (com aprovacao humana antes de gravar) — escreve `data/anti_pattern_proposals/<ts>.md`; merge em `templates/anti_patterns.md` permanece manual
+- [x] **LEARN-05**: `python -m app.analytics calibration` mostra MAE entre predicted_engagement e real ao longo do tempo (DONE 2026-05-19; janelas last_5/last_10/last_30/all)
 
 ## v2 Requirements
 
@@ -134,7 +134,7 @@ Deferred to future release.
 | IMAGE-01..03 | P4 | Pending |
 | UX-01..03 | P5 | Pending |
 | SQUAD-01..04 | P5 | Pending |
-| LEARN-01..05 | P6 | Pending |
+| LEARN-01..05 | P6 | Complete |
 
 **Coverage:**
 - v1 requirements: 39 total

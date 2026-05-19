@@ -21,7 +21,7 @@ ancoragem em dados reais, e learning loop. Arquitetura completa em
 - [x] **Phase 3: Analise** — CLI analytics: melhores horarios/hooks/temas (DONE 2026-05-18; 363 tests verdes; bench externo deferred)
 - [x] **Phase 4 (partial): Imagens / carrossel** — art-director + Pillow PDF carrossel (DONE 2026-05-18; fal.ai capa deferred — user cost constraint)
 - [x] **Phase 5 (partial): UX + Squad fim-a-fim** — Streamlit dashboard + audit no-auto-publish (DONE 2026-05-18; cron + OpenSquad deferred — overhead nao justificado)
-- [ ] **Phase 6: Learning loop** — performance-analyst assincrono, calibracao dos scores informativos para gates duros
+- [x] **Phase 6: Learning loop** — archivist + performance_analyst + analytics calibration (DONE 2026-05-19; 34 tests novos; 454 verdes; LEARN-01..05 cobertos, gates duros propostos deferred ate N>=20 drafts publicados)
 
 ## Phase Details
 
@@ -141,4 +141,4 @@ Phases executam em ordem: 1 → 2a → 2b → 3 → 4 → 5 → 6
 | 3. Analise | 0/TBD | Not started | - |
 | 4. Imagens / carrossel | 0/TBD | Not started | - |
 | 5. UX + Squad | 0/TBD | Not started | - |
-| 6. Learning loop | 0/TBD | Not started | - |
+| 6. Learning loop | inline | Complete | 2026-05-19 |
