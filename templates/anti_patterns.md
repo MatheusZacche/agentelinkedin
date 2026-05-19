@@ -13,6 +13,10 @@ descartar e gerar de novo.
 - "Pare tudo que voce esta fazendo..."
 - "Esse simples truque..."
 - "Confesso que eu estava errado sobre..."
+- "Voce ja se perguntou..."
+- "Quantas horas voce gasta..."
+- "Quantos minutos voce perde..."
+- "Voce ja parou pra pensar..."
 
 ## Estruturas proibidas
 
@@ -32,6 +36,10 @@ descartar e gerar de novo.
 - "Insights valiosos"
 - "Jornada"
 - "Trilha"
+- "lnkd.in"
+- "bit.ly"
+- "Salva esse post"
+- "Salve esse post"
 
 ## Estilo de voz a manter
 

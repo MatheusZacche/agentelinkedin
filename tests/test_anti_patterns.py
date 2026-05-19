@@ -139,6 +139,49 @@ def test_check_anti_patterns_unidecode_normalization() -> None:
     assert accented["regex_vocab_pass"] is False
 
 
+def test_canonical_catches_rhetorical_question_hooks() -> None:
+    """Regression test 2026-05-19: real pipeline gerou v01 com hook
+    'Voce ja se perguntou quantos minutos voce perde...' que regex literal
+    'Perdi N horas' nao pegava. Patterns adicionados: variacoes interrogativas.
+    """
+    ap = load_anti_patterns(CANONICAL_AP)
+
+    rhetorical = "Voce ja se perguntou quantos minutos voce perde por semana?\nresto"
+    assert check_anti_patterns(rhetorical, ap)["regex_hooks_pass"] is False
+
+    time_waste = "Quantas horas voce gasta atualizando dashboards?\nresto"
+    assert check_anti_patterns(time_waste, ap)["regex_hooks_pass"] is False
+
+    pause_think = "Voce ja parou pra pensar nisso?\nresto"
+    assert check_anti_patterns(pause_think, ap)["regex_hooks_pass"] is False
+
+
+def test_canonical_catches_fake_link_shorteners() -> None:
+    """Regression test 2026-05-19: LLM as vezes inventa shorteners
+    `lnkd.in/<token>` ou `bit.ly/<token>`. Vocab regex pega.
+    """
+    ap = load_anti_patterns(CANONICAL_AP)
+
+    fake_lnkd = "Texto qualquer\n\nVeja mais: https://lnkd.in/gZBcrJbr"
+    assert check_anti_patterns(fake_lnkd, ap)["regex_vocab_pass"] is False
+
+    fake_bitly = "Texto qualquer\n\nLink: bit.ly/abc123"
+    assert check_anti_patterns(fake_bitly, ap)["regex_vocab_pass"] is False
+
+
+def test_canonical_catches_salva_esse_post_clickbait() -> None:
+    """Regression test 2026-05-19: padrao clickbait 'Salva esse post' /
+    'Salve esse post' apareceu em prompts de save-for-later.
+    """
+    ap = load_anti_patterns(CANONICAL_AP)
+
+    salva = "Texto qualquer\n\nSalva esse post pra consultar depois"
+    assert check_anti_patterns(salva, ap)["regex_vocab_pass"] is False
+
+    salve = "Texto qualquer\n\nSalve esse post pra quando precisar"
+    assert check_anti_patterns(salve, ap)["regex_vocab_pass"] is False
+
+
 def test_check_anti_patterns_handles_first_2_lines_with_blank() -> None:
     """If line 2 is blank, hook on line 3 NOT flagged (first 2 lines literal).
 
