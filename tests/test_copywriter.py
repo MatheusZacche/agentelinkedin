@@ -145,6 +145,39 @@ def _five_fixtures() -> list[str]:
 # --- DraftReport dataclass tests -----------------------------------------
 
 
+def test_user_prompt_includes_today_anchor_from_strategy() -> None:
+    """LLMs alucinam datas ('fevereiro' em maio) sem ancora temporal. O
+    user_prompt deve injetar a data atual extraida de strategy.created_at."""
+    strategy = {**_strategy_dict(), "created_at": "2026-05-19T09:00:00-03:00"}
+    prompt = generation._build_user_prompt(
+        strategy=strategy,
+        brief_text=None,
+        angle_idx=0,
+        total=5,
+        draft_id="v01",
+    )
+    assert "Contexto temporal" in prompt
+    assert "2026-05-19" in prompt
+    assert "NAO invente datas" in prompt
+
+
+def test_user_prompt_handles_datetime_object_in_created_at() -> None:
+    """YAML pode auto-coercer ISO timestamp pra datetime; str() handles both."""
+    from datetime import datetime, timezone
+    strategy = {
+        **_strategy_dict(),
+        "created_at": datetime(2026, 5, 19, 9, 0, tzinfo=timezone.utc),
+    }
+    prompt = generation._build_user_prompt(
+        strategy=strategy,
+        brief_text=None,
+        angle_idx=0,
+        total=5,
+        draft_id="v01",
+    )
+    assert "2026-05-19" in prompt
+
+
 def test_parse_draft_response_falls_back_when_yaml_invalid(caplog) -> None:
     """Modelos pequenos (Ollama) as vezes emitem `:` em valores sem aspas;
     frontmatter quebra com ScannerError. Fallback: body = texto inteiro,

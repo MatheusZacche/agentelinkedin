@@ -104,8 +104,16 @@ def _build_user_prompt(
     angulo_geral = strategy.get("angulo", "(n/a)")
     framework = strategy.get("framework", "BAB")
     hook_type = strategy.get("hook_type", "(n/a)")
+    raw_created = strategy.get("created_at", "")
+    today_str = str(raw_created)[:10] if raw_created else "(sem data)"
 
     parts = [
+        f"# Contexto temporal",
+        f"Hoje e {today_str}. NAO invente datas, meses ou referencias temporais "
+        "especificas que nao venham do briefing ou do top-K. Se precisar de "
+        "tempo passado, use referencias relativas ('mes passado', "
+        "'recentemente', 'ultimas semanas').",
+        "",
         f"# Strategy do strategist",
         f"- pilar: {pilar}",
         f"- angulo geral: {angulo_geral}",
