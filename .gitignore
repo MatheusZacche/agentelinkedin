@@ -7,18 +7,9 @@ secrets.toml
 .streamlit/secrets.toml
 private/
 *.pdf
-!linkedin-content-manager/templates/*.pdf
-!linkedin-skill/**/templates/*.pdf
-
-# === Output files (geracoes anteriores — PNG e PDF gerados em runtime) ===
-linkedin-content-manager/output/*.png
-linkedin-content-manager/output/*.pdf
 
 # === Dados de analytics (arquivos pessoais — nao commitar) ===
 dados/
-linkedin-content-manager/dados/*.xlsx
-linkedin-content-manager/dados/*.csv
-linkedin-content-manager/dados/_post_cache.json
 
 # === Browser session (Playwright persistent context) ===
 # Login do LinkedIn fica salvo aqui; nunca commitar.
@@ -37,7 +28,6 @@ data/
 # === Raw scrapes / runs / drafts em progresso ===
 # (only data/runs, not the source pkg app/runs/)
 data/runs/
-/runs/
 output/
 drafts/_wip/
 assets/generated/
@@ -67,9 +57,6 @@ server.log
 conversations.db
 server.py
 interface/
-
-# === Pasta portavel (tem seu proprio repositorio git) ===
-agentelinkedin/
 
 # === Claude local settings (especificos de cada maquina) ===
 .claude/settings.json
