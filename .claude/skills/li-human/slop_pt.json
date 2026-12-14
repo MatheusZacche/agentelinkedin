@@ -1,0 +1,510 @@
+{
+  "version": "1.0-pt",
+  "note": "Lexicon PT-BR usado por humanize.py e detect.py quando o texto e detectado como portugues (ou --lang pt). Caracteres invisiveis e tipografia vem do slop.json. 'replace': null = so sinaliza e conta na nota, nao troca (termos que dependem de contexto). Edite a vontade.",
+  "words": [
+    {
+      "find": "agregar valor ao",
+      "replace": "ajudar o",
+      "family": "verbos"
+    },
+    {
+      "find": "agregar valor à",
+      "replace": "ajudar a",
+      "family": "verbos"
+    },
+    {
+      "find": "agregar valor aos",
+      "replace": "ajudar os",
+      "family": "verbos"
+    },
+    {
+      "find": "alavancar",
+      "replace": "aumentar",
+      "family": "verbos"
+    },
+    {
+      "find": "alavancando",
+      "replace": "aumentando",
+      "family": "verbos"
+    },
+    {
+      "find": "alavancou",
+      "replace": "aumentou",
+      "family": "verbos"
+    },
+    {
+      "find": "alavancamos",
+      "replace": "aumentamos",
+      "family": "verbos"
+    },
+    {
+      "find": "alavancagem",
+      "replace": null,
+      "family": "verbos"
+    },
+    {
+      "find": "potencializar",
+      "replace": "aumentar",
+      "family": "verbos"
+    },
+    {
+      "find": "potencializando",
+      "replace": "aumentando",
+      "family": "verbos"
+    },
+    {
+      "find": "potencializou",
+      "replace": "aumentou",
+      "family": "verbos"
+    },
+    {
+      "find": "catalisar",
+      "replace": "acelerar",
+      "family": "verbos"
+    },
+    {
+      "find": "fomentar",
+      "replace": "estimular",
+      "family": "verbos"
+    },
+    {
+      "find": "ressignificar",
+      "replace": "mudar",
+      "family": "verbos"
+    },
+    {
+      "find": "ressignifiquei",
+      "replace": "mudei",
+      "family": "verbos"
+    },
+    {
+      "find": "desbravar",
+      "replace": "explorar",
+      "family": "verbos"
+    },
+    {
+      "find": "empoderar",
+      "replace": "fortalecer",
+      "family": "verbos"
+    },
+    {
+      "find": "mergulhar fundo",
+      "replace": "olhar de perto",
+      "family": "verbos"
+    },
+    {
+      "find": "mergulho profundo",
+      "replace": "análise",
+      "family": "verbos"
+    },
+    {
+      "find": "agregar valor",
+      "replace": "ajudar",
+      "family": "verbos"
+    },
+    {
+      "find": "agregando valor",
+      "replace": "ajudando",
+      "family": "verbos"
+    },
+    {
+      "find": "navegar pelos desafios",
+      "replace": "lidar com os problemas",
+      "family": "verbos"
+    },
+    {
+      "find": "navegar por desafios",
+      "replace": "lidar com problemas",
+      "family": "verbos"
+    },
+    {
+      "find": "robusto",
+      "replace": "sólido",
+      "family": "adjetivos"
+    },
+    {
+      "find": "robusta",
+      "replace": "sólida",
+      "family": "adjetivos"
+    },
+    {
+      "find": "robustos",
+      "replace": "sólidos",
+      "family": "adjetivos"
+    },
+    {
+      "find": "robustas",
+      "replace": "sólidas",
+      "family": "adjetivos"
+    },
+    {
+      "find": "crucial",
+      "replace": "importante",
+      "family": "adjetivos"
+    },
+    {
+      "find": "cruciais",
+      "replace": "importantes",
+      "family": "adjetivos"
+    },
+    {
+      "find": "primordial",
+      "replace": "principal",
+      "family": "adjetivos"
+    },
+    {
+      "find": "holístico",
+      "replace": "completo",
+      "family": "adjetivos"
+    },
+    {
+      "find": "holística",
+      "replace": "completa",
+      "family": "adjetivos"
+    },
+    {
+      "find": "disruptivo",
+      "replace": "novo",
+      "family": "adjetivos"
+    },
+    {
+      "find": "disruptiva",
+      "replace": "nova",
+      "family": "adjetivos"
+    },
+    {
+      "find": "multifacetado",
+      "replace": null,
+      "family": "adjetivos"
+    },
+    {
+      "find": "multifacetada",
+      "replace": null,
+      "family": "adjetivos"
+    },
+    {
+      "find": "transformador",
+      "replace": null,
+      "family": "adjetivos"
+    },
+    {
+      "find": "transformadora",
+      "replace": null,
+      "family": "adjetivos"
+    },
+    {
+      "find": "sem precedentes",
+      "replace": null,
+      "family": "adjetivos"
+    },
+    {
+      "find": "inestimável",
+      "replace": null,
+      "family": "adjetivos"
+    },
+    {
+      "find": "imprescindível",
+      "replace": null,
+      "family": "adjetivos"
+    },
+    {
+      "find": "tapeçaria",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "jornada",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "ecossistema",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "sinergia",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "sinergias",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "mindset",
+      "replace": "mentalidade",
+      "family": "substantivos"
+    },
+    {
+      "find": "divisor de águas",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "virada de chave",
+      "replace": "mudança",
+      "family": "substantivos"
+    },
+    {
+      "find": "game changer",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "pilares",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "propósito",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "gratidão",
+      "replace": null,
+      "family": "substantivos"
+    },
+    {
+      "find": "ademais",
+      "replace": "além disso",
+      "family": "conectivos"
+    },
+    {
+      "find": "outrossim",
+      "replace": "também",
+      "family": "conectivos"
+    },
+    {
+      "find": "dessa forma",
+      "replace": "assim",
+      "family": "conectivos"
+    },
+    {
+      "find": "desta forma",
+      "replace": "assim",
+      "family": "conectivos"
+    },
+    {
+      "find": "nesse sentido,",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "neste sentido,",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "em suma",
+      "replace": "resumindo",
+      "family": "conectivos"
+    },
+    {
+      "find": "em última análise",
+      "replace": "no fim",
+      "family": "conectivos"
+    },
+    {
+      "find": "no final do dia",
+      "replace": "no fim",
+      "family": "conectivos"
+    }
+  ],
+  "phrases": [
+    {
+      "find": "no cenário atual",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "no mundo atual",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "nos dias de hoje",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "no mundo acelerado de hoje",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "no mundo corporativo atual",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "em um cenário cada vez mais competitivo",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "em um mundo cada vez mais",
+      "replace": null,
+      "family": "aberturas"
+    },
+    {
+      "find": "você já parou para pensar",
+      "replace": null,
+      "family": "aberturas"
+    },
+    {
+      "find": "vale ressaltar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "vale destacar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "vale lembrar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "cabe ressaltar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "é importante ressaltar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "é importante destacar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "é importante lembrar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "por último, mas não menos importante",
+      "replace": "por fim",
+      "family": "conectivos"
+    },
+    {
+      "find": "por fim, mas não menos importante",
+      "replace": "por fim",
+      "family": "conectivos"
+    },
+    {
+      "find": "fica a reflexão",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "pensa nisso",
+      "replace": null,
+      "family": "fechamentos"
+    },
+    {
+      "find": "vamos juntos",
+      "replace": null,
+      "family": "fechamentos"
+    },
+    {
+      "find": "sair da zona de conforto",
+      "replace": null,
+      "family": "cliches"
+    },
+    {
+      "find": "fora da caixa",
+      "replace": null,
+      "family": "cliches"
+    },
+    {
+      "find": "o céu é o limite",
+      "replace": null,
+      "family": "cliches"
+    },
+    {
+      "find": "fazer a diferença",
+      "replace": null,
+      "family": "cliches"
+    },
+    {
+      "find": "deixa isso fazer sentido",
+      "replace": null,
+      "family": "cliches"
+    },
+    {
+      "find": "deixe isso assentar",
+      "replace": null,
+      "family": "cliches"
+    }
+  ],
+  "structures": [
+    {
+      "id": "nao-so",
+      "regex": "(?i)\\bnão (?:é|foi|era) (?:só|apenas|somente) [^.!?\\n]{2,60}[,.;] (?:é|foi|era)\\b",
+      "name": "\"Não é só X, é Y\"",
+      "fix": "Diga só o que você quer dizer. Corte a metade da preparação."
+    },
+    {
+      "id": "nao-apenas",
+      "regex": "(?i)\\bnão (?:só|apenas|somente)\\b[^.!?\\n]{2,80}\\bmas (?:também|sim)\\b",
+      "name": "\"Não apenas X, mas também Y\"",
+      "fix": "Quebre em duas frases, ou tire a metade mais fraca."
+    },
+    {
+      "id": "nao-e-sobre",
+      "regex": "(?i)\\bnão (?:é sobre|se trata (?:apenas )?de) [^.!?\\n]{2,60}[.!,;] (?:é sobre|se trata de|mas (?:sim )?de|mas sobre)\\b",
+      "name": "\"Não é sobre X. É sobre Y.\"",
+      "fix": "Comece pelo Y. A inversão é o sinal."
+    },
+    {
+      "id": "o-resultado",
+      "regex": "(?i)^\\s*(?:o resultado|a melhor parte|o detalhe|o problema|a verdade|o segredo|a lição|o motivo|sabe o que aconteceu)\\?\\s*$",
+      "name": "Pergunta retórica de uma linha (\"O resultado?\")",
+      "fix": "Diga o resultado direto. A pausa encenada entrega."
+    },
+    {
+      "id": "aprendi",
+      "regex": "(?i)\\b(?:aqui está|eis|veja) o que (?:eu )?aprendi\\b|\\b\\d+ lições que (?:eu )?aprendi\\b",
+      "name": "\"Aqui está o que aprendi\"",
+      "fix": "Pule o anúncio e vá para a primeira lição."
+    },
+    {
+      "id": "triade",
+      "regex": "(?i)\\b\\w+, \\w+ e \\w+\\.",
+      "name": "Tríade (lista de três)",
+      "fix": "Fique com o item mais forte, ou junte dois. Três é o padrão de máquina."
+    },
+    {
+      "id": "em-resumo",
+      "regex": "(?i)^\\s*(?:em resumo|resumindo|em suma|concluindo|em conclusão|em síntese)\\b",
+      "name": "Fechamento de redação (\"Em resumo\")",
+      "fix": "Corte. O post termina quando você parar de escrever."
+    },
+    {
+      "id": "como-ia",
+      "regex": "(?i)\\bcomo (?:uma )?(?:ia|inteligência artificial|modelo de linguagem)\\b",
+      "name": "Vazamento de IA",
+      "fix": "Apague."
+    },
+    {
+      "id": "feliz-compartilhar",
+      "regex": "(?i)\\b(?:feliz|honrad[oa]|grat[oa]|orgulhos[oa]|animad[oa]) (?:em|de|por) (?:compartilhar|anunciar|contar)\\b",
+      "name": "Anúncio-clichê (\"Feliz em compartilhar\")",
+      "fix": "Comece pelo fato: o que mudou, onde, com qual número."
+    },
+    {
+      "id": "isca-engajamento",
+      "regex": "(?i)(?:concorda\\?|concordam\\?|faz sentido\\?|o que (?:vocês acham|você acha)\\?|e você\\?|quem mais\\b[^\\n]*\\?|comenta aqui\\b[^\\n]*|deixe? (?:seu|sua|nos) coment[aá]rios?\\b[^\\n]*)\\s*$",
+      "name": "Isca de engajamento (\"Concorda?\", \"E você?\")",
+      "fix": "Feche com uma pergunta que só este post poderia fazer, ou sem pergunta."
+    }
+  ]
+}
