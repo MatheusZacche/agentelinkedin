@@ -19,5 +19,5 @@ Ideia guardada: post próprio do Zico com **vídeo** (10-15 s, demo com dados fi
   - Descartados em 14/12: Bruno e Edmilson (IA genérica) e Gilles (público de PCP/estoque, não de transporte).
   - Fluxo combinado: eu mando link + comentário sugerido, ele libera, eu comento pelo navegador. Só comentar os que ele liberar. Se passar muitos dias, conferir se o post ainda vale (comentário em post velho rende pouco) e buscar novos.
   - Evitar posts de vaga (parece busca de emprego).
-- Próxima rodada: 2-3 comentários na terça 15/12 ou na manhã de quarta 16/12, colado no post 1. Só posts de transporte/frete/inbound/comex. Antes disso, acompanhar respostas da Simone e do Clemente.
+- Próximas rodadas (combinado em 14/12): **ter 15/12: 3 comentários.** **Qua 16/12: 2-3 entre 8h30 e 9h (antes do post 1); 9h-10h só responder comentários do post 1; à tarde mais 1-2 se achar post bom.** Só posts de transporte/frete/inbound/comex; se não achar post bom, fazer menos. Antes, acompanhar respostas da Simone e do Clemente.
 - Depois: seção Destaque do perfil; post do Zico com vídeo.
