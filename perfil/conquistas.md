@@ -40,4 +40,4 @@ pode ser dito publicamente. Formato sugerido:
 - **Horas economizadas: PODE publicar** (~2 h/dia útil ou ~42 h/mês; ~30 min de espera por canhoto pedido à transportadora; Apex 7 h para 20 min).
 - **Quantidade de NFs, valores, volumes, pallets: NÃO publicar** (inclui o "mais de mil notas fiscais" que hoje está no Sobre; sai na reescrita).
 - **Zico: não publicar ainda.** Vai ter post próprio quando estiver redondo.
-- **Teste de leitura do canhoto: 7 de 7 (13/11/2026).** Ele quis escrever "50". Não usar número que não aconteceu; só entra um número maior se for real (ex.: canhotos lidos em produção).
+- **Teste de leitura do canhoto:** 7 de 7 no teste de 13/11/2026 (README) e depois um teste com **50 canhotos reais** enviados por ele (confirmado por ele em 14/12/2026). Pode citar. Resultado: 47 de 50 certos; os 3 erros foram ressalvas escritas de um jeito que a IA não entendeu.
