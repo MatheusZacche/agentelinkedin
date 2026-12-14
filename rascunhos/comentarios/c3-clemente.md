@@ -1,0 +1,1 @@
+Do lado de quem contrata frete no inbound, a dúvida é a mesma. Que sinal dá pra pedir da transportadora pra saber se o PGR roda na prática, e não só no papel? Apólice e rastreador qualquer uma mostra.

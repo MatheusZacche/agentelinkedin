@@ -1,0 +1,1 @@
+Concordo. O que mais se perde é o conhecimento da operação. No meu caso, a IA entrou pra responder o "cadê a nota?" que tomava umas 2 horas do meu dia, e só funcionou porque quem conhecia a operação escreveu as regras dela. Tirar a pessoa da tarefa repetitiva é diferente de tirar a pessoa da operação.
