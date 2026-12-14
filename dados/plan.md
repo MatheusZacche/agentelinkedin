@@ -8,3 +8,5 @@
 | 3. Jornada Inbound + Zico (~2 h/dia) | qui 8/1 ou ter 13/1 | `rascunhos/post-03-central-de-rastreio.md`, `rascunhos/midia/post-03-tms.png` | rascunho v2 (83,7/100 PASS), aguardando ok |
 
 Depois dos 3: montar a seção Destaque (post 2 ou 3 + carrossel de hierarquia visual + contato).
+
+Ideia guardada: post próprio do Zico com **vídeo** (10-15 s, demo com dados fictícios: alguém pergunta "cadê a NF?" e o Zico responde). Base: `rascunhos/midia/mock-tms/`.
