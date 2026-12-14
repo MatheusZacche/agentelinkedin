@@ -40,7 +40,7 @@ PRONOUNS = re.compile(r"\b(i|me|my|mine|we|us|our|you|your)\b", re.IGNORECASE)
 NUMBERS = re.compile(r"\b\d[\d,.]*%?\b|\$\d|R\$\s?\d")
 PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}\b", re.MULTILINE)
 # Portugues: marcas de fala (o equivalente das contracoes do ingles) e pessoa.
-INFORMAL_PT = re.compile(r"\b(?:pra|pro|pras|pros|tá|tô|tava|tamo|né|a gente|num|numa|dum|duma|cê|pq|bora|tipo)\b", re.IGNORECASE)
+INFORMAL_PT = re.compile(r"\b(?:pra|pro|pras|pros|tá|tô|tava|tamo|né|a gente|num|numa|dum|duma|cê|pq|bora)\b", re.IGNORECASE)
 PRONOUNS_PT = re.compile(r"\b(?:eu|me|meu|minha|meus|minhas|comigo|nós|nosso|nossa|nossos|nossas|a gente|você|vocês|te|contigo)\b", re.IGNORECASE)
 
 
@@ -93,7 +93,8 @@ def check_slop(text, lex):
         return 50.0, "empty"
     hits, found = 0, []
     for entry in lex["words"] + lex["phrases"]:
-        pattern = re.compile(r"\b" + re.escape(entry["find"]).replace(r"\ ", r"\s+") + r"\b",
+        pattern = re.compile(r"\b" + re.escape(entry["find"]).replace(r"\ ", r"\s+")
+                             + (r"\b" if entry["find"][-1].isalnum() else ""),
                              re.IGNORECASE)
         n = len(pattern.findall(text))
         if n:

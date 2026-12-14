@@ -130,7 +130,7 @@ def pass_lexical(text, lex, lang="en"):
                      key=lambda e: len(e["find"]), reverse=True)
     for entry in entries:
         find = entry["find"]
-        pattern = re.compile(r"\b" + re.escape(find).replace(r"\ ", r"\s+") + r"\b",
+        pattern = re.compile(r"\b" + re.escape(find).replace(r"\ ", r"\s+") + (r"\b" if find[-1].isalnum() else ""),
                              re.IGNORECASE)
         found = pattern.findall(text)
         if not found:
@@ -140,7 +140,14 @@ def pass_lexical(text, lex, lang="en"):
             continue
         hits.append({"find": find, "replace": entry["replace"] or "(deleted)",
                      "count": len(found), "family": entry["family"]})
-        text = pattern.sub(lambda m: _match_case(m.group(0), entry["replace"]), text)
+        # \x01 marks a deletion, so only a sentence that lost its start gets re-capitalised.
+        text = pattern.sub(lambda m: _match_case(m.group(0), entry["replace"]) or "\x01", text)
+    if lang == "pt":
+        # Uma frase que perdeu o comeco ("Vale ressaltar que o prazo...")
+        # volta a comecar com maiuscula. So onde houve delecao (\x01).
+        text = re.sub(r"(?m)(^[ \t]*|[.!?][ \t]+)\x01[ \t,]*([a-zà-ÿ])",
+                      lambda m: m.group(1) + m.group(2).upper(), text)
+    text = text.replace("\x01", "")
     # Clean up after deletions.
     text = re.sub(r"[ \t]{2,}", " ", text)
     text = re.sub(r"(?m)^[ \t]*([,.;:])\s*", "", text)
@@ -154,12 +161,7 @@ def pass_lexical(text, lex, lang="en"):
     if lang == "pt":
         text = re.sub(r",\s*(também|então|ainda|no fim|assim)\s*,\s*",
                       lambda m: ". " + m.group(1)[0].upper() + m.group(1)[1:] + ", ", text)
-        if hits:
-            text = re.sub(r"(?m)^[ \t]+(?=\S)", "", text)
-            # Uma frase que perdeu o comeco ("Vale ressaltar que o prazo...")
-            # volta a comecar com maiuscula.
-            text = re.sub(r"(?m)(^|[.!?]\s+)([a-zà-ÿ])",
-                          lambda m: m.group(1) + m.group(2).upper(), text)
+        text = re.sub(r"(?m)^[ \t]+(?=\S)", "", text)
     return text, hits, flagged
 
 
