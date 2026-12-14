@@ -1,16 +1,22 @@
 "Cadê a nota daquele fornecedor?"
 
-Eu respondia essa pergunta, com variações, umas 2 horas por dia.
+Eu respondia essa pergunta umas 2 horas por dia.
 
-Onde está a carga, se já foi coletada, quando chega no CD. Cada resposta levava poucos minutos. Somadas, davam 2 horas de todo dia útil, mais de 40 horas por mês.
+Onde está a carga, se já foi coletada, quando chega no CD. Cada resposta levava poucos minutos, mas somadas davam mais de 40 horas por mês.
 
-Eu tinha virado a central de rastreio do time. Toda dúvida de transporte passava por mim, e quando eu estava em reunião, a resposta esperava.
+Eu tinha virado a central de rastreio do time. A informação existia. Só estava espalhada, e quem sabia juntar era eu.
 
-A informação existia. Só estava espalhada, e quem sabia juntar era eu.
+Daí nasceu a Jornada Inbound, o TMS que montei pro nosso inbound. A nota entra sozinha pelo e-mail e cada etapa ganha um status: solicitada, aguardando coleta, em trânsito, no CD, entregue.
 
-Então colocamos tudo num portal. A nota entra sozinha pelo e-mail e cada etapa tem um status: solicitada, aguardando coleta, em trânsito, no CD, entregue. Quem quer saber de uma nota busca pelo número, pelo fornecedor ou pelo produto e vê na hora.
+Pras perguntas, colocamos o Zico, um assistente de IA dentro do portal. Ele responde com o dado da base, na hora. Não inventa. Quando não tem a informação, diz que não sabe e abre um chamado pra mim.
 
-Hoje essas 2 horas voltaram pro meu dia. Uso pra olhar o que ninguém perguntou ainda: nota parada há mais de 3 dias úteis na mesma etapa.
+Toda manhã ele também escreve um resumo do que precisa de atenção no dia, como nota parada há mais de 3 dias úteis na mesma etapa, chegada prevista pros CDs e coleta que ainda está sem data.
+
+Por trás, é Python, Apps Script e Supabase.
+
+Hoje essas 2 horas voltaram pro meu dia.
+
+(O print é da tela inicial, com dados fictícios.)
 
 Pra quem é a central de rastreio do próprio time: quantas vezes por dia te perguntam "cadê"?
 
