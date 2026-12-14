@@ -50,7 +50,9 @@ python .claude/skills/li-human/detect.py rascunhos/post.md rascunhos/post.limpo.
 
 ## Regras
 
-- **Nunca publicar nada.** Gerar texto pronto para colar; ele posta.
+- **Nunca publicar nada sozinho.** Gerar texto pronto para colar; ele posta.
+  Se o Post for Me for configurado, publicar só depois de um "posta" explícito
+  dele para aquele texto específico.
 - **Nunca inventar** número, cliente ou resultado. Faltou dado: `{{seu número}}`
   e avisar. Números reais ficam em `perfil/conquistas.md`.
 - Dados internos da empresa (custos, volumes, nomes de transportadoras e
@@ -61,3 +63,47 @@ python .claude/skills/li-human/detect.py rascunhos/post.md rascunhos/post.limpo.
   No lugar, use vírgula, ponto, dois-pontos ou parênteses. Não é para escrever
   e deixar o humanizador limpar depois: é para não escrever. Hífen comum (-)
   em palavras compostas e intervalos ("5-10 dias") está liberado.
+
+## Navegador (Claude in Chrome)
+
+Sessões aqui devem ser abertas com `claude --chrome` (a extensão só conecta
+numa sessão nova). Uso:
+
+- **Eu leio, ele clica.** Posso abrir abas e ler perfil, posts, comentários,
+  caixa de entrada e métricas. **Não** digito nem envio nada no LinkedIn:
+  publicar, comentar, responder, mandar DM, aceitar convite, curtir. Os termos
+  do LinkedIn proíbem atividade automatizada e isso restringe contas.
+- Ritmo humano: não varrer dezenas de perfis de terceiros de uma vez.
+- Seguir a skill `anthropic-skills:chrome-browser` (aba nova, fechar no fim).
+- Perfil dele: `https://www.linkedin.com/in/me` redireciona para o próprio.
+
+## Estado atual e próximos passos
+
+O histórico da conversa que montou este ambiente está em
+`dados/historico.md`. Leia quando precisar de detalhe.
+
+Próximos passos, nesta ordem:
+
+1. **Testar o navegador:** abrir `linkedin.com/in/me` e ler o perfil inteiro.
+   Salvar o conteúdo em `perfil/atual.md`. Se a extensão não conectar, pedir o
+   PDF ("Mais" → "Salvar em PDF") ou colar o texto.
+2. **Perguntas pendentes para o perfil** (fazer as que o perfil não responder):
+   - O que ele faz de fato no transporte hoje (gestão de transportadoras,
+     cotação de frete, SLA/prazo, ocorrências, custo de frete...).
+   - Números que pode mostrar publicamente, mesmo aproximados.
+   - Objetivo: crescer dentro da empresa, ser achado por recrutadores de
+     logística, ou os dois (muda título e palavras-chave).
+3. **Rodar `/li-profile`**: nota de 0 a 100 e reescrita em ordem de prioridade
+   em `perfil/novo.md`, focada em logística/transporte. Sem MBA.
+4. **Preencher `dados/voice.md`** a partir dos posts/textos dele (pelo
+   navegador ou colados) e `perfil/conquistas.md` com os números.
+5. Pendências opcionais:
+   - Ele pediu (ou vai pedir) a **exportação oficial de dados** do LinkedIn
+     (Configurações → Privacidade de dados → Obter uma cópia). Quando chegar,
+     o zip vai em `perfil/` e serve para `/li-audit`.
+   - **Post for Me** (postforme.dev): API paga que publica pela integração
+     oficial. Ainda não configurado; ele não confirmou. Se quiser: ele cria a
+     conta e a chave, guarda como variável de ambiente (nunca colar no chat), e
+     eu configuro o MCP em `.mcp.json` desta pasta. Pelo que se apurou, publica,
+     agenda e traz métricas, mas **não lê nem responde comentários** no
+     LinkedIn (não confirmado na doc oficial).
