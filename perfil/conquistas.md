@@ -22,3 +22,15 @@ pode ser dito publicamente. Formato sugerido:
 - **O quê:** 5 automações pessoais com Python + N8N.
   - **Quanto:** pelo menos 6 h por semana economizadas.
   - **Posso citar publicamente?** sim (post publicado).
+
+## Do trabalho atual (Desktop/Projetos), lido em 14/12/2026: CONFIRMAR antes de publicar
+
+- **Jornada Inbound V3 (TMS de inbound) + Zico (assistente de IA):** em produção; Zico no chat desde 18/11/2026, no portal desde 07/12/2026.
+  - **Quanto:** ~2 h por dia útil (~42 h/mês) de dúvidas e rastreio que passavam pelo analista.
+  - **Posso citar publicamente?** a confirmar.
+- **Check-in do motorista nos CDs (IA lê canhoto):** em produção desde 18/11/2026.
+  - **Quanto:** busca de canhoto em papel de 30 min/dia ou mais para zero; tempo de permanência no CD passou a ser medido. Exemplo real: 24 NFs, 24 canhotos lidos pela IA.
+  - **Posso citar publicamente?** a confirmar.
+- **Robô de NF cancelada, alerta de NF parada (+3 dias úteis), newsletter diária/semanal do inbound às 18h.**
+  - **Posso citar publicamente?** a confirmar (sem número).
+- Nomes de transportadoras e sistemas de terceiros: NÃO usar sem OK.

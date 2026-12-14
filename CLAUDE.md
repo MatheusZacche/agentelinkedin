@@ -14,6 +14,14 @@ planejamento. Tudo em **português (PT-BR)**, salvo pedido em contrário.
   (Assistente de Gente, depois Analista de Dados), Mobilli (Analista de Dados),
   Gogroup. Engenharia de Produção (FAESA, 2025). Forte em Python, SQL, Power
   BI, N8N, Apps Script, Supabase. Projeto-vitrine: Jornada Inbound.
+- O que faz de fato: cuida do **transporte inbound** (fornecedor até os CDs):
+  agenda coleta, acompanha transportadoras, ocorrências, prazo/lead time por
+  rota. Construiu o TMS do time (Jornada Inbound V3, com o assistente de IA
+  Zico), o check-in do motorista no CD com IA lendo canhoto e a newsletter
+  diária do inbound. Detalhes técnicos e decisões em
+  `C:\Users\Notebook\Desktop\Projetos` (portal, painel-inbound-gobeaute,
+  checkin-inbound-gobeaute, newsletter-inbound). Números em
+  `perfil/conquistas.md`.
 - Objetivo: **reposicionar o perfil para logística**: transporte, supply chain,
   e no médio prazo comércio exterior. O perfil deve contar essa história.
 - **MBA em Comércio Exterior começa em fevereiro de 2027.**
