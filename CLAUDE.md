@@ -90,10 +90,11 @@ python .claude/skills/li-human/detect.py rascunhos/post.md rascunhos/post.limpo.
 Sessões aqui devem ser abertas com `claude --chrome` (a extensão só conecta
 numa sessão nova). Uso:
 
-- **Eu leio, ele clica.** Posso abrir abas e ler perfil, posts, comentários,
-  caixa de entrada e métricas. **Não** digito nem envio nada no LinkedIn:
-  publicar, comentar, responder, mandar DM, aceitar convite, curtir. Os termos
-  do LinkedIn proíbem atividade automatizada e isso restringe contas.
+- **Leitura livre; edição só com autorização dele para cada alteração.** Em
+  14/12/2026 ele liberou que eu edite o perfil pelo navegador (cargo,
+  competências etc.) quando ele pedir aquela alteração específica. Avisado do
+  risco (LinkedIn detecta automação); ir devagar. Continua proibido sem
+  pedido explícito: publicar, comentar, mandar DM, aceitar convite, curtir.
 - Ritmo humano: não varrer dezenas de perfis de terceiros de uma vez.
 - Seguir a skill `anthropic-skills:chrome-browser` (aba nova, fechar no fim).
 - Perfil dele: `https://www.linkedin.com/in/me` redireciona para o próprio.
