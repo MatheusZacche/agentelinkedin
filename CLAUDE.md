@@ -14,7 +14,8 @@ planejamento. Tudo em **português (PT-BR)**, salvo pedido em contrário.
   (Assistente de Gente, depois Analista de Dados), Mobilli (Analista de Dados),
   Gogroup. Engenharia de Produção (FAESA, 2025). Forte em Python, SQL, Power
   BI, N8N, Apps Script, Supabase. Projeto-vitrine: Jornada Inbound.
-- O que faz de fato: cuida do **transporte inbound** (fornecedor até os CDs):
+- Escopo: cuida do **transporte da Gobeaute como um todo** (frente de beleza
+  do Gogroup, 9 empresas), com foco forte no inbound (fornecedor até os CDs):
   agenda coleta, acompanha transportadoras, ocorrências, prazo/lead time por
   rota. Construiu o TMS do time (Jornada Inbound V3, com o assistente de IA
   Zico), o check-in do motorista no CD com IA lendo canhoto e a newsletter
@@ -73,7 +74,11 @@ python .claude/skills/li-human/detect.py rascunhos/post.md rascunhos/post.limpo.
   e avisar. Números reais ficam em `perfil/conquistas.md`.
 - Dados internos da empresa (custos, volumes, nomes de transportadoras e
   parceiros, valores de contrato) só entram se ele confirmar que pode tornar
-  público.
+  público. **Decidido:** nada de quantidade de NFs, valores ou volumes.
+  Horas economizadas pode. O **Zico** (assistente de IA) não aparece em
+  público até ele liberar.
+- **Nenhuma alteração no LinkedIn sem ele deixar**, nem por navegador nem por
+  API. Ele mesmo cola e salva cada seção.
 - **Proibido travessão e meia-risca** (U+2014 e U+2013) em qualquer texto
   escrito aqui: posts, perfil, comentários, DMs, arquivos e respostas no chat.
   No lugar, use vírgula, ponto, dois-pontos ou parênteses. Não é para escrever

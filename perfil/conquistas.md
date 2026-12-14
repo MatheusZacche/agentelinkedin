@@ -34,3 +34,9 @@ pode ser dito publicamente. Formato sugerido:
 - **Robô de NF cancelada, alerta de NF parada (+3 dias úteis), newsletter diária/semanal do inbound às 18h.**
   - **Posso citar publicamente?** a confirmar (sem número).
 - Nomes de transportadoras e sistemas de terceiros: NÃO usar sem OK.
+
+## Decisão dele (14/12/2026)
+
+- **Horas economizadas: PODE publicar** (~2 h/dia útil ou ~42 h/mês; 30 min/dia de canhoto; Apex 7 h para 20 min).
+- **Quantidade de NFs, valores, volumes, pallets: NÃO publicar** (inclui o "mais de mil notas fiscais" que hoje está no Sobre; sai na reescrita).
+- **Zico: não publicar ainda.** Vai ter post próprio quando estiver redondo.
