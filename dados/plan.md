@@ -14,9 +14,10 @@ Ideia guardada: post próprio do Zico com **vídeo** (10-15 s, demo com dados fi
 ## Pendente (parado em 14/12/2026, antes de ele reiniciar o PC)
 
 - **Rodada 1 de comentários aguardando ok dele.** Rascunhos em `rascunhos/comentarios/`:
-  1. Clemente Augusto Guedes (PGR de gaveta): https://www.linkedin.com/feed/update/urn:li:activity:7538045519596740608/ , `c3-clemente.md`.
+  1. Clemente Augusto Guedes (PGR de gaveta): https://www.linkedin.com/feed/update/urn:li:activity:7538045519596740608/ , `c3-clemente.md`. **Comentado por ele em 14/12 (versão final).**
   2. Simone Gonçalves Cardoso, Head de Supply Chain (protocolo logístico com transportadoras): https://www.linkedin.com/feed/update/urn:li:activity:7535826410972540928/ , `c4-simone.md`. **Comentado por ele em 14/12.**
   - Descartados em 14/12: Bruno e Edmilson (IA genérica) e Gilles (público de PCP/estoque, não de transporte).
   - Fluxo combinado: eu mando link + comentário sugerido, ele libera, eu comento pelo navegador. Só comentar os que ele liberar. Se passar muitos dias, conferir se o post ainda vale (comentário em post velho rende pouco) e buscar novos.
   - Evitar posts de vaga (parece busca de emprego).
+- Próxima rodada: 2-3 comentários na terça 15/12 ou na manhã de quarta 16/12, colado no post 1. Só posts de transporte/frete/inbound/comex. Antes disso, acompanhar respostas da Simone e do Clemente.
 - Depois: seção Destaque do perfil; post do Zico com vídeo.

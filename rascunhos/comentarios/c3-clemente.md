@@ -1,1 +1,1 @@
-Do lado de quem contrata frete no inbound, a dúvida é a mesma. Que sinal dá pra pedir da transportadora pra saber se o PGR roda na prática, e não só no papel? Apólice e rastreador qualquer uma mostra.
+Do lado do embarcador, a régua costuma ser essa: tem seguro, tem PGR, pode carregar. A apólice prova que o plano existe, não que ele roda na viagem. E a diferença só aparece no sinistro, quando já é tarde pra cobrar.
