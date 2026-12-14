@@ -17,7 +17,7 @@ voice.md a partir desses".
 
 - **3 textos meus que soam como eu:** posts "Git não é só pra desenvolvedor" (5,8 mil impressões), "Hierarquia visual em dashboard" (carrossel, 4,7 mil) e "Cumbuca / A Meta" (texto completo em `perfil/atual.md`).
 - **Palavras que eu uso:** "pra", "a gente", "na prática", "simples assim", "bora", "conta aqui", "salva esse post"
-- **Palavras que eu nunca usaria:**
+- **Palavras que eu nunca usaria:** fórmula de guru/broetry: frase solta de efeito ("Não é."), virada final de efeito ("Só mudei de lado da mesa"), gancho provocativo genérico ("Todo X quer Y. Eu fiz Z."). Ele prefere contar o fato, explicar e perguntar (aprovado em 14/12/2026 no post 1 v2).
 - **Pontuação que eu nunca uso:** travessão e meia-risca (uso vírgula, ponto ou dois-pontos)
 - **Tamanho de frase:** curta e direta, uma ideia por linha; abre com frase seca ("AI agent não é mágica.", "Só consome tempo.")
 - **Palavrão:** não (nos posts)
