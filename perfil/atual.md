@@ -1,5 +1,7 @@
 # Perfil atual no LinkedIn
 
+> **Atualização 14/12/2026 (conferido pelo navegador):** ele colou título, Sobre e descrição do cargo da v3/v4 de `perfil/novo.md`. Cargo agora "Analista de Transportes PL" (descrição começa direto nos bullets, sem a linha de escopo). Banner: abstrato azul-claro de modelo, sem texto. Foto: boa (terno, rosto centralizado). Selo de verificação ativo. O resto abaixo é o estado ANTES da repaginada.
+
 Lido pelo navegador em 14/12/2026. URL pública: linkedin.com/in/matheuszacche
 
 ## Topo
