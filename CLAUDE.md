@@ -83,7 +83,9 @@ python .claude/skills/li-human/detect.py rascunhos/post.md rascunhos/post.limpo.
   público. **Decidido:** nada de quantidade de NFs, valores ou volumes.
   Horas economizadas pode. O **Zico** (assistente de IA) foi liberado para
   público em 14/12/2026 (estreia no post 3). Prints do TMS só com dados
-  fictícios (`rascunhos/midia/mock-tms/`), nunca a tela real.
+  fictícios (`rascunhos/midia/mock-tms/gerar_print.py` abre o painel real
+  e injeta dados fictícios), nunca a tela real. Foto do Zico e o login dele
+  no canto podem aparecer (liberado por ele).
 - **Nenhuma alteração no LinkedIn sem ele deixar**, nem por navegador nem por
   API. Ele mesmo cola e salva cada seção.
 - **Proibido travessão e meia-risca** (U+2014 e U+2013) em qualquer texto

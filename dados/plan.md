@@ -9,4 +9,4 @@
 
 Depois dos 3: montar a seção Destaque (post 2 ou 3 + carrossel de hierarquia visual + contato).
 
-Ideia guardada: post próprio do Zico com **vídeo** (10-15 s, demo com dados fictícios: alguém pergunta "cadê a NF?" e o Zico responde). Base: `rascunhos/midia/mock-tms/`.
+Ideia guardada: post próprio do Zico com **vídeo** (10-15 s, demo com dados fictícios: alguém pergunta "cadê a NF?" e o Zico responde). Base: `rascunhos/midia/mock-tms/gerar_print.py` (painel real com dados fictícios).
