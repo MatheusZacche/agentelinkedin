@@ -29,7 +29,7 @@ pode ser dito publicamente. Formato sugerido:
   - **Quanto:** ~2 h por dia útil (~42 h/mês) de dúvidas e rastreio que passavam pelo analista.
   - **Posso citar publicamente?** a confirmar.
 - **Check-in do motorista nos CDs (IA lê canhoto):** em produção desde 18/11/2026.
-  - **Quanto:** busca de canhoto em papel de 30 min/dia ou mais para zero; tempo de permanência no CD passou a ser medido. Exemplo real: 24 NFs, 24 canhotos lidos pela IA.
+  - **Quanto:** canhoto: antes ele pedia à transportadora e esperava em média 30 min por canhoto (corrigido por ele em 14/12/2026; NÃO é 30 min/dia); hoje a foto fica no painel na hora; tempo de permanência no CD passou a ser medido. Exemplo real: 24 NFs, 24 canhotos lidos pela IA.
   - **Posso citar publicamente?** a confirmar.
 - **Robô de NF cancelada, alerta de NF parada (+3 dias úteis), newsletter diária/semanal do inbound às 18h.**
   - **Posso citar publicamente?** a confirmar (sem número).
@@ -37,6 +37,7 @@ pode ser dito publicamente. Formato sugerido:
 
 ## Decisão dele (14/12/2026)
 
-- **Horas economizadas: PODE publicar** (~2 h/dia útil ou ~42 h/mês; 30 min/dia de canhoto; Apex 7 h para 20 min).
+- **Horas economizadas: PODE publicar** (~2 h/dia útil ou ~42 h/mês; ~30 min de espera por canhoto pedido à transportadora; Apex 7 h para 20 min).
 - **Quantidade de NFs, valores, volumes, pallets: NÃO publicar** (inclui o "mais de mil notas fiscais" que hoje está no Sobre; sai na reescrita).
 - **Zico: não publicar ainda.** Vai ter post próprio quando estiver redondo.
+- **Teste de leitura do canhoto: 7 de 7 (13/11/2026).** Ele quis escrever "50". Não usar número que não aconteceu; só entra um número maior se for real (ex.: canhotos lidos em produção).
