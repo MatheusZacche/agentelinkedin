@@ -26,6 +26,9 @@ planejamento. Tudo em **português (PT-BR)**, salvo pedido em contrário.
 - **Foco atual (14/12/2026): crescer dentro do Gogroup.** Está há 7 meses e
   não pretende sair agora. Perfil e posts não podem soar como busca de emprego.
   **Nunca sugerir "Open to Work"** (nem moldura, nem modo só recrutadores).
+- **Público dos posts: mercado, fora da empresa** (gente de transporte,
+  logística e supply chain). Não é vitrine interna. Construir autoridade no
+  tema sem parecer busca de emprego e sem expor dado ou problema interno.
 - Objetivo: **reposicionar o perfil para logística**: transporte, supply chain,
   e no médio prazo comércio exterior. O perfil deve contar essa história.
 - **MBA em Comércio Exterior começa em fevereiro de 2027.**

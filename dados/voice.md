@@ -9,8 +9,8 @@ voice.md a partir desses".
 ## Quem eu sou
 
 - **Nome:** Matheus
-- **O que eu faço, em uma frase:**
-- **Para quem eu escrevo:** (ex.: "gente de logística e supply chain de e-commerce", não "profissionais")
+- **O que eu faço, em uma frase:** Analista de Transportes que tira a logística do controle manual com dados e automação
+- **Para quem eu escrevo:** gente de transporte, logística e supply chain (principalmente e-commerce e indústria), fora da empresa
 - **Onde quero chegar:** logística / transporte / supply chain; comércio exterior no médio prazo
 
 ## Como eu escrevo
