@@ -256,6 +256,7 @@ def main():
     args = ap.parse_args()
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
+    sys.stdin.reconfigure(encoding="utf-8")
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
     lang, lex = langmod.resolve(args.lang, raw, args.lexicon)

@@ -111,14 +111,14 @@ def check_slop(text, lex):
 def check_fingerprint(text):
     """Characters a phone keyboard does not produce."""
     invisible = sum(1 for c in text if unicodedata.category(c) == "Cf")
-    em = text.count("—")
+    em = text.count("\u2014") + len(re.findall(r"\s\u2013\s", text))  # en dash used as a dash counts too
     curly = sum(text.count(c) for c in "‘’“”")
     ellip = text.count("…")
     nbsp = sum(text.count(c) for c in "   ")
     total = invisible * 4 + em * 2 + curly + ellip + nbsp
     per1k = total * 1000 / max(len(text), 1)
     score = scale(per1k, human=0.0, machine=12.0)
-    detail = (f"{invisible} invisible, {em} em dash, {curly} curly quote, "
+    detail = (f"{invisible} invisible, {em} em/en dash, {curly} curly quote, "
               f"{ellip} ellipsis, {nbsp} hard space")
     return score, detail
 
@@ -210,6 +210,7 @@ def main():
     ap.add_argument("--lang", choices=["auto", "pt", "en"], default="auto")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdin.reconfigure(encoding="utf-8")
 
     read = lambda p: sys.stdin.read() if p == "-" else open(p, encoding="utf-8").read()
 

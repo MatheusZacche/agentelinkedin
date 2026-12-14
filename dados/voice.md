@@ -18,6 +18,7 @@ voice.md a partir desses".
 - **3 textos meus que soam como eu:**
 - **Palavras que eu uso:**
 - **Palavras que eu nunca usaria:**
+- **Pontuação que eu nunca uso:** travessão e meia-risca (uso vírgula, ponto ou dois-pontos)
 - **Tamanho de frase:** (curta e direta / misturada / longa)
 - **Palavrão:** (sim / leve / não)
 - **Emoji:** (nunca / um, às vezes / à vontade)

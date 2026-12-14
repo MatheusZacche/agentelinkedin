@@ -56,5 +56,8 @@ python .claude/skills/li-human/detect.py rascunhos/post.md rascunhos/post.limpo.
 - Dados internos da empresa (custos, volumes, nomes de transportadoras e
   parceiros, valores de contrato) só entram se ele confirmar que pode tornar
   público.
-- Travessão (—) é tratado como sinal de IA nos posts; o humanizador troca por
-  vírgula.
+- **Proibido travessão e meia-risca** (U+2014 e U+2013) em qualquer texto
+  escrito aqui: posts, perfil, comentários, DMs, arquivos e respostas no chat.
+  No lugar, use vírgula, ponto, dois-pontos ou parênteses. Não é para escrever
+  e deixar o humanizador limpar depois: é para não escrever. Hífen comum (-)
+  em palavras compostas e intervalos ("5-10 dias") está liberado.

@@ -46,7 +46,7 @@ remaining Unicode format character it does not have a name for.
 
 **2. Typography.** Em dash to comma, en dash to hyphen, curly quotes to
 straight, ellipsis to three dots, bullet character to hyphen. The em dash pass
-is the one that matters: it collapses ` — ` to `, ` and then cleans up the
+is the one that matters: it collapses a spaced em dash (U+2014) to `, ` and then cleans up the
 double punctuation that leaves behind.
 
 **3. The slop lexicon.** delve, leverage, robust, seamless, crucial, tapestry,
