@@ -6,6 +6,14 @@ planejamento. Tudo em **português (PT-BR)**, salvo pedido em contrário.
 ## Contexto profissional (fonte da verdade sobre o momento de carreira)
 
 - Trabalha hoje na área de **transporte / logística** do Gogroup (Gobeaute).
+  **Cargo oficial: Analista de Transportes Pleno** (desde jun. 2026). No
+  LinkedIn estava como "Analista de dados | Logística" só para manter a
+  vitrine de dados; em 14/12/2026 ele decidiu repaginar perfil (título, sobre,
+  cargo) para o cargo real.
+- Trajetória: estágio em dados (VIXPar, KPIs de supply chain), Apex Partners
+  (Assistente de Gente, depois Analista de Dados), Mobilli (Analista de Dados),
+  Gogroup. Engenharia de Produção (FAESA, 2025). Forte em Python, SQL, Power
+  BI, N8N, Apps Script, Supabase. Projeto-vitrine: Jornada Inbound.
 - Objetivo: **reposicionar o perfil para logística**: transporte, supply chain,
   e no médio prazo comércio exterior. O perfil deve contar essa história.
 - **MBA em Comércio Exterior começa em fevereiro de 2027.**
