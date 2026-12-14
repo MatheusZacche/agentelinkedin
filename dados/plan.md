@@ -14,9 +14,10 @@ Ideia guardada: post próprio do Zico com **vídeo** (10-15 s, demo com dados fi
 ## Pendente (parado em 14/12/2026, antes de ele reiniciar o PC)
 
 - **Rodada 1 de comentários aguardando ok dele.** Rascunhos em `rascunhos/comentarios/`:
-  1. Bruno Marques (IA não afirma valor sozinha): https://www.linkedin.com/feed/update/urn:li:activity:7536746554276085760/ , `c1-bruno.md` (o melhor, liga com o post 3).
-  2. Edmilson Riechelmann (IA e perda de conhecimento): https://www.linkedin.com/feed/update/urn:li:activity:7536406951878942720/ , `c2-edmilson.md`.
-  3. Clemente Augusto Guedes (PGR de gaveta): https://www.linkedin.com/feed/update/urn:li:activity:7538045519596740608/ , `c3-clemente.md`.
+  1. Clemente Augusto Guedes (PGR de gaveta): https://www.linkedin.com/feed/update/urn:li:activity:7538045519596740608/ , `c3-clemente.md`.
+  2. Simone Gonçalves Cardoso, Head de Supply Chain (protocolo logístico com transportadoras): https://www.linkedin.com/feed/update/urn:li:activity:7535826410972540928/ , `c4-simone.md`.
+  3. Gilles Silva, executivo de Supply Chain (lead time do cadastro x histórico de recebimento): https://www.linkedin.com/feed/update/urn:li:activity:7536380381151883264/ , `c5-gilles.md`.
+  - Bruno e Edmilson descartados em 14/12: tema genérico de IA, não agrega público de logística.
   - Fluxo combinado: eu mando link + comentário sugerido, ele libera, eu comento pelo navegador. Só comentar os que ele liberar. Se passar muitos dias, conferir se o post ainda vale (comentário em post velho rende pouco) e buscar novos.
   - Evitar posts de vaga (parece busca de emprego).
 - Depois: seção Destaque do perfil; post do Zico com vídeo.

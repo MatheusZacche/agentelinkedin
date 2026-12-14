@@ -1,0 +1,1 @@
+No inbound eu sinto isso do lado da coleta. Quando a regra de agendamento no CD não está escrita, cada transportadora chega num horário e a fila vira problema de todo mundo. O item que eu colocaria no topo é o de ocorrência: quem avisa, em quanto tempo e por qual canal. É onde mais se perde tempo quando nada foi combinado.

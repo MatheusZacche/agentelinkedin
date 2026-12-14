@@ -1,1 +1,0 @@
-Mesma regra aqui. No nosso TMS de inbound, o Zico (assistente de IA) só responde com o dado da base. Se a nota não tem status, ele diz que não sabe e abre um chamado pra mim, em vez de chutar uma data de chegada no CD. Previsão inventada pra fornecedor dá mais trabalho que pergunta sem resposta.
