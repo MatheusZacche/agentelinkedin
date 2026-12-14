@@ -16,7 +16,7 @@ Regras desta versão (decididas por ele em 14/12/2026):
 ## 1. Título (até 220 caracteres)
 
 **Opção A (recomendada):**
-Analista de Transportes Pleno | Transporte da Gobeaute, a frente de beleza do Gogroup | Automatizei o acompanhamento de cargas e liberei ~42 h/mês de trabalho manual | Python, SQL, Power BI
+Analista de Transportes Pleno | Transporte da Gobeaute, a frente de beleza do Gogroup | Automatizo o acompanhamento de cargas: ~42 h/mês de trabalho manual a menos | Python, SQL, Power BI
 
 **Opção B:**
 Transporte e logística com dados e automação | Gobeaute (Gogroup) | Do fornecedor ao CD: coleta, trânsito e recebimento | Engenheiro de Produção | Python, SQL, Power BI
