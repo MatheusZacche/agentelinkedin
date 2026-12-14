@@ -1,1 +1,0 @@
-O lead time do cadastro é a armadilha que mais vejo do lado do transporte também. O prazo que o fornecedor informa e o tempo que a carga leva de verdade até o CD quase nunca batem, e a diferença muda de rota pra rota. Medir pelo histórico de chegada é o que deixa esse número confiável pra quem planeja.
