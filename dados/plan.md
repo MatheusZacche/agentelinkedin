@@ -19,5 +19,9 @@ Ideia guardada: post próprio do Zico com **vídeo** (10-15 s, demo com dados fi
   - Descartados em 14/12: Bruno e Edmilson (IA genérica) e Gilles (público de PCP/estoque, não de transporte).
   - Fluxo combinado: eu mando link + comentário sugerido, ele libera, eu comento pelo navegador. Só comentar os que ele liberar. Se passar muitos dias, conferir se o post ainda vale (comentário em post velho rende pouco) e buscar novos.
   - Evitar posts de vaga (parece busca de emprego).
+- **Rodada 2 (15/12), aguardando ok dele:**
+  1. Clemente, post novo (responsabilidade jurídica do embarcador no PGR): https://www.linkedin.com/feed/update/urn:li:activity:7538544255728971777/ , `c6-clemente-2.md`.
+  2. Edson Ubiratã Pinto (roubo de carga: seguro devolve ~51% do caixa): https://www.linkedin.com/feed/update/urn:li:activity:7538566118664314880/ , `c7-edson.md`.
+  3. Bruno Rosa, comex/freight forwarding (frete mais barato não é operação mais barata): https://www.linkedin.com/feed/update/urn:li:activity:7536746620604903424/ , `c8-bruno-rosa.md`.
 - Próximas rodadas (combinado em 14/12): **ter 15/12: 3 comentários.** **Qua 16/12: 2-3 entre 8h30 e 9h (antes do post 1); 9h-10h só responder comentários do post 1; à tarde mais 1-2 se achar post bom.** Só posts de transporte/frete/inbound/comex; se não achar post bom, fazer menos. Antes, acompanhar respostas da Simone e do Clemente.
 - Depois: seção Destaque do perfil; post do Zico com vídeo.

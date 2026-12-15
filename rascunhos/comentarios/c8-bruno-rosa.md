@@ -1,0 +1,1 @@
+No rodoviário doméstico vale igual. Tarifa se compara numa planilha, prazo real não: o lead time que a transportadora promete e o que ela entrega naquela rota costumam ser números diferentes. Frete barato com dois dias a mais de trânsito sai caro quando a carga é estoque que o CD está esperando.

@@ -1,0 +1,1 @@
+No inbound a conta ainda tem uma linha que não entra em planilha de sinistro: o tempo até repor. Carga roubada antes de chegar no CD precisa ser produzida ou comprada de novo, e até lá é venda que não acontece. Esse custo não tem nota pra indenizar.
