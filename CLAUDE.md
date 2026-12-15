@@ -23,6 +23,9 @@ planejamento. Tudo em **português (PT-BR)**, salvo pedido em contrário.
   `C:\Users\Notebook\Desktop\Projetos` (portal, painel-inbound-gobeaute,
   checkin-inbound-gobeaute, newsletter-inbound). Números em
   `perfil/conquistas.md`.
+- Prática de coleta (contada em 15/12/2026, pode usar em texto público): coletas
+  programadas sempre de manhã; coleta noturna é evitada porque, dependendo da
+  região, a seguradora exige escolta armada (regra do PGR).
 - **Foco atual (14/12/2026): crescer dentro do Gogroup.** Está há 7 meses e
   não pretende sair agora. Perfil e posts não podem soar como busca de emprego.
   **Nunca sugerir "Open to Work"** (nem moldura, nem modo só recrutadores).

@@ -1,1 +1,1 @@
-No inbound tem um ator a mais nessa conta: o fornecedor. É ele que libera a carga, e quando a coleta atrasa no pátio dele, a viagem que ia sair de dia vira noturna. No contrato o problema é da transportadora. Na prática, a decisão de seguir ou esperar o dia seguinte é de quem contratou o frete.
+Do lado de quem contrata, o PGR começa na agenda de coleta. A gente programa as coletas pra manhã justamente porque, dependendo da região, rodar à noite faz a seguradora exigir escolta armada. Respeitar isso no planejamento é a parte do embarcador que nenhum contrato transfere.
