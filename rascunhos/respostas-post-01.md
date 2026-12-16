@@ -3,7 +3,7 @@ Post: https://www.linkedin.com/feed/update/urn:li:activity:7538936258467721216/
 Parcial às ~14h: 1.050 impressões, 16 reações, 4 comentários, 9 visitas ao perfil, 1 seguidor.
 
 ## Robert César (Diretor de Operações, RBC Transportes, GLP CE/RN)
-Valeu, Robert. E o difícil é que no transporte o gargalo não fica parado no mesmo lugar, então a pergunta certa também muda. Na distribuição de GLP, onde ele costuma aparecer mais pra vocês: na base ou na rota?
+Valeu, Robert! Fiquei curioso pra saber como é isso no GLP. Onde costuma travar mais aí, na base ou na rota?
 
 ## Roger Guimaraes (Gerente de Excelência Operacional, Lean)
 Valeu, Roger! A foto foi bem isso mesmo, tem coisa que só dá pra entender indo lá ver.
