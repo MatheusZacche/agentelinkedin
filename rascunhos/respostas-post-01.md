@@ -3,7 +3,7 @@ Post: https://www.linkedin.com/feed/update/urn:li:activity:7538936258467721216/
 Parcial às ~14h: 1.050 impressões, 16 reações, 4 comentários, 9 visitas ao perfil, 1 seguidor.
 
 ## Robert César (Diretor de Operações, RBC Transportes, GLP CE/RN)
-Valeu, Robert! Fiquei curioso pra saber como é isso no GLP. Onde costuma travar mais aí, na base ou na rota?
+Valeu, Robert! Tem outra do Goldratt que eu gosto muito, que diz que uma hora ganha onde não é gargalo é só uma miragem. Vejo isso direto no transporte.
 
 ## Roger Guimaraes (Gerente de Excelência Operacional, Lean)
 Valeu, Roger! A foto foi bem isso mesmo, tem coisa que só dá pra entender indo lá ver.
