@@ -6,10 +6,10 @@ Parcial às ~14h: 1.050 impressões, 16 reações, 4 comentários, 9 visitas ao 
 Valeu, Robert. E o difícil é que no transporte o gargalo não fica parado no mesmo lugar, então a pergunta certa também muda. Na distribuição de GLP, onde ele costuma aparecer mais pra vocês: na base ou na rota?
 
 ## Roger Guimaraes (Gerente de Excelência Operacional, Lean)
-Vindo de quem é de Lean, vale dobrado. É o gemba na prática: o dado mostra onde olhar, mas o fato está no pátio.
+Valeu, Roger! A foto foi bem isso mesmo, tem coisa que só dá pra entender indo lá ver.
 
-## Vinicius Mendes (Coord. Inteligência de Negócio e Dados)
-Valeu, Vinicius. E o caminho de volta também vale: quem vive a operação faz perguntas melhores pro BI.
+## Vinicius Mendes (Coord. Inteligência de Negócio e Dados; foi supervisor dele no estágio)
+Valeu, Vinicius! Você foi um dos primeiros a me mostrar isso, lá no estágio. Bom te ver por aqui.
 
 ## Felipe Martins Hulle
 Valeu, Felipe!
