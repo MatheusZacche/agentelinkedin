@@ -16,3 +16,32 @@ Valeu, Felipe!
 
 ## Clemente (resposta dele no comentário do post de PGR)
 Exato, Clemente. Valeu pela troca, vou acompanhar os próximos artigos da série.
+
+# Rodada 2 de respostas (17/12/2026)
+
+## Robert César (respondeu: "caminhão saindo rápido do pátio pra ficar parado na fila da base")
+Kkkk exatamente isso, Robert!
+
+## Clara Bandeira de Albuquerque Beja Nunes (elogio pessoal)
+Muito obrigado, Clara! Fiquei muito feliz com o seu comentário 🙏
+
+## Max Miller ("e a galera relutante no uso da IA")
+Kkkkk aos poucos eles chegam, Max!
+
+## Rodrigo Moreira (Goldratt: atacar o gargalo certo vale mais que melhorar tudo um pouco)
+Valeu, Rodrigo! Melhorar tudo um pouco dá um trabalhão e no fim quase não muda nada kkkk
+
+## Miguel Junior Belo (sistema interno: a pergunta certa é mais simples que o dashboard pedido)
+Verdade, Miguel. Muitas vezes o que a operação precisa é bem mais simples do que o dashboard que pediram.
+
+## Samuel Silvestre (primeiro entender onde trava, depois o painel)
+Valeu, Samuel! Concordo, primeiro entender onde trava e depois pensar no painel. Às vezes nem precisa de painel kkk
+
+## Levi Almeida (a distância entre quem mede e quem executa)
+Valeu, Levi! Essa distância faz muita diferença mesmo.
+
+## Michael Neves Silva
+Valeu, Michael!
+
+## Marcos Roberto ("muito bom!")
+Valeu, Marcos!
