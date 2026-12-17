@@ -22,8 +22,8 @@ Exato, Clemente. Valeu pela troca, vou acompanhar os próximos artigos da série
 ## Robert César (respondeu: "caminhão saindo rápido do pátio pra ficar parado na fila da base")
 Kkkk exatamente isso, Robert!
 
-## Clara Bandeira de Albuquerque Beja Nunes (elogio pessoal)
-Muito obrigado, Clara! Fiquei muito feliz com o seu comentário 🙏
+## Clara Bandeira de Albuquerque Beja Nunes (colega de trabalho atual)
+Muito obrigado, Clara! O importante é skin in the game sempre!
 
 ## Max Miller ("e a galera relutante no uso da IA")
 Kkkkk aos poucos eles chegam, Max!
