@@ -1,0 +1,5 @@
+- [Sem alteração no LinkedIn](linkedin-sem-alteracao.md) — só leio; ele cola e salva tudo
+- [Tom dos posts](tom-dos-posts.md) — conversa didática, sem fórmula de guru
+- [Nota com escala](nota-com-escala.md) — sempre "X/100" e a faixa (PASS 70+)
+- [Alvo dos comentários](comentarios-alvo.md) — só posts de logística/transporte; sem citar o Zico
+- [Sem frase de efeito](sem-frase-de-efeito.md) — nada de "X: aforismo"; ele fala simples
